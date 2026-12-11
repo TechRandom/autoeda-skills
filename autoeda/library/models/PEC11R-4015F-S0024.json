@@ -1,0 +1,110 @@
+{
+  "mpn": "PEC11R-4015F-S0024",
+  "manufacturer": "Bourns",
+  "kind": "encoder",
+  "lcsc": [
+    "C143789"
+  ],
+  "alternates": [],
+  "footprint": "AutoEDA:RotaryEncoder_Bourns_PEC11R-4xxxF-Sxxxx",
+  "datasheet": {
+    "lcsc": "C143789",
+    "document": "Bourns PEC11R",
+    "pinout_page": 2
+  },
+  "pins": {
+    "A": {
+      "name": "A",
+      "type": "passive",
+      "note": "channel A, closes to C"
+    },
+    "B": {
+      "name": "B",
+      "type": "passive",
+      "note": "channel B, closes to C"
+    },
+    "C": {
+      "name": "C",
+      "type": "passive",
+      "note": "common"
+    },
+    "S1": {
+      "name": "SW1",
+      "type": "passive"
+    },
+    "S2": {
+      "name": "SW2",
+      "type": "passive"
+    },
+    "MP": {
+      "name": "LUG",
+      "type": "shield",
+      "note": "mounting lugs: the metal frame and bushing"
+    }
+  },
+  "limits": {
+    "contact_ma": 10,
+    "push_n": 6.0,
+    "pulses": 24,
+    "detents": 0,
+    "height_mm": 15.0,
+    "source": "p1: 10 mA at 5 V; switch force 610 gf; how to order: detent 0, 15 mm shaft, 24 pulses"
+  },
+  "requires": [],
+  "mechanical": {
+    "height_mm": 15.0,
+    "height_source": "PEC11R p2: L = 15 mm above the mounting surface; body 6.5 mm, bushing to 11.5 mm",
+    "body": {
+      "shape": "rotary_encoder",
+      "width": 12.5,
+      "depth": 13.4,
+      "body_height": 6.5,
+      "bushing_diameter": 7.0,
+      "bushing_length": 5.0,
+      "shaft_diameter": 6.0,
+      "shaft_top": 15.0,
+      "flat_across": 4.5,
+      "flat_length": 7.0,
+      "pins": [
+        [
+          -2.5,
+          7.5
+        ],
+        [
+          0.0,
+          7.5
+        ],
+        [
+          2.5,
+          7.5
+        ],
+        [
+          -2.5,
+          -7.0
+        ],
+        [
+          2.5,
+          -7.0
+        ]
+      ],
+      "pin_width": 0.8,
+      "pin_below": 3.5,
+      "lugs": [
+        [
+          -6.6,
+          0.0
+        ],
+        [
+          6.6,
+          0.0
+        ]
+      ],
+      "lug_width": 2.0,
+      "source": "Bourns PEC11R datasheet p2 (data/datasheets/C143789), PEC11R-4xxxF-Sxxxx: body 12.5 x 13.4, 6.5 high; bushing M7 x 0.75; shaft 6.0 dia with a flat leaving 4.5; table for L = 15: LB = 5.0, F = 7.0; terminals 0.8 wide. Pin and lug positions are the footprint's (same page, board layout).",
+      "estimated": "Split of the 6.5 mm body into plastic base and metal frame, terminal thickness and length below the board (the drawing's 3.7 is read as that, 3.5 drawn), the lugs' section."
+    },
+    "model3d": {
+      "file": "PEC11R-4015F-S0024.step"
+    }
+  }
+}

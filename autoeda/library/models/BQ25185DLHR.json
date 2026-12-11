@@ -1,0 +1,137 @@
+{
+  "mpn": "BQ25185DLHR",
+  "manufacturer": "Texas Instruments",
+  "kind": "charger",
+  "lcsc": [
+    "C19725033"
+  ],
+  "alternates": [],
+  "footprint": "AutoEDA:WSON-10-1EP_Texas_DLH_2.2x2mm_P0.4mm",
+  "datasheet": {
+    "lcsc": "C19725033",
+    "document": "BQ25185 SLUSF65B",
+    "pinout_page": 4,
+    "resistor_map_page": 16,
+    "land_pattern_page": 30,
+    "source_url": "https://www.ti.com/lit/ds/symlink/bq25185.pdf"
+  },
+  "pins": {
+    "1": {
+      "name": "SYS",
+      "type": "power_out",
+      "voltage": 4.5,
+      "note": "system output: 4.5 V regulated on USB, the cell less the switch drop otherwise; 10 uF"
+    },
+    "2": {
+      "name": "BAT",
+      "type": "power_out",
+      "voltage": 4.2,
+      "note": "to the cell; 1 uF. 4 uA from the cell with no input (IQ_BAT)"
+    },
+    "3": {
+      "name": "STAT2",
+      "type": "open_drain",
+      "optional": true,
+      "note": "status, pull-up 1-20 k, 5 V maximum"
+    },
+    "4": {
+      "name": "CE",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "low = charging enabled"
+    },
+    "5": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "6": {
+      "name": "TS/MR",
+      "type": "analog",
+      "note": "10 k NTC (beta 3435) to ground; hot 0.115 V, cold 1.0075 V; 10 k to ground if unused (section 6.3.9.1)"
+    },
+    "7": {
+      "name": "ILIM/VSET",
+      "type": "analog",
+      "note": "13 k to ground = 1.05 A input limit and 4.2 V (Table 6-1)"
+    },
+    "8": {
+      "name": "ISET",
+      "type": "analog",
+      "note": "charge current = 300 / R (KISET, electrical characteristics): 402 ohm = 746 mA"
+    },
+    "9": {
+      "name": "STAT1",
+      "type": "open_drain",
+      "optional": true,
+      "note": "status, pull-up 1-20 k, 5 V maximum"
+    },
+    "10": {
+      "name": "IN",
+      "type": "power_in",
+      "max_v": 18.0,
+      "note": "3-18 V operating, 25 V absolute; 1 uF"
+    },
+    "11": {
+      "name": "EP",
+      "type": "ground",
+      "note": "thermal pad"
+    }
+  },
+  "limits": {
+    "ichg_max_a": 1.0,
+    "iq_bat_ua": 4,
+    "ilim_a": 1.05,
+    "source": "electrical characteristics p7-9"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "10",
+      "min_f": 1e-06,
+      "source": "pin functions: at least 1 uF on IN",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "1",
+      "min_f": 9.999999999999999e-06,
+      "source": "pin functions: at least 10 uF on SYS",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "2",
+      "min_f": 1e-06,
+      "source": "pin functions: at least 1 uF on BAT",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "resistor_to_ground",
+      "pin": "8",
+      "ohms_min": 300,
+      "ohms_max": 30000,
+      "source": "ISET: 300 / R, 10 mA to 1 A"
+    },
+    {
+      "kind": "resistor_to_ground",
+      "pin": "7",
+      "ohms": 13000,
+      "tolerance": 0.02,
+      "source": "Table 6-1: 13 k = ILIM1100, 4.2 V"
+    }
+  ],
+  "thermal": {
+    "charge_a": {
+      "prog_pin": "8",
+      "k": 300
+    },
+    "source": "BQ25185 electrical characteristics: ICHG = KISET / RISET, KISET = 300 A ohm. Linear: it dissipates (VIN - VBAT) x ICHG.",
+    "battery_pin": "2"
+  },
+  "mechanical": {
+    "model3d": {
+      "kicad": "Package_DFN_QFN.3dshapes/Texas_DLH0010A_WSON-10-1EP_2.2x2mm_P0.4mm_EP0.9x1.5mm.step",
+      "note": "Our own footprint (land pattern from the datasheet) names no model. KiCad's model of TI's DLH0010A package is this part's package."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "mpn": "PESD5V0S1BL,315",
+  "manufacturer": "Nexperia",
+  "kind": "esd",
+  "lcsc": [
+    "C84374"
+  ],
+  "alternates": [],
+  "footprint": "Diode_SMD:D_SOD-882",
+  "datasheet": {
+    "lcsc": "C84374",
+    "document": "PESD5V0S1BL",
+    "pinout_page": 2,
+    "note": "bidirectional: either way round"
+  },
+  "pins": {
+    "1": {
+      "name": "A",
+      "type": "passive"
+    },
+    "2": {
+      "name": "B",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "vrwm_v": 5.0,
+    "c_pf": 35
+  },
+  "requires": []
+}

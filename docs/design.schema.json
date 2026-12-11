@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutoEDA design v1",
+  "type": "object",
+  "required": ["name", "board", "parts"],
+  "properties": {
+    "schema_version": {"const": 1, "default": 1},
+    "name": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.+-]{0,100}$"},
+    "board": {
+      "type": "object",
+      "properties": {
+        "shape": {"enum": ["rect", "rectangle", "rectangular", "round"]},
+        "origin_mm": {"$ref": "#/$defs/point"},
+        "size_mm": {"oneOf": [{"const": "auto"}, {"$ref": "#/$defs/point"}]},
+        "copper_layers": {"type": "integer", "minimum": 1},
+        "mounting": {"type": "object"}
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "footprint", "pads"],
+        "properties": {
+          "ref": {"type": "string", "minLength": 1},
+          "footprint": {"type": "string", "minLength": 1},
+          "pads": {"type": "object"},
+          "at_mm": {"$ref": "#/$defs/point"},
+          "rot_deg": {"type": "number"},
+          "side": {"enum": ["top", "bottom"]},
+          "dnp": {"type": "boolean"},
+          "no_connect": {"type": "array"}
+        }
+      }
+    },
+    "nets": {"type": "object"},
+    "netclasses": {"type": "object"},
+    "profile": {"type": "object"},
+    "product": {"type": "object"},
+    "enclosure": {"type": "object"},
+    "routing": {"type": "object"},
+    "placement": {"type": "object"},
+    "sim": {"type": "object"},
+    "intent": {"type": ["array", "object"]}
+  },
+  "$defs": {
+    "point": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mpn": "VG1040003D",
+  "maker": "Vybronics (formerly Jinlong Machinery G1040003D)",
+  "what": "vibration motor",
+  "description": "Linear resonant actuator, coin, 10 mm x 4.05 mm, vibrates along its axis",
+  "electrical": {"kind": "LRA", "resonance_hz": 170, "resonance_tol_hz": 5, "rated_vrms": 2.5, "rated_ma_rms": 170,
+                 "resistance_ohm": 13.8, "acceleration_grms": 1.8, "rise_ms": 10, "fall_ms": 50},
+  "body": {"shape": "coin", "diameter": 10.0, "height": 4.05, "tab": [5.7, 3.9],
+           "source": "Vybronics VG1040003D product specification rev A/3 p12, Drawing: diameter 10 +-0.1, height 4.05 +-0.05, 13.9 overall with the terminal tab, tab 5.7 wide, two solder lands; double-sided tape 8 mm x 0.1 on one face, rubber cushion 9 x 0.33 on the other; p4 and p6 ratings",
+           "estimated": "nothing: all from the drawing"},
+  "mass_g": 1.5,
+  "mass_source": "not in the specification: estimated from the size",
+  "leads": "no wires: two solder lands on a tab; needs a 2-wire lead with a JST PH plug soldered on",
+  "driver": "DRV2605L in LRA mode with auto-resonance (125 to 300 Hz): 170 Hz and 2.5 Vrms are inside its range",
+  "datasheet": {"file": "data/datasheets/offboard/VG1040003D.pdf", "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/38/Vybronics_2D00_VG1040003D_2D00_datasheet.pdf", "pages": "p4 conditions, p6 ratings, p12 drawing"},
+  "source": [
+    {"store": "Digi-Key", "sku": "10285886", "url": "https://www.digikey.com/en/products/detail/vybronics-inc/VG1040003D/10285886", "checked": "2026-11-18", "note": "listing found by search; stock and price not read"}
+  ],
+  "review": [
+    "Mass is an estimate",
+    "Whether 1.8 Grms on a 100 g test jig is felt through a 250 g pebble as a breath pace is a question for the first build"
+  ]
+}

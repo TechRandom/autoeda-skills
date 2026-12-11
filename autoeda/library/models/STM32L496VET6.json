@@ -1,0 +1,747 @@
+{
+  "mpn": "STM32L496VET6",
+  "manufacturer": "STMicroelectronics",
+  "kind": "mcu",
+  "lcsc": [
+    "C1337422"
+  ],
+  "alternates": [],
+  "footprint": "Package_QFP:LQFP-100_14x14mm_P0.5mm",
+  "datasheet": {
+    "lcsc": "C1337422",
+    "document": "DS11585 Rev 11",
+    "pinout_page": 66,
+    "pin_table_pages": "71-97",
+    "alternate_function_pages": "99-116",
+    "note": "Pin numbers from Figure 13 (LQFP100 pinout, p66), read from the page's text positions; functions from Table 15, LQFP100 column. All 100 pins matched between the two."
+  },
+  "pins": {
+    "1": {
+      "name": "PE2",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TRACECK, TIM3_ETR, TSC_G7_IO1, LCD_SEG38, FMC_A23, SAI1_MCLK_A, EVENTOUT -"
+    },
+    "2": {
+      "name": "PE3",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TRACED0, TIM3_CH1, TSC_G7_IO2, LCD_SEG39, FMC_A19, SAI1_SD_B, EVENTOUT -"
+    },
+    "3": {
+      "name": "PE4",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TRACED1, TIM3_CH2, DFSDM1_DATIN3, TSC_G7_IO3, DCMI_D4, FMC_A20, SAI1_FS_A, EVENTOUT -"
+    },
+    "4": {
+      "name": "PE5",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TRACED2, TIM3_CH3, DFSDM1_CKIN3, TSC_G7_IO4, DCMI_D6, FMC_A21, SAI1_SCK_A, EVENTOUT -"
+    },
+    "5": {
+      "name": "PE6",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TRACED3, TIM3_CH4, DCMI_D7, FMC_A22, SAI1_SD_A, EVENTOUT RTC_TAMP3/WKUP3"
+    },
+    "6": {
+      "name": "VBAT",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "7": {
+      "name": "PC13",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT (1), EVENTOUT RTC_TAMP1/RTC_TS/R, TC_OUT/WKUP2"
+    },
+    "8": {
+      "name": "PC14-OSC32_IN",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT (1), (2) EVENTOUT OSC32_IN"
+    },
+    "9": {
+      "name": "PC15-OSC32_OUT",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT (1), (2) EVENTOUT OSC32_OUT"
+    },
+    "10": {
+      "name": "VSS",
+      "type": "ground"
+    },
+    "11": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "12": {
+      "name": "PH0-OSC_IN",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, EVENTOUT OSC_IN"
+    },
+    "13": {
+      "name": "PH1-OSC_OUT",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, EVENTOUT OSC_OUT"
+    },
+    "14": {
+      "name": "NRST",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "reset, active low, internal pull-up (Table 15)"
+    },
+    "15": {
+      "name": "PC0",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fla; FT_fla -, LPTIM1_IN1, I2C4_SCL, I2C3_SCL, DFSDM1_DATIN4, LPUART1_RX, LCD_SEG18, LPTIM2_IN1, EVENTOUT ADC123_IN1"
+    },
+    "16": {
+      "name": "PC1",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fla; FT_fla -, TRACED0, LPTIM1_OUT, I2C4_SDA, SPI2_MOSI, I2C3_SDA, DFSDM1_CKIN4, LPUART1_TX, QUADSPI_BK2_IO0, LCD_SEG19, SAI1_SD_A, EVENTOUT ADC123_IN2"
+    },
+    "17": {
+      "name": "PC2",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la -, LPTIM1_IN2, SPI2_MISO, DFSDM1_CKOUT, QUADSPI_BK2_IO1, LCD_SEG20, EVENTOUT ADC123_IN3"
+    },
+    "18": {
+      "name": "PC3",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la -, LPTIM1_ETR, SPI2_MOSI, QUADSPI_BK2_IO2, LCD_VLCD, SAI1_SD_A, LPTIM2_ETR, EVENTOUT ADC123_IN4"
+    },
+    "19": {
+      "name": "VSSA",
+      "type": "ground"
+    },
+    "20": {
+      "name": "VREF-",
+      "type": "ground"
+    },
+    "21": {
+      "name": "VREF+",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "22": {
+      "name": "VDDA",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "23": {
+      "name": "PA0",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_a; FT_a - TIM2_CH1, TIM5_CH1, TIM8_ETR, USART2_CTS, UART4_TX, SAI1_EXTCLK, TIM2_ETR, EVENTOUT OPAMP1_VINP, ADC12_IN5, RTC_TAMP2/WKUP1"
+    },
+    "24": {
+      "name": "PA1",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la (3) TIM2_CH2, TIM5_CH2, I2C1_SMBA, SPI1_SCK, USART2_RTS_DE, UART4_RX, LCD_SEG0, TIM15_CH1N, EVENTOUT OPAMP1_VINM, ADC12_IN6"
+    },
+    "25": {
+      "name": "PA2",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la - TIM2_CH3, TIM5_CH3, USART2_TX, LPUART1_TX, QUADSPI_BK1_NCS, LCD_SEG1, SAI2_EXTCLK, TIM15_CH1, EVENTOUT ADC12_IN7, WKUP4/LSCO"
+    },
+    "26": {
+      "name": "PA3",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 3.6,
+      "note": "TT_la; TT_la - TIM2_CH4, TIM5_CH4, USART2_RX, LPUART1_RX, QUADSPI_CLK, LCD_SEG2, SAI1_MCLK_A, TIM15_CH2, EVENTOUT OPAMP1_VOUT, ADC12_IN8"
+    },
+    "27": {
+      "name": "VSS",
+      "type": "ground"
+    },
+    "28": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "29": {
+      "name": "PA4",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 3.6,
+      "note": "TT_a; TT_a -, DCMI_HSYNC, SAI1_FS_B, LPTIM2_OUT, EVENTOUT ADC12_IN9, DAC1_OUT1"
+    },
+    "30": {
+      "name": "PA5",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 3.6,
+      "note": "TT_a; TT_a -, TIM2_CH1, TIM2_ETR, TIM8_CH1N, SPI1_SCK, LPTIM2_ETR, EVENTOUT ADC12_IN10, DAC1_OUT2"
+    },
+    "31": {
+      "name": "PA6",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la -, TIM1_BKIN, TIM3_CH1, TIM8_BKIN, DCMI_PIXCLK, SPI1_MISO, USART3_CTS, LPUART1_CTS, QUADSPI_BK1_IO3, LCD_SEG3, TIM1_BKIN_COMP2, TIM8_BKIN_COMP2, TIM16_CH1, EVENTOUT OPAMP2_VINP, ADC12_IN11"
+    },
+    "32": {
+      "name": "PA7",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fla; FT_fla (3), TIM1_CH1N, TIM3_CH2, TIM8_CH1N, I2C3_SCL, SPI1_MOSI, QUADSPI_BK1_IO2, LCD_SEG4, TIM17_CH1, EVENTOUT OPAMP2_VINM, ADC12_IN12"
+    },
+    "33": {
+      "name": "PC4",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la -, USART3_TX, QUADSPI_BK2_IO3, LCD_SEG22, EVENTOUT COMP1_INM, ADC12_IN13"
+    },
+    "34": {
+      "name": "PC5",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la -, USART3_RX, LCD_SEG23, EVENTOUT COMP1_INP, ADC12_IN14, WKUP5"
+    },
+    "35": {
+      "name": "PB0",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 3.6,
+      "note": "TT_la; TT_la -, TIM1_CH2N, TIM3_CH3, TIM8_CH2N, SPI1_NSS, USART3_CK, QUADSPI_BK1_IO1, LCD_SEG5, COMP1_OUT, SAI1_EXTCLK, EVENTOUT OPAMP2_VOUT, ADC12_IN15"
+    },
+    "36": {
+      "name": "PB1",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la -, TIM1_CH3N, TIM3_CH4, TIM8_CH3N, DFSDM1_DATIN0, USART3_RTS_DE, LPUART1_RTS_DE, QUADSPI_BK1_IO0, LCD_SEG6, LPTIM2_IN1, EVENTOUT COMP1_INM, ADC12_IN16"
+    },
+    "37": {
+      "name": "PB2",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la -, RTC_OUT, LPTIM1_OUT, I2C3_SMBA, DFSDM1_CKIN0, LCD_VLCD, EVENTOUT COMP1_INP"
+    },
+    "38": {
+      "name": "PE7",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_ETR, DFSDM1_DATIN2, FMC_D4, SAI1_SD_B, EVENTOUT -"
+    },
+    "39": {
+      "name": "PE8",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_CH1N, DFSDM1_CKIN2, FMC_D5, SAI1_SCK_B, EVENTOUT -"
+    },
+    "40": {
+      "name": "PE9",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_CH1, DFSDM1_CKOUT, FMC_D6, SAI1_FS_B, EVENTOUT -"
+    },
+    "41": {
+      "name": "PE10",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_CH2N, DFSDM1_DATIN4, TSC_G5_IO1, QUADSPI_CLK, FMC_D7, SAI1_MCLK_B, EVENTOUT -"
+    },
+    "42": {
+      "name": "PE11",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_CH2, DFSDM1_CKIN4, TSC_G5_IO2, QUADSPI_BK1_NCS, FMC_D8, EVENTOUT -"
+    },
+    "43": {
+      "name": "PE12",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_CH3N, SPI1_NSS, DFSDM1_DATIN5, TSC_G5_IO3, QUADSPI_BK1_IO0, FMC_D9, EVENTOUT -"
+    },
+    "44": {
+      "name": "PE13",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_CH3, SPI1_SCK, DFSDM1_CKIN5, TSC_G5_IO4, QUADSPI_BK1_IO1, FMC_D10, EVENTOUT -"
+    },
+    "45": {
+      "name": "PE14",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_CH4, TIM1_BKIN2, TIM1_BKIN2_COMP2, SPI1_MISO, QUADSPI_BK1_IO2, FMC_D11, EVENTOUT"
+    },
+    "46": {
+      "name": "PE15",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, TIM1_BKIN, TIM1_BKIN_COMP1, SPI1_MOSI, QUADSPI_BK1_IO3, FMC_D12, EVENTOUT -"
+    },
+    "47": {
+      "name": "PB10",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl -, TIM2_CH3, I2C4_SCL, I2C2_SCL, SPI2_SCK, DFSDM1_DATIN7, USART3_TX, LPUART1_RX, TSC_SYNC, QUADSPI_CLK, LCD_SEG10, COMP1_OUT, SAI1_SCK_A, EVENTOUT -"
+    },
+    "48": {
+      "name": "PB11",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl - TIM2_CH4, I2C4_SDA, I2C2_SDA, DFSDM1_CKIN7, USART3_RX, LPUART1_TX, QUADSPI_BK1_NCS, LCD_SEG11, COMP2_OUT, EVENTOUT -"
+    },
+    "49": {
+      "name": "VSS",
+      "type": "ground"
+    },
+    "50": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "51": {
+      "name": "PB12",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l - TIM1_BKIN, TIM1_BKIN_COMP2, I2C2_SMBA, SPI2_NSS, DFSDM1_DATIN1, USART3_CK, LPUART1_RTS_DE, TSC_G1_IO1, CAN2_RX, LCD_SEG12, SWPMI1_IO, SAI2_FS_A, TIM15_BKIN, EVENTOUT -"
+    },
+    "52": {
+      "name": "PB13",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl -, TIM1_CH1N, I2C2_SCL, SPI2_SCK, DFSDM1_CKIN1, USART3_CTS, LPUART1_CTS, TSC_G1_IO2, CAN2_TX, LCD_SEG13, SWPMI1_TX, SAI2_SCK_A, TIM15_CH1N, EVENTOUT -"
+    },
+    "53": {
+      "name": "PB14",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl -, TIM1_CH2N, TIM8_CH2N, I2C2_SDA, SPI2_MISO, DFSDM1_DATIN2, USART3_RTS_DE, TSC_G1_IO3, LCD_SEG14, SWPMI1_RX, SAI2_MCLK_A, TIM15_CH1, EVENTOUT -"
+    },
+    "54": {
+      "name": "PB15",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, RTC_REFIN, TIM1_CH3N, TIM8_CH3N, SPI2_MOSI, DFSDM1_CKIN2, TSC_G1_IO4, LCD_SEG15, SWPMI1_SUSPEND, SAI2_SD_A, TIM15_CH2, EVENTOUT -"
+    },
+    "55": {
+      "name": "PD8",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, USART3_TX, DCMI_HSYNC, LCD_SEG28, FMC_D13, EVENTOUT -"
+    },
+    "56": {
+      "name": "PD9",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, USART3_RX, DCMI_PIXCLK, LCD_SEG29, FMC_D14, SAI2_MCLK_A, EVENTOUT -"
+    },
+    "57": {
+      "name": "PD10",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, USART3_CK, TSC_G6_IO1, LCD_SEG30, FMC_D15, SAI2_SCK_A, EVENTOUT -"
+    },
+    "58": {
+      "name": "PD11",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, I2C4_SMBA, USART3_CTS, TSC_G6_IO2, LCD_SEG31, FMC_A16, SAI2_SD_A, LPTIM2_ETR, EVENTOUT -"
+    },
+    "59": {
+      "name": "PD12",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl -, TIM4_CH1, I2C4_SCL, USART3_RTS_DE, TSC_G6_IO3, LCD_SEG32, FMC_A17, SAI2_FS_A, LPTIM2_IN1, EVENTOUT -"
+    },
+    "60": {
+      "name": "PD13",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl -, TIM4_CH2, I2C4_SDA, TSC_G6_IO4, LCD_SEG33, FMC_A18, LPTIM2_OUT, EVENTOUT -"
+    },
+    "61": {
+      "name": "PD14",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TIM4_CH3, LCD_SEG34, FMC_D0, EVENTOUT -"
+    },
+    "62": {
+      "name": "PD15",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TIM4_CH4, LCD_SEG35, FMC_D1, EVENTOUT -"
+    },
+    "63": {
+      "name": "PC6",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TIM3_CH1, TIM8_CH1, DFSDM1_CKIN3, TSC_G4_IO1, DCMI_D0, LCD_SEG24, SDMMC1_D6, SAI2_MCLK_A, EVENTOUT -"
+    },
+    "64": {
+      "name": "PC7",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TIM3_CH2, TIM8_CH2, DFSDM1_DATIN3, TSC_G4_IO2, DCMI_D1, LCD_SEG25, SDMMC1_D7, SAI2_MCLK_B, EVENTOUT -"
+    },
+    "65": {
+      "name": "PC8",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TIM3_CH3, TIM8_CH3, TSC_G4_IO3, DCMI_D2, LCD_SEG26, SDMMC1_D0, EVENTOUT -"
+    },
+    "66": {
+      "name": "PC9",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl -, TIM8_BKIN2, TIM3_CH4, TIM8_CH4, DCMI_D3, I2C3_SDA, TSC_G4_IO4, OTG_FS_NOE, LCD_SEG27, SDMMC1_D1, SAI2_EXTCLK, TIM8_BKIN2_COMP1, EVENTOUT"
+    },
+    "67": {
+      "name": "PA8",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, MCO, TIM1_CH1, USART1_CK, OTG_FS_SOF, LCD_COM0, SWPMI1_IO, SAI1_SCK_A, LPTIM2_OUT, EVENTOUT -"
+    },
+    "68": {
+      "name": "PA9",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_lu; FT_lu -, TIM1_CH2, SPI2_SCK, DCMI_D0, USART1_TX, LCD_COM1, SAI1_FS_A, TIM15_BKIN, EVENTOUT OTG_FS_VBUS"
+    },
+    "69": {
+      "name": "PA10",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_lu; FT_lu - TIM1_CH3, DCMI_D1, USART1_RX, OTG_FS_ID, LCD_COM2, SAI1_SD_A, TIM17_BKIN, EVENTOUT -"
+    },
+    "70": {
+      "name": "PA11",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_u; FT_u - TIM1_CH4, TIM1_BKIN2, SPI1_MISO, USART1_CTS, CAN1_RX, OTG_FS_DM, TIM1_BKIN2_COMP1, EVENTOUT -"
+    },
+    "71": {
+      "name": "PA12",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_u; FT_u - TIM1_ETR, SPI1_MOSI, USART1_RTS_DE, CAN1_TX, OTG_FS_DP, EVENTOUT -"
+    },
+    "72": {
+      "name": "PA13",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT (4) JTMS/SWDIO, IR_OUT, OTG_FS_NOE, SWPMI1_TX, SAI1_SD_B, EVENTOUT -"
+    },
+    "73": {
+      "name": "VDDUSB",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "74": {
+      "name": "VSS",
+      "type": "ground"
+    },
+    "75": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "76": {
+      "name": "PA14",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT (4), JTCK/SWCLK, LPTIM1_OUT, I2C1_SMBA, I2C4_SMBA, OTG_FS_SOF, SWPMI1_RX, SAI1_FS_B, EVENTOUT -"
+    },
+    "77": {
+      "name": "PA15",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l (4), JTDI, TIM2_CH1, TIM2_ETR, USART2_RX, SPI1_NSS, SPI3_NSS, USART3_RTS_DE, UART4_RTS_DE, TSC_G3_IO1, LCD_SEG17, SWPMI1_SUSPEND, SAI2_FS_B, EVENTOUT -"
+    },
+    "78": {
+      "name": "PC10",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TRACED1, SPI3_SCK, USART3_TX, UART4_TX, TSC_G3_IO2, DCMI_D8, LCD_COM4/LCD_SEG2, 8/LCD_SEG40, SDMMC1_D2, SAI2_SCK_B, EVENTOUT -"
+    },
+    "79": {
+      "name": "PC11",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, QUADSPI_BK2_NCS, SPI3_MISO, USART3_RX, UART4_RX, TSC_G3_IO3, DCMI_D4, LCD_COM5/LCD_SEG2, 9/LCD_SEG41, SDMMC1_D3, SAI2_MCLK_B, EVENTOUT -"
+    },
+    "80": {
+      "name": "PC12",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TRACED3, SPI3_MOSI, USART3_CK, UART5_TX, TSC_G3_IO4, DCMI_D9, LCD_COM6/LCD_SEG3, 0/LCD_SEG42, SDMMC1_CK, SAI2_SD_B, EVENTOUT -"
+    },
+    "81": {
+      "name": "PD0",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, SPI2_NSS, DFSDM1_DATIN7, CAN1_RX, FMC_D2, EVENTOUT -"
+    },
+    "82": {
+      "name": "PD1",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, SPI2_SCK, DFSDM1_CKIN7, CAN1_TX, FMC_D3, EVENTOUT -"
+    },
+    "83": {
+      "name": "PD2",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l -, TRACED2, TIM3_ETR, USART3_RTS_DE, UART5_RX, TSC_SYNC, DCMI_D11, LCD_COM7/LCD_SEG3, 1/LCD_SEG43, SDMMC1_CMD, EVENTOUT"
+    },
+    "84": {
+      "name": "PD3",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, SPI2_SCK, DCMI_D5, SPI2_MISO, DFSDM1_DATIN0, USART2_CTS, QUADSPI_BK2_NCS, FMC_CLK, EVENTOUT -"
+    },
+    "85": {
+      "name": "PD4",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, SPI2_MOSI, DFSDM1_CKIN0, USART2_RTS_DE, QUADSPI_BK2_IO0, FMC_NOE, EVENTOUT -"
+    },
+    "86": {
+      "name": "PD5",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, USART2_TX, QUADSPI_BK2_IO1, FMC_NWE, EVENTOUT -"
+    },
+    "87": {
+      "name": "PD6",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, DCMI_D10, QUADSPI_BK2_IO1, DFSDM1_DATIN1, USART2_RX, QUADSPI_BK2_IO2, FMC_NWAIT, SAI1_SD_A, EVENTOUT -"
+    },
+    "88": {
+      "name": "PD7",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, DFSDM1_CKIN1, USART2_CK, QUADSPI_BK2_IO3, FMC_NE1, EVENTOUT -"
+    },
+    "89": {
+      "name": "PB3",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la (4) JTDO/TRACESWO, TIM2_CH2, SPI1_SCK, SPI3_SCK, USART1_RTS_DE, OTG_FS_CRS_SYNC, LCD_SEG7, SAI1_SCK_B, EVENTOUT COMP2_INM"
+    },
+    "90": {
+      "name": "PB4",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fla; FT_fla (4) NJTRST, TIM3_CH1, I2C3_SDA, SPI1_MISO, SPI3_MISO, USART1_CTS, UART5_RTS_DE, TSC_G2_IO1, DCMI_D12, LCD_SEG8, SAI1_MCLK_B, TIM17_BKIN, EVENTOUT COMP2_INP"
+    },
+    "91": {
+      "name": "PB5",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_la; FT_la - LPTIM1_IN1, TIM3_CH2, CAN2_RX, I2C1_SMBA, SPI1_MOSI, SPI3_MOSI, USART1_CK, UART5_CTS, TSC_G2_IO2, DCMI_D10, LCD_SEG9, COMP2_OUT, SAI1_SD_B, TIM16_BKIN, EVENTOUT"
+    },
+    "92": {
+      "name": "PB6",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fa; FT_fa - LPTIM1_ETR, TIM4_CH1, TIM8_BKIN2, I2C1_SCL, I2C4_SCL, DFSDM1_DATIN5, USART1_TX, CAN2_TX, TSC_G2_IO3, DCMI_D5, TIM8_BKIN2_COMP2, SAI1_FS_B, TIM16_CH1N, EVENTOUT, COMP2_INP"
+    },
+    "93": {
+      "name": "PB7",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fla; FT_fla -, LPTIM1_IN2, TIM4_CH2, TIM8_BKIN, I2C1_SDA, I2C4_SDA, DFSDM1_CKIN5, USART1_RX, UART4_CTS, TSC_G2_IO4, DCMI_VSYNC, LCD_SEG21, FMC_NL, TIM8_BKIN_COMP1, TIM17_CH1N, EVENTOUT COMP2_INM, PVD_IN"
+    },
+    "94": {
+      "name": "PH3-BOOT0",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT; FT -, EVENTOUT -"
+    },
+    "95": {
+      "name": "PB8",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl -, TIM4_CH3, I2C1_SCL, DFSDM1_DATIN6, CAN1_RX, DCMI_D6, LCD_SEG16, SDMMC1_D4, SAI1_MCLK_A, TIM16_CH1, EVENTOUT -"
+    },
+    "96": {
+      "name": "PB9",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_fl; FT_fl -, CAN1_TX, DCMI_D7, LCD_COM3, SDMMC1_D5, SAI1_FS_A, TIM17_CH1, EVENTOUT -"
+    },
+    "97": {
+      "name": "PE0",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l - TIM4_ETR, DCMI_D2, LCD_SEG36, FMC_NBL0, TIM16_CH1, EVENTOUT -"
+    },
+    "98": {
+      "name": "PE1",
+      "type": "bidir",
+      "optional": true,
+      "max_v": 5.5,
+      "note": "FT_l; FT_l - DCMI_D3, LCD_SEG37, FMC_NBL1, TIM17_CH1, EVENTOUT -"
+    },
+    "99": {
+      "name": "VSS",
+      "type": "ground"
+    },
+    "100": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 3.6
+    }
+  },
+  "limits": {
+    "vdd_min_v": 1.71,
+    "vdd_max_v": 3.6,
+    "run_ua_per_mhz": 108,
+    "standby_ua": 0.11,
+    "shutdown_ua": 0.03,
+    "wake_pins": "PA0 (WKUP1), PC13 (WKUP2), PE6 (WKUP3), PA2 (WKUP4), PC5 (WKUP5)",
+    "source": "DS11585 p1 and Table 5 (low-power modes), note 13"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "11",
+      "min_f": 1e-07,
+      "source": "ST AN4555 / datasheet power supply scheme: 100 nF at each VDD pin",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "28",
+      "min_f": 1e-07,
+      "source": "ST AN4555 / datasheet power supply scheme: 100 nF at each VDD pin",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "50",
+      "min_f": 1e-07,
+      "source": "ST AN4555 / datasheet power supply scheme: 100 nF at each VDD pin",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "75",
+      "min_f": 1e-07,
+      "source": "ST AN4555 / datasheet power supply scheme: 100 nF at each VDD pin",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "100",
+      "min_f": 1e-07,
+      "source": "ST AN4555 / datasheet power supply scheme: 100 nF at each VDD pin",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "22",
+      "min_f": 1e-07,
+      "source": "100 nF + 1 uF on VDDA",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "73",
+      "min_f": 1e-07,
+      "source": "100 nF on VDDUSB",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "21",
+      "min_f": 1e-07,
+      "source": "100 nF on VREF+",
+      "max_dist_mm": 5
+    }
+  ]
+}

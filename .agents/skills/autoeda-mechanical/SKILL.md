@@ -1,0 +1,16 @@
+---
+name: autoeda-mechanical
+description: Plan mounting, connectors, cable access, batteries, product envelopes and printable enclosures. Generate AutoEDA mechanical CAD and assembly instructions.
+---
+
+# Design around use and assembly
+
+Read the [concept checklist](references/concept.md) and [geometry notes](references/product.md). Confirm orientation and mounting surfaces. Reserve real off-board parts and all cable, antenna, tool and finger envelopes before routing. Use the project defaults unless the brief overrides them. Prefer accessible supports near loads. Inspect skipped corners, screw heads, posts and inserts. Try alternative clock positions on a round board. Verify any fixed datum against the actual drawing.
+
+Run `uv run python -m autoeda run boards/<name> --through concept --json`. Show the sketch with outside dimensions, hole positions, connector faces and outstanding assumptions. Revisit the concept if a feasible layout changes those decisions.
+
+Use `uv run python -m autoeda.mech.supports boards/<name>/design.json --json` once the board has dimensions. Compare the support sets, driver access and unsupported spans. Set mounting.slide_mm or explicit extra supports on rectangles, or mix fixed hours and "auto" in mounting.clock on round boards. Declare enclosure.features[ref].plug_mm as [width, height] for simultaneous external plugs.
+
+After layout, use `uv run --group cad python -m autoeda resume boards/<name> --run <id> --through assembly --json` on a compatible verified run. For a mechanical investigation use `run boards/<name> --through fit --from-pcb <pcb>` with a matching project and resolved design. Check mechanical.json, missing 3D models, enclosure.json, interference, tolerances, access, screw lengths and assembly order. Inspect STEP/STL, rendered views and the local assembly guide. Use the render stage for optional stills.
+
+The mesh check samples vertical paths. Check a specific final vertical insertion independently with `uv run --group cad python -m autoeda.mech.sweep <run>/out/assembly <moving> <fixed>`. Inspect the physical fit for angled plugs, leads, moving controls and tight tolerances. Call out stand-ins and untested motion. Review before printing.

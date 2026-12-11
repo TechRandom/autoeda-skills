@@ -1,0 +1,20 @@
+{
+  "name": "UQFN-10_Texas_RSE_1.5x2mm_P0.5mm",
+  "descr": "Texas Instruments RSE (R-PUQFN-N10), 1.5 x 2.0 mm, 0.5 mm pitch, four leads on each long side and one on each end (TS3USB221A)",
+  "source": "TS3USB221A datasheet p24, land pattern 4208106-3/E: side leads 0.25 x 0.58 at 0.5 pitch, 1.85 over the rows; end leads 0.63 x 0.35, 2.35 over the ends. Pin order from the top view on p3: 10 and 5 are the end leads",
+  "attr": "smd",
+  "body": [-0.75, -1.0, 0.75, 1.0],
+  "pin1": [-1.35, -0.75],
+  "pads": [
+    {"n": "1", "at": [-0.635, -0.75], "size": [0.58, 0.25]},
+    {"n": "2", "at": [-0.635, -0.25], "size": [0.58, 0.25]},
+    {"n": "3", "at": [-0.635, 0.25], "size": [0.58, 0.25]},
+    {"n": "4", "at": [-0.635, 0.75], "size": [0.58, 0.25]},
+    {"n": "5", "at": [0.0, 0.86], "size": [0.35, 0.63]},
+    {"n": "6", "at": [0.635, 0.75], "size": [0.58, 0.25]},
+    {"n": "7", "at": [0.635, 0.25], "size": [0.58, 0.25]},
+    {"n": "8", "at": [0.635, -0.25], "size": [0.58, 0.25]},
+    {"n": "9", "at": [0.635, -0.75], "size": [0.58, 0.25]},
+    {"n": "10", "at": [0.0, -0.86], "size": [0.35, 0.63]}
+  ]
+}

@@ -1,0 +1,22 @@
+(version 1)
+# JLCPCB 1 and 2 layers: ADVISORY preferences (cheaper, higher yield, legible silkscreen).
+# Run in its own DRC pass (autoeda.kicad.check); a finding here never blocks a release.
+# Every rule carries (severity warning). Mandatory limits: jlc_rules.kicad_dru.
+
+(rule "JLC silkscreen text height"
+  (severity warning)
+  (condition "(A.Type == 'Text' || A.Type == 'Field') && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen')")
+  (constraint text_height (min 0.80mm)))
+
+(rule "Preferred via drill >= 0.3 mm"
+  (severity warning)
+  (condition "A.Type == 'Via'")
+  (constraint hole_size (min 0.30mm)))
+
+(rule "Preferred track width >= 0.15 mm"
+  (severity warning)
+  (constraint track_width (min 0.15mm)))
+
+(rule "Preferred clearance >= 0.15 mm"
+  (severity warning)
+  (constraint clearance (min 0.15mm)))

@@ -1,0 +1,14 @@
+---
+name: autoeda-circuit
+description: Design and validate AutoEDA power trees, circuits, pad mappings, schematics, boot states and electrical constraints before layout.
+---
+
+# Build the circuit
+
+Use docs/electrical.md to translate spec requirements into intent.json beside the design. For supply budgets, include a top-level currents_a map of audited net names to peak amperes. Document the source and distinguish charge currents from discharge peaks. See docs/electrical.md for assertion examples.
+
+Read the spec and [thermal model notes](references/thermal.md). Use spike/usb_ldo/design.json as a small input example. For each mode account for source limits, voltage range, average and peak current, load steps, dissipation, logic levels and startup order. Document assumptions.
+
+Map physical pads to named nets. Declare unused pins explicitly. Include programming access and test points. Match decoupling, bias, pin straps, ESD polarity and regulator support networks to cited pages. Encode independent electrical assertions from requirements. Keep generated and hand-authored fields separate. Use `uv run python -m autoeda generator-diff boards/<name>` on a board with a known trusted netlist.py before regenerating it.
+
+From the root, run `uv run python -m autoeda run boards/<name> --through check --json`, then a separate `--through schematic` run. Inspect check.json, schematic.json and the generated files in the returned directory. Use `report boards/<name> --section nets` for named pin membership. Check ERC coverage and actual symbol pin types. Treat unmatched pads, skipped checks and unknown ratings as unresolved. Repeat parity checks against the routed PCB at verification. Show the circuit by functional block and request connectivity review.

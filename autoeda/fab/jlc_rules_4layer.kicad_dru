@@ -1,0 +1,35 @@
+(version 1)
+# JLCPCB multilayer (4 layers and more), 1 oz: MANDATORY fabrication limits only. Source:
+# jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-16: track and space 0.09 mm; via 0.15 mm
+# hole / 0.25 mm diameter at the least, diameter at least hole + 0.1 mm; through-hole pad ring
+# 0.15 mm at the least; via hole to via hole 0.2 mm; copper to routed edge 0.2 mm.
+# Regenerate and re-date when JLC changes its capabilities page.
+#
+# Every rule here is an error. Preferences (0.2 mm via hole, no-surcharge via ring, 0.127 mm track
+# and space, silkscreen text height) live in jlc_advisory_4layer.kicad_dru and run in a separate DRC
+# pass (autoeda.kicad.check): in one file, a later preferred-tier warning wins over an earlier hard
+# limit and hid it. Never add a (severity ...) clause here: autoeda.fab.drc_rules refuses it.
+
+(rule "JLC min track width (multilayer)"
+  (constraint track_width (min 0.09mm)))
+
+(rule "JLC min copper clearance (multilayer)"
+  (constraint clearance (min 0.09mm)))
+
+(rule "JLC min hole"
+  (constraint hole_size (min 0.15mm)))
+
+(rule "JLC min via ring: diameter at least hole + 0.1 mm"
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.05mm)))
+
+(rule "JLC min through-hole pad ring (multilayer)"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC copper to board edge"
+  (constraint edge_clearance (min 0.20mm)))
+
+(rule "JLC via hole to via hole"
+  (condition "A.Type == 'Via' && B.Type == 'Via'")
+  (constraint hole_to_hole (min 0.20mm)))

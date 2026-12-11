@@ -1,0 +1,311 @@
+{
+  "mpn": "CS43131-CNZR",
+  "manufacturer": "Cirrus Logic",
+  "kind": "dac",
+  "lcsc": [
+    "C965907"
+  ],
+  "alternates": [],
+  "footprint": "Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm",
+  "datasheet": {
+    "lcsc": "C965907",
+    "document": "DS1155F2",
+    "pinout_page": 4,
+    "pin_table_pages": "5-6",
+    "application_page": 10,
+    "source_url": "https://www.cirrus.com/docs/ds/cs43131-datasheet.pdf"
+  },
+  "pins": {
+    "1": {
+      "name": "SCL",
+      "type": "input",
+      "max_v": 1.94,
+      "note": "I2C clock, VL domain (1.8 V)"
+    },
+    "2": {
+      "name": "SDIN1",
+      "type": "input",
+      "max_v": 1.94,
+      "note": "audio data in; weak pull-down"
+    },
+    "3": {
+      "name": "TSO",
+      "type": "nc",
+      "optional": true,
+      "review": true,
+      "note": "test output; the datasheet gives no connection: left open"
+    },
+    "4": {
+      "name": "VD",
+      "type": "power_in",
+      "max_v": 1.94,
+      "note": "digital core, 1.66-1.94 V; 0.1 uF (Fig. 2-1)"
+    },
+    "5": {
+      "name": "FILT+",
+      "type": "analog",
+      "note": "positive DAC reference; 15 uF from FILT+ to VA (Fig. 2-1)"
+    },
+    "6": {
+      "name": "FILT-",
+      "type": "analog",
+      "note": "negative DAC reference; 15 uF from FILT- to -VA (Fig. 2-1)"
+    },
+    "7": {
+      "name": "VA",
+      "type": "power_in",
+      "max_v": 1.94,
+      "note": "analogue supply 1.66-1.94 V; 2.2 uF to ground"
+    },
+    "8": {
+      "name": "GNDA",
+      "type": "ground"
+    },
+    "9": {
+      "name": "-VA",
+      "type": "analog",
+      "note": "negative rail made by the VA charge pump; 2.2 uF to ground"
+    },
+    "10": {
+      "name": "FLYP_VA",
+      "type": "analog",
+      "note": "flying capacitor, 2.2 uF to FLYN_VA"
+    },
+    "11": {
+      "name": "FLYN_VA",
+      "type": "analog",
+      "note": "flying capacitor, 2.2 uF to FLYP_VA"
+    },
+    "12": {
+      "name": "HPINA",
+      "type": "analog",
+      "optional": true,
+      "note": "alternate analogue input, unused; weak pull-down (Table 1-1)"
+    },
+    "13": {
+      "name": "HPREFA",
+      "type": "analog",
+      "note": "headphone reference: sense line to the jack's sleeve"
+    },
+    "14": {
+      "name": "HPOUTA",
+      "type": "output",
+      "note": "headphone out A = tip (section 4.5.1.1)"
+    },
+    "15": {
+      "name": "HPINB",
+      "type": "analog",
+      "optional": true,
+      "note": "alternate analogue input, unused; weak pull-down"
+    },
+    "16": {
+      "name": "HPOUTB",
+      "type": "output",
+      "note": "headphone out B = ring"
+    },
+    "17": {
+      "name": "HPREFB",
+      "type": "analog",
+      "note": "headphone reference: sense line to the jack's sleeve"
+    },
+    "18": {
+      "name": "VCP_FILT-",
+      "type": "analog",
+      "note": "negative output rail; 2.2 uF to ground (EXT_VCPFILT = 0)"
+    },
+    "19": {
+      "name": "GNDCP",
+      "type": "ground"
+    },
+    "20": {
+      "name": "FLYN_VCP",
+      "type": "analog",
+      "note": "2.2 uF to FLYC_VCP"
+    },
+    "21": {
+      "name": "VCP_FILT+",
+      "type": "analog",
+      "note": "positive output rail; 2.2 uF to ground"
+    },
+    "22": {
+      "name": "HP_DETECT",
+      "type": "input",
+      "note": "plug detect, VP domain; may sit between VCP_FILT- and VP (Table 3-13 note 4). Polarity is set by HPDETECT_INV (section 4.5.1.3)"
+    },
+    "23": {
+      "name": "FLYC_VCP",
+      "type": "analog",
+      "note": "2.2 uF to FLYP_VCP and 2.2 uF to FLYN_VCP"
+    },
+    "24": {
+      "name": "FLYP_VCP",
+      "type": "analog",
+      "note": "2.2 uF to FLYC_VCP"
+    },
+    "25": {
+      "name": "VCP",
+      "type": "power_in",
+      "max_v": 1.94,
+      "note": "charge pump supply 1.66-1.94 V; 2.2 uF"
+    },
+    "26": {
+      "name": "VP",
+      "type": "power_in",
+      "max_v": 5.25,
+      "note": "battery supply 3.0-5.25 V; 0.1 uF + 4.7 uF"
+    },
+    "27": {
+      "name": "INT",
+      "type": "open_drain",
+      "note": "interrupt, open drain, active low by default; pull-up to VL in Fig. 2-1"
+    },
+    "28": {
+      "name": "RESET",
+      "type": "input",
+      "max_v": 5.25,
+      "review": true,
+      "note": "active low, VP domain (Table 1-1). The table gives no VIH for it; driven from 3.3 V logic with VP at 3.0 V or more"
+    },
+    "29": {
+      "name": "DSDB/LRCK2",
+      "type": "bidir",
+      "optional": true,
+      "note": "unused; weak pull-down"
+    },
+    "30": {
+      "name": "ADR",
+      "type": "input",
+      "max_v": 1.94,
+      "note": "I2C address bit; to ground or VL"
+    },
+    "31": {
+      "name": "VL",
+      "type": "power_in",
+      "max_v": 1.94,
+      "note": "logic supply 1.66-1.94 V (recommended operating conditions): 1.8 V only"
+    },
+    "32": {
+      "name": "DSDCLK/SCLK2",
+      "type": "bidir",
+      "optional": true,
+      "note": "unused; weak pull-down"
+    },
+    "33": {
+      "name": "CLKOUT",
+      "type": "output",
+      "optional": true,
+      "note": "clock output, unused"
+    },
+    "34": {
+      "name": "SCLK1",
+      "type": "bidir",
+      "max_v": 1.94,
+      "note": "bit clock, output in master mode"
+    },
+    "35": {
+      "name": "GNDD",
+      "type": "ground"
+    },
+    "36": {
+      "name": "XTO",
+      "type": "output",
+      "note": "crystal out"
+    },
+    "37": {
+      "name": "XTI/MCLK",
+      "type": "input",
+      "max_v": 1.94,
+      "note": "crystal in: 22.5792 or 24.576 MHz (Table 3-15)"
+    },
+    "38": {
+      "name": "LRCK1",
+      "type": "bidir",
+      "max_v": 1.94,
+      "note": "word clock, output in master mode"
+    },
+    "39": {
+      "name": "SDA",
+      "type": "bidir",
+      "max_v": 1.94,
+      "note": "I2C data, open drain"
+    },
+    "40": {
+      "name": "DSDA/SDIN2",
+      "type": "input",
+      "optional": true,
+      "note": "unused; weak pull-down"
+    },
+    "41": {
+      "name": "EP",
+      "type": "ground",
+      "note": "thermal pad to the ground area under the chip (section 8.4, Table 1-1 ground pins)"
+    }
+  },
+  "limits": {
+    "hp_power_32ohm_mw": 30.8,
+    "dynamic_range_32ohm_db": 123,
+    "play_mw": 26,
+    "va_ma": 3.8,
+    "vcp_ma": 7.8,
+    "vd_ma": 2.8,
+    "source": "DS1155F2 analogue output tables and Table 3-16 (power consumption)"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "31",
+      "min_f": 1e-07,
+      "source": "Cirrus DS1155F2 Table 1-1 (p5-6) and Fig. 2-1 (p10)",
+      "max_dist_mm": 4
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "4",
+      "min_f": 1e-07,
+      "source": "Cirrus DS1155F2 Table 1-1 (p5-6) and Fig. 2-1 (p10)",
+      "max_dist_mm": 4
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "7",
+      "min_f": 2.2e-06,
+      "source": "Cirrus DS1155F2 Table 1-1 (p5-6) and Fig. 2-1 (p10)",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "9",
+      "min_f": 2.2e-06,
+      "source": "Cirrus DS1155F2 Table 1-1 (p5-6) and Fig. 2-1 (p10)",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "25",
+      "min_f": 2.2e-06,
+      "source": "Cirrus DS1155F2 Table 1-1 (p5-6) and Fig. 2-1 (p10), VCP_FILT configuration EXT_VCPFILT = 0",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "21",
+      "min_f": 2.2e-06,
+      "source": "Cirrus DS1155F2 Table 1-1 (p5-6) and Fig. 2-1 (p10)",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "18",
+      "min_f": 2.2e-06,
+      "source": "Cirrus DS1155F2 Table 1-1 (p5-6) and Fig. 2-1 (p10)",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "26",
+      "min_f": 4.7e-06,
+      "source": "Cirrus DS1155F2 Table 1-1 (p5-6) and Fig. 2-1 (p10)",
+      "max_dist_mm": 6
+    }
+  ]
+}

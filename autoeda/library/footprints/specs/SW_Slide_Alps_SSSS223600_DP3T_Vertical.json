@@ -1,0 +1,18 @@
+{
+  "name": "SW_Slide_Alps_SSSS223600_DP3T_Vertical",
+  "descr": "Alps Alpine SSSS223600, slide switch, 2 poles 3 positions, actuator pointing up, through-hole, 13 x 3.5 mm body 3.5 mm high, 2 mm travel; terminals 1-4 in one row, 5-8 in the other, no terminal at the centre",
+  "source": "Alps SSSS2 catalogue p93 (data/datasheets/C255513 p2), drawing No. 4: 8 holes 0.8 dia, 2 mm pitch with the centre position empty, rows 3.3 apart; circuit diagram p96 (p5)",
+  "attr": "through_hole",
+  "body": [-6.5, -1.75, 6.5, 1.75],
+  "pin1": [-4.0, -3.0],
+  "pads": [
+    {"n": "1", "at": [-4.0, -1.65], "size": [1.4, 1.4], "drill": 0.9, "square": true},
+    {"n": "2", "at": [-2.0, -1.65], "size": [1.4, 1.4], "drill": 0.9},
+    {"n": "3", "at": [2.0, -1.65], "size": [1.4, 1.4], "drill": 0.9},
+    {"n": "4", "at": [4.0, -1.65], "size": [1.4, 1.4], "drill": 0.9},
+    {"n": "5", "at": [-4.0, 1.65], "size": [1.4, 1.4], "drill": 0.9},
+    {"n": "6", "at": [-2.0, 1.65], "size": [1.4, 1.4], "drill": 0.9},
+    {"n": "7", "at": [2.0, 1.65], "size": [1.4, 1.4], "drill": 0.9},
+    {"n": "8", "at": [4.0, 1.65], "size": [1.4, 1.4], "drill": 0.9}
+  ]
+}

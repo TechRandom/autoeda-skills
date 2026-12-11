@@ -1,0 +1,29 @@
+{
+  "mpn": "B2B-PH-K-S(LF)(SN)",
+  "manufacturer": "JST",
+  "kind": "connector",
+  "lcsc": [
+    "C131337"
+  ],
+  "alternates": [],
+  "footprint": "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+  "datasheet": {
+    "lcsc": "C131337"
+  },
+  "pins": {
+    "1": {
+      "name": "BAT-",
+      "type": "passive",
+      "review": true,
+      "note": "LiPo pack polarity on JST-PH is NOT standardised (Adafruit/SparkFun vs many Chinese packs are reversed). Check your battery before plugging in."
+    },
+    "2": {
+      "name": "BAT+",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "current_max_a": 2.0
+  },
+  "requires": []
+}

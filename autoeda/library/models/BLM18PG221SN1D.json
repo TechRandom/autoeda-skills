@@ -1,0 +1,31 @@
+{
+  "mpn": "BLM18PG221SN1D",
+  "manufacturer": "Murata",
+  "kind": "ferrite",
+  "lcsc": [
+    "C80165"
+  ],
+  "alternates": [],
+  "footprint": "Inductor_SMD:L_0603_1608Metric",
+  "datasheet": {
+    "lcsc": "C80165",
+    "document": "Murata BLM18PG",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive"
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "z_100mhz_ohm": 220,
+    "i_a": 1.4,
+    "dcr_ohm": 0.1
+  },
+  "requires": []
+}

@@ -1,0 +1,24 @@
+{
+  "mpn": "XC6206P332MR-G",
+  "manufacturer": "Torex Semicon",
+  "kind": "ldo",
+  "lcsc": ["C5446"],
+  "alternates": [
+    { "mpn": "XC6206P332MR", "manufacturer": "UMW Youtai Semiconductor", "lcsc": "C347376",
+      "note": "pin-compatible clone; JLC Extended; check dropout and PSRR before swapping" }
+  ],
+  "footprint": "Package_TO_SOT_SMD:SOT-23-3",
+  "datasheet": { "lcsc": "C5446", "pinout_page": 2 },
+  "pins": {
+    "1": { "name": "VSS",  "type": "ground" },
+    "2": { "name": "VOUT", "type": "power_out", "voltage": 3.3 },
+    "3": { "name": "VIN",  "type": "power_in", "max_v": 6.0 }
+  },
+  "limits": { "iout_max_a": 0.2 },
+  "requires": [
+    { "kind": "cap_to_ground", "pin": "3", "min_f": 1e-6, "max_dist_mm": 6,
+      "source": "datasheet p1/p3 typical application: CIN 1.0 uF ceramic" },
+    { "kind": "cap_to_ground", "pin": "2", "min_f": 1e-6, "max_dist_mm": 6,
+      "source": "datasheet typical application: CL 1.0 uF ceramic" }
+  ]
+}

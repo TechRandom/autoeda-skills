@@ -1,0 +1,31 @@
+{
+  "mpn": "SS34",
+  "manufacturer": "MDD Microdiode Semiconductor",
+  "kind": "diode",
+  "lcsc": [
+    "C8678"
+  ],
+  "alternates": [],
+  "footprint": "Diode_SMD:D_SMA",
+  "datasheet": {
+    "lcsc": "C8678",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "K",
+      "type": "cathode",
+      "note": "KiCad D_SMA pad 1 = cathode band"
+    },
+    "2": {
+      "name": "A",
+      "type": "anode"
+    }
+  },
+  "limits": {
+    "vr_max_v": 40,
+    "if_max_a": 3.0,
+    "vf_v_at_1a": 0.5
+  },
+  "requires": []
+}

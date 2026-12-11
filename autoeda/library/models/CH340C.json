@@ -1,0 +1,113 @@
+{
+  "mpn": "CH340C",
+  "manufacturer": "WCH Jiangsu Qin Heng",
+  "kind": "usb_uart",
+  "lcsc": [
+    "C84681"
+  ],
+  "alternates": [],
+  "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+  "datasheet": {
+    "lcsc": "C84681",
+    "pinout_page": 3,
+    "notes": "Built-in clock: no crystal. At 3.3 V supply tie V3 to VCC (p3). UD+/UD- connect directly, no series resistors (p2)."
+  },
+  "pins": {
+    "1": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "2": {
+      "name": "TXD",
+      "type": "output"
+    },
+    "3": {
+      "name": "RXD",
+      "type": "input"
+    },
+    "4": {
+      "name": "V3",
+      "type": "power_in",
+      "max_v": 3.6,
+      "note": "tie to VCC when VCC = 3.3 V"
+    },
+    "5": {
+      "name": "UD+",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "UD-",
+      "type": "bidir"
+    },
+    "7": {
+      "name": "NC",
+      "type": "nc",
+      "note": "XI unused on CH340C: must be left floating (p3)"
+    },
+    "8": {
+      "name": "OUT#",
+      "type": "output",
+      "optional": true
+    },
+    "9": {
+      "name": "CTS#",
+      "type": "input",
+      "optional": true
+    },
+    "10": {
+      "name": "DSR#",
+      "type": "input",
+      "optional": true
+    },
+    "11": {
+      "name": "RI#",
+      "type": "input",
+      "optional": true
+    },
+    "12": {
+      "name": "DCD#",
+      "type": "input",
+      "optional": true
+    },
+    "13": {
+      "name": "DTR#",
+      "type": "output"
+    },
+    "14": {
+      "name": "RTS#",
+      "type": "output"
+    },
+    "15": {
+      "name": "R232",
+      "type": "input",
+      "optional": true,
+      "note": "internal pull-down; leave open"
+    },
+    "16": {
+      "name": "VCC",
+      "type": "power_in",
+      "max_v": 5.5
+    }
+  },
+  "limits": {},
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "16",
+      "min_f": 1e-07,
+      "max_dist_mm": 5,
+      "source": "datasheet p3: VCC needs external 0.1 uF decoupling"
+    },
+    {
+      "kind": "same_net",
+      "pin": "4",
+      "as_pin": "16",
+      "source": "datasheet p3: at 3.3 V supply connect V3 to VCC"
+    },
+    {
+      "kind": "must_float",
+      "pin": "7",
+      "source": "datasheet p3: CH340C pin 7 must be suspended"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mpn": "KT-0603R",
+  "manufacturer": "Hubei KENTO Elec",
+  "kind": "led",
+  "lcsc": ["C2286"],
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "datasheet": { "lcsc": "C2286", "pinout_page": 2 },
+  "pins": {
+    "1": { "name": "K", "type": "cathode" },
+    "2": { "name": "A", "type": "anode" }
+  },
+  "pad_note": "Keyed by KiCad footprint pads (pad 1 = cathode). The physical part's own numbering is reversed: datasheet p2 shows its pin 2 as the cathode, marked green. Check orientation in JLC's preview.",
+  "limits": { "vf_v": 2.0, "if_max_a": 0.02, "if_min_visible_a": 0.0005 }
+}

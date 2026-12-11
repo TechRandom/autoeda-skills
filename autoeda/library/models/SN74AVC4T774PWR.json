@@ -1,0 +1,117 @@
+{
+  "mpn": "SN74AVC4T774PWR",
+  "manufacturer": "Texas Instruments",
+  "kind": "level_shifter",
+  "lcsc": [
+    "C129363"
+  ],
+  "alternates": [],
+  "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+  "datasheet": {
+    "lcsc": "C129363",
+    "document": "SN74AVC4T774 SCES693",
+    "pinout_page": 4,
+    "note": "PW column. DIR and OE are VCCA-referenced; DIR high = A to B"
+  },
+  "pins": {
+    "1": {
+      "name": "DIR1",
+      "type": "input",
+      "max_v": 3.6
+    },
+    "2": {
+      "name": "DIR2",
+      "type": "input",
+      "max_v": 3.6
+    },
+    "3": {
+      "name": "A1",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "4": {
+      "name": "A2",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "5": {
+      "name": "A3",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "6": {
+      "name": "A4",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "7": {
+      "name": "DIR3",
+      "type": "input",
+      "max_v": 3.6
+    },
+    "8": {
+      "name": "DIR4",
+      "type": "input",
+      "max_v": 3.6
+    },
+    "9": {
+      "name": "OE",
+      "type": "input",
+      "max_v": 3.6,
+      "note": "high = all outputs off; pull up to VCCA and enable once both supplies are up"
+    },
+    "10": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "11": {
+      "name": "B4",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "12": {
+      "name": "B3",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "13": {
+      "name": "B2",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "14": {
+      "name": "B1",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "15": {
+      "name": "VCCB",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "16": {
+      "name": "VCCA",
+      "type": "power_in",
+      "max_v": 3.6
+    }
+  },
+  "limits": {
+    "note": "either supply at ground puts both ports in high impedance (VCC isolation, p1)"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "15",
+      "min_f": 1e-07,
+      "source": "0.1 uF at each supply",
+      "max_dist_mm": 4
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "16",
+      "min_f": 1e-07,
+      "source": "0.1 uF at each supply",
+      "max_dist_mm": 4
+    }
+  ]
+}

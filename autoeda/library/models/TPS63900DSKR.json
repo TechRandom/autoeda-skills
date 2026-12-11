@@ -1,0 +1,101 @@
+{
+  "mpn": "TPS63900DSKR",
+  "manufacturer": "Texas Instruments",
+  "kind": "buck_boost",
+  "lcsc": [
+    "C1518762"
+  ],
+  "alternates": [],
+  "footprint": "Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm",
+  "datasheet": {
+    "lcsc": "C1518762",
+    "document": "TPS63900 SLVSET3D",
+    "pinout_page": 4,
+    "settings_pages": "13-15"
+  },
+  "pins": {
+    "1": {
+      "name": "EN",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "high = on; must not float"
+    },
+    "2": {
+      "name": "SEL",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "low selects VO(1), set by CFG3"
+    },
+    "3": {
+      "name": "CFG1",
+      "type": "analog",
+      "note": "resistor to ground: VO(2); 0 ohm = 1.8 V (Table 7-2). Unused with SEL low"
+    },
+    "4": {
+      "name": "CFG2",
+      "type": "analog",
+      "note": "resistor to ground: input current limit; 0 ohm = unlimited (Table 7-2)"
+    },
+    "5": {
+      "name": "CFG3",
+      "type": "analog",
+      "note": "resistor to ground: VO(1); 16.2 k = 3.3 V (Table 7-3)"
+    },
+    "6": {
+      "name": "VOUT",
+      "type": "power_out",
+      "voltage": 3.3,
+      "note": "3.3 V with CFG3 = 16.2 k and SEL low"
+    },
+    "7": {
+      "name": "LX2",
+      "type": "passive"
+    },
+    "8": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "9": {
+      "name": "LX1",
+      "type": "passive"
+    },
+    "10": {
+      "name": "VIN",
+      "type": "power_in",
+      "max_v": 5.5
+    },
+    "11": {
+      "name": "EP",
+      "type": "ground",
+      "note": "thermal pad: to ground for correct operation (pin functions)"
+    }
+  },
+  "limits": {
+    "iout_a": 0.4,
+    "iq_ua": 0.075,
+    "source": "p1, recommended operating conditions"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "10",
+      "min_f": 9.999999999999999e-06,
+      "source": "Table 8-5: 10 uF input",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "6",
+      "min_f": 2.2e-05,
+      "source": "Table 8-5: 22 uF output",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "resistor_to_ground",
+      "pin": "5",
+      "ohms": 16200,
+      "tolerance": 0.02,
+      "source": "Table 7-3: 3.3 V = 16.2 k"
+    }
+  ]
+}

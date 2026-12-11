@@ -1,0 +1,38 @@
+{
+  "mpn": "S3B-PH-SM4-TB(LF)(SN)",
+  "manufacturer": "JST",
+  "kind": "connector",
+  "lcsc": [
+    "C265101"
+  ],
+  "alternates": [],
+  "footprint": "Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal",
+  "datasheet": {
+    "lcsc": "C265101",
+    "document": "JST PH",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive"
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    },
+    "3": {
+      "name": "3",
+      "type": "passive"
+    },
+    "MP": {
+      "name": "MP",
+      "type": "shield",
+      "note": "solder tabs"
+    }
+  },
+  "limits": {
+    "current_a": 2.0
+  },
+  "requires": []
+}

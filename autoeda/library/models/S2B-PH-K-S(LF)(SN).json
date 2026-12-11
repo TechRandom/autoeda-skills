@@ -1,0 +1,60 @@
+{
+  "mpn": "S2B-PH-K-S(LF)(SN)",
+  "manufacturer": "JST",
+  "kind": "connector",
+  "lcsc": [
+    "C173752"
+  ],
+  "alternates": [
+    {
+      "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C295747",
+      "note": "surface-mount side entry, 5.5 mm high (0.7 mm taller); different footprint"
+    },
+    {
+      "mpn": "B2B-PH-K-S(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C131337",
+      "note": "top entry: 6.0 mm high, 8.0 mm with the plug in, wires leave upwards"
+    }
+  ],
+  "footprint": "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
+  "datasheet": {
+    "lcsc": "C173752",
+    "dimension_page": 2
+  },
+  "pins": {
+    "1": {
+      "name": "BAT-",
+      "type": "passive",
+      "review": true,
+      "note": "LiPo pack polarity on JST-PH is NOT standardised (Adafruit/SparkFun vs many Chinese packs are reversed). Check your battery before plugging in."
+    },
+    "2": {
+      "name": "BAT+",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "current_max_a": 2.0
+  },
+  "requires": [],
+  "mechanical": {
+    "board_edge": {
+      "facing": "+y",
+      "origin_to_mouth_mm": 6.25,
+      "origin_to_edge_mm": 11.25,
+      "reserve_to_edge": true,
+      "plug": {
+        "width_mm": 5.8,
+        "tail_mm": 2.0
+      },
+      "source": "KiCad footprint: pins at y = 0, body from y = -1.35 to +6.25 with the mouth at +6.25 (JST PH datasheet p2, side entry type: 6.25). Plug PHR-2 is 5.8 mm wide (p2, housing table). Its tail stands 2.0 mm out of the header: 8.0 mm mated height (p1) less the 6.0 mm top-entry header (p2).",
+      "review": true,
+      "note": "The edge is 5 mm past the mouth: the 2.0 mm plug tail plus 3 mm for the wires to turn down (about two wire diameters, a rule of thumb). The tail figure is derived from the top-entry header and assumed equal for the side-entry one."
+    },
+    "height_mm": 4.8,
+    "height_source": "JST PH datasheet p2, through-hole shrouded header, side entry type: 4.8 mm above the board (top entry type: 6 mm, 8.0 mm mated per p1)."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "mpn": "SHT40-CD1B-R3",
+  "manufacturer": "Sensirion",
+  "kind": "sensor",
+  "lcsc": ["C7461852"],
+  "alternates": [
+    { "mpn": "SHT40-AD1F-R2", "manufacturer": "Sensirion", "lcsc": "C7461846",
+      "note": "same pinout and footprint; different I2C address and filter cap variant" }
+  ],
+  "footprint": "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad",
+  "datasheet": {
+    "lcsc": null,
+    "url": "https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf",
+    "local": "data/datasheets/C7461852/C7461852.pdf",
+    "version": "7.3",
+    "pinout_page": 17,
+    "package_page": 15,
+    "notes": "LCSC has no datasheet link; fetched from Sensirion's product page on 2026-11-14. I2C address depends on the variant letter; confirm in firmware."
+  },
+  "pins": {
+    "1": { "name": "SDA", "type": "open_drain",
+           "source": "p17 section 5.4: pin 1 SDA, 2 SCL, 3 VDD, 4 VSS" },
+    "2": { "name": "SCL", "type": "input" },
+    "3": { "name": "VDD", "type": "power_in", "max_v": 3.6 },
+    "4": { "name": "VSS", "type": "ground" }
+  },
+  "limits": { "vdd_min_v": 1.08, "vdd_max_v": 3.6 },
+  "requires": [
+    { "kind": "cap_to_ground", "pin": "3", "min_f": 1e-7, "max_dist_mm": 4,
+      "source": "standard I2C sensor decoupling (100 nF)" },
+    { "kind": "resistor_to_net", "pin": "1", "to_pin": "3", "ohms_min": 1000, "ohms_max": 10000,
+      "source": "I2C SDA pull-up" },
+    { "kind": "resistor_to_net", "pin": "2", "to_pin": "3", "ohms_min": 1000, "ohms_max": 10000,
+      "source": "I2C SCL pull-up" }
+  ],
+  "mechanical": {
+    "body": {
+      "shape": "dfn_sensor",
+      "body": 1.5,
+      "height": 0.54,
+      "opening_diameter": 0.6,
+      "pad_length": 0.3,
+      "pad_width": 0.3,
+      "pad_pitch": 0.8,
+      "pad_height": 0.2,
+      "pin1_dot": [
+        -0.5,
+        -0.5
+      ],
+      "source": "Sensirion SHT4x datasheet v7.3 (data/datasheets/C7461852), p15 Figure 15: body 1.5 +-0.1 square, 0.54 +-0.05 high, sensor opening 0.6 diameter centred on top, pads 0.3 x 0.3 at 0.8 pitch, side terminals 0.2 high. Pin-1 dot top-left per p17 Figure 18.",
+      "estimated": "Depth of the opening and the exact position of the pin-1 dot are not dimensioned."
+    },
+    "model3d": {
+      "file": "SHT40-CD1B-R3.step"
+    }
+  },
+  "thermal": {
+    "sensitive": "measures air temperature and humidity: heat from the board reads as error",
+    "source": "Sensirion SHT4x datasheet v7.3 section 2.5 'Design In' points to the design guide: keep the sensor away from heat sources. No distance is given; the tool's default applies."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "mpn": "TPS22919DCKR",
+  "manufacturer": "Texas Instruments",
+  "kind": "load_switch",
+  "lcsc": [
+    "C2149796"
+  ],
+  "alternates": [],
+  "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+  "datasheet": {
+    "lcsc": "C2149796",
+    "document": "TPS22919 SLVSEA5",
+    "pinout_page": 3
+  },
+  "pins": {
+    "1": {
+      "name": "IN",
+      "type": "power_in",
+      "max_v": 5.5
+    },
+    "2": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "3": {
+      "name": "ON",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "high (1 V or more) = on; do not float"
+    },
+    "4": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "5": {
+      "name": "QOD",
+      "type": "passive",
+      "note": "tied to VOUT: discharges the output through the internal resistor when off"
+    },
+    "6": {
+      "name": "VOUT",
+      "type": "power_out",
+      "note": "follows IN"
+    }
+  },
+  "limits": {
+    "imax_a": 1.5,
+    "ron_mohm": 89,
+    "shutdown_na": 2
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "1",
+      "min_f": 1e-06,
+      "source": "application information: 1 uF at IN",
+      "max_dist_mm": 5
+    }
+  ]
+}

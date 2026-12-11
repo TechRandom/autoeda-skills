@@ -1,0 +1,206 @@
+{
+  "mpn": "TYPE-C-31-M-12",
+  "manufacturer": "Korean Hroparts Elec",
+  "kind": "connector",
+  "lcsc": [
+    "C165948"
+  ],
+  "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "datasheet": {
+    "lcsc": "C165948"
+  },
+  "pins": {
+    "A4": {
+      "name": "VBUS",
+      "type": "power_out",
+      "voltage": 5.0,
+      "note": "external supply enters here"
+    },
+    "A9": {
+      "name": "VBUS",
+      "type": "power_out",
+      "voltage": 5.0
+    },
+    "B4": {
+      "name": "VBUS",
+      "type": "power_out",
+      "voltage": 5.0
+    },
+    "B9": {
+      "name": "VBUS",
+      "type": "power_out",
+      "voltage": 5.0
+    },
+    "A1": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "A12": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "B1": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "B12": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "SH": {
+      "name": "SHIELD",
+      "type": "shield"
+    },
+    "A5": {
+      "name": "CC1",
+      "type": "bidir"
+    },
+    "B5": {
+      "name": "CC2",
+      "type": "bidir"
+    },
+    "A6": {
+      "name": "D+",
+      "type": "bidir",
+      "optional": true
+    },
+    "B6": {
+      "name": "D+",
+      "type": "bidir",
+      "optional": true
+    },
+    "A7": {
+      "name": "D-",
+      "type": "bidir",
+      "optional": true
+    },
+    "B7": {
+      "name": "D-",
+      "type": "bidir",
+      "optional": true
+    },
+    "A8": {
+      "name": "SBU1",
+      "type": "bidir",
+      "optional": true
+    },
+    "B8": {
+      "name": "SBU2",
+      "type": "bidir",
+      "optional": true
+    }
+  },
+  "requires": [
+    {
+      "kind": "resistor_to_ground",
+      "pin": "A5",
+      "ohms": 5100,
+      "tolerance": 0.2,
+      "source": "USB Type-C spec: sink advertises Rd = 5.1 kOhm on each CC pin"
+    },
+    {
+      "kind": "resistor_to_ground",
+      "pin": "B5",
+      "ohms": 5100,
+      "tolerance": 0.2,
+      "source": "USB Type-C spec: Rd on CC2 as well, or a flipped cable gets no 5 V"
+    }
+  ],
+  "limits": {
+    "vbus_max_v": 5.5
+  },
+  "mechanical": {
+    "body": {
+      "shape": "usb_c_receptacle",
+      "width": 8.94,
+      "length": 7.35,
+      "height": 3.26,
+      "mouth_width": 8.34,
+      "mouth_height": 2.56,
+      "tongue_thickness": 0.7,
+      "legs_span": 8.64,
+      "leg_below": 1.01,
+      "pegs_span": 5.78,
+      "peg_diameter": 0.5,
+      "mouth_at_y": 3.65,
+      "legs_at_y": [
+        [
+          -3.13,
+          1.1
+        ],
+        [
+          1.05,
+          0.8
+        ]
+      ],
+      "pegs_at_y": -2.6,
+      "tails": [
+        [
+          -3.25,
+          0.6
+        ],
+        [
+          -2.45,
+          0.6
+        ],
+        [
+          -1.75,
+          0.3
+        ],
+        [
+          -1.25,
+          0.3
+        ],
+        [
+          -0.75,
+          0.3
+        ],
+        [
+          -0.25,
+          0.3
+        ],
+        [
+          0.25,
+          0.3
+        ],
+        [
+          0.75,
+          0.3
+        ],
+        [
+          1.25,
+          0.3
+        ],
+        [
+          1.75,
+          0.3
+        ],
+        [
+          2.45,
+          0.6
+        ],
+        [
+          3.25,
+          0.6
+        ]
+      ],
+      "tongue_width": 6.69,
+      "tongue_setback": 0.9,
+      "rear_block": 1.6,
+      "tail_length": 1.0,
+      "source": "HRO TYPE-C-31-M-12 outline drawing dated 2020.12.08 (data/datasheets/C165948, p1): shell 8.94 x 7.35 x 3.26, mouth 8.34 x 2.56, tongue 0.70 thick, 8.64 over the shell legs, legs 1.01 below the seating plane and 1.10 / 0.80 wide, two 0.50 pegs 5.78 apart. Positions along y (mouth, legs, pegs, tails) are the KiCad footprint's pads and F.Fab outline.",
+      "estimated": "tongue_width (6.69, the USB Type-C figure; the drawing does not dimension it), tongue_setback, rear_block and tail_length are not on the drawing. Which leg pair is the 1.10 one is inferred from the footprint's longer rear slots."
+    },
+    "model3d": {
+      "file": "TYPE-C-31-M-12.step"
+    },
+    "board_edge": {
+      "facing": "+y",
+      "origin_to_edge_mm": 3.65,
+      "origin_to_mouth_mm": 3.65,
+      "mouth_past_edge_mm": 0.99,
+      "source": "KiCad footprint F.Fab body front (the mouth) at local y = +3.65 mm. origin_to_edge_mm puts the mouth on the board edge, the default. mouth_past_edge_mm is the manufacturer's own board edge, used when the mouth has to reach further out: recommended layout (data/datasheets/C165948, p1) has the PCB edge 5.79 mm from the rear shell legs, the leg rows 4.18 mm apart and the mouth 2.60 mm ahead of the front legs, so the mouth stands 2.60 - (5.79 - 4.18) = 0.99 mm past the edge",
+      "axis_height_mm": 1.63
+    }
+  }
+}

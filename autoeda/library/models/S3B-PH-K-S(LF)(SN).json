@@ -1,0 +1,56 @@
+{
+  "mpn": "S3B-PH-K-S(LF)(SN)",
+  "manufacturer": "JST",
+  "kind": "connector",
+  "lcsc": [
+    "C157929"
+  ],
+  "alternates": [
+    {
+      "mpn": "S3B-PH-SM4-TB(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C265101",
+      "note": "surface-mount side entry, larger footprint"
+    }
+  ],
+  "footprint": "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal",
+  "datasheet": {
+    "lcsc": "C173752",
+    "dimension_page": 2
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive"
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    },
+    "3": {
+      "name": "3",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "current_max_a": 2.0
+  },
+  "requires": [],
+  "mechanical": {
+    "board_edge": {
+      "facing": "+y",
+      "origin_to_mouth_mm": 6.25,
+      "origin_to_edge_mm": 11.25,
+      "reserve_to_edge": true,
+      "plug": {
+        "width_mm": 7.8,
+        "tail_mm": 2.0
+      },
+      "source": "KiCad footprint: pins at y = 0, mouth at +6.25 as on the 2-pin part (JST PH datasheet p2, side entry type). Plug PHR-3 is 7.8 mm wide (p2, housing table: A 4.0, B 7.8). Tail as on the 2-pin part.",
+      "review": true,
+      "note": "The edge is 5 mm past the mouth: the 2.0 mm plug tail plus 3 mm for the wires to turn down (about two wire diameters, a rule of thumb). The tail figure is derived from the top-entry header and assumed equal for the side-entry one."
+    },
+    "height_mm": 4.8,
+    "height_source": "JST PH datasheet p2, through-hole shrouded header, side entry type: 4.8 mm above the board (top entry type: 6 mm, 8.0 mm mated per p1)."
+  }
+}

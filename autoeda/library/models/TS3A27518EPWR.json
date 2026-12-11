@@ -1,0 +1,166 @@
+{
+  "mpn": "TS3A27518EPWR",
+  "manufacturer": "Texas Instruments",
+  "kind": "analog_switch",
+  "lcsc": [
+    "C443721"
+  ],
+  "alternates": [],
+  "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+  "datasheet": {
+    "lcsc": "C443721",
+    "document": "TS3A27518E SCDS260E",
+    "pinout_page": 3,
+    "note": "PW column of the pin functions table"
+  },
+  "pins": {
+    "1": {
+      "name": "NC2",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is low"
+    },
+    "2": {
+      "name": "NC1",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is low"
+    },
+    "3": {
+      "name": "N.C.",
+      "type": "nc",
+      "optional": true
+    },
+    "4": {
+      "name": "COM1",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "5": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "6": {
+      "name": "COM2",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "7": {
+      "name": "COM3",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "8": {
+      "name": "VCC",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "9": {
+      "name": "COM4",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "10": {
+      "name": "COM5",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "11": {
+      "name": "NO1",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is high"
+    },
+    "12": {
+      "name": "COM6",
+      "type": "bidir",
+      "max_v": 3.6
+    },
+    "13": {
+      "name": "NO2",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is high"
+    },
+    "14": {
+      "name": "IN2",
+      "type": "input",
+      "max_v": 3.6,
+      "note": "selects channels 4-6"
+    },
+    "15": {
+      "name": "NO3",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is high"
+    },
+    "16": {
+      "name": "NO6",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is high"
+    },
+    "17": {
+      "name": "NO4",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is high"
+    },
+    "18": {
+      "name": "NO5",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is high"
+    },
+    "19": {
+      "name": "NC5",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is low"
+    },
+    "20": {
+      "name": "EN",
+      "type": "input",
+      "max_v": 3.6,
+      "note": "low = switches enabled, high = all off (Table 2, function table)"
+    },
+    "21": {
+      "name": "NC4",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is low"
+    },
+    "22": {
+      "name": "NC6",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is low"
+    },
+    "23": {
+      "name": "NC3",
+      "type": "bidir",
+      "max_v": 3.6,
+      "note": "connected to COM when IN is low"
+    },
+    "24": {
+      "name": "IN1",
+      "type": "input",
+      "max_v": 3.6,
+      "note": "selects channels 1-3"
+    }
+  },
+  "limits": {
+    "vcc_min_v": 1.65,
+    "vcc_max_v": 3.6,
+    "ron_ohm": 6.2
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "8",
+      "min_f": 1e-07,
+      "source": "0.1 uF at VCC",
+      "max_dist_mm": 4
+    }
+  ]
+}

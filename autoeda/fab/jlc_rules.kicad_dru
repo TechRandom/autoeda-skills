@@ -1,0 +1,32 @@
+(version 1)
+# JLCPCB 1 and 2 layers, 1 oz: MANDATORY fabrication limits only. Source:
+# jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-13. Regenerate and re-date when JLC changes it.
+#
+# Every rule here is an error. Preferences live in jlc_advisory.kicad_dru and run in a separate DRC
+# pass (autoeda.kicad.check): KiCad evaluates custom rules last-to-first and the first match wins,
+# so a preferred-tier warning placed after a hard limit hid the hard limit (a 0.06 mm track showed
+# only as "preferred width" warning). Never add a (severity ...) clause to this file:
+# autoeda.fab.drc_rules refuses a mandatory file that has one.
+#
+# These rules override the project's own constraints and net classes in the same pass, so the
+# project (board setup and net classes) is checked in its own pass too; a board passes only if
+# both passes are clean.
+
+(rule "JLC min track width"
+  (constraint track_width (min 0.10mm)))
+
+(rule "JLC min copper clearance"
+  (constraint clearance (min 0.10mm)))
+
+(rule "JLC min hole"
+  (constraint hole_size (min 0.15mm)))
+
+(rule "JLC min via annular ring (2-layer)"
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.18mm)))
+
+(rule "JLC copper to board edge"
+  (constraint edge_clearance (min 0.20mm)))
+
+(rule "JLC hole to hole"
+  (constraint hole_to_hole (min 0.50mm)))

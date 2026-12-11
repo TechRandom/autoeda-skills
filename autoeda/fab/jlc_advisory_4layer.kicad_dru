@@ -1,0 +1,28 @@
+(version 1)
+# JLCPCB multilayer: ADVISORY preferences (no surcharge, higher yield, legible silkscreen). JLC: a
+# 0.2 or 0.25 mm hole with a diameter under 0.45 mm "will cost more"; through-hole ring 0.20 mm
+# recommended. Run in its own DRC pass (autoeda.kicad.check); a finding here never blocks a release.
+# Every rule carries (severity warning). Mandatory limits: jlc_rules_4layer.kicad_dru.
+
+(rule "JLC silkscreen text height"
+  (severity warning)
+  (condition "(A.Type == 'Text' || A.Type == 'Field') && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen')")
+  (constraint text_height (min 0.80mm)))
+
+(rule "Preferred via: 0.2 mm hole or more"
+  (severity warning)
+  (condition "A.Type == 'Via'")
+  (constraint hole_size (min 0.20mm)))
+
+(rule "Preferred via: ring 0.125 mm or more (0.45 mm on a 0.2 mm hole: no surcharge)"
+  (severity warning)
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.12mm)))
+
+(rule "Preferred track width >= 0.127 mm"
+  (severity warning)
+  (constraint track_width (min 0.127mm)))
+
+(rule "Preferred clearance >= 0.127 mm"
+  (severity warning)
+  (constraint clearance (min 0.127mm)))

@@ -1,0 +1,24 @@
+{
+  "mpn": "LP753450",
+  "maker": "LiPol Battery Co.",
+  "what": "battery",
+  "description": "Lithium polymer pouch cell, 3.7 V 1500 mAh (5.55 Wh), with protection circuit",
+  "electrical": {"voltage_v": 3.7, "capacity_mah": 1500, "energy_wh": 5.55, "protection": true,
+                 "thermistor": "none as listed; the maker adds an NTC and a connector to order"},
+  "body": {"shape": "pouch", "length": 51.0, "width": 34.0, "height": 7.5,
+           "source": "lithium-polymer-batteries.com, LP753450 product page read 2026-11-18: 7.5 mm thick, 34 mm wide, 51 mm long, protection circuit and 50 mm wires, JST ACHR-02V-S as listed; 'NTC and connector can be added as your request'",
+           "estimated": "no drawing was read: tolerances, the tab end's extra length and the swelling allowance are not known"},
+  "mass_g": 28.0,
+  "mass_source": "the page says 20 g, which is light for 5.55 Wh; 28 g is what cells of this size weigh. To be weighed",
+  "leads": "to order: three wires (+, 10 k NTC, -) on a JST PHR-3, in the order of J3 on the board (pin 1 +, 2 thermistor, 3 -)",
+  "datasheet": {"url": "https://www.lithium-polymer-batteries.com/lp753450-1500mah-3-7v-rechargeable-lithium-polymer-battery-with-connector-jst-achr-02v-s-b/", "pages": "product page; the maker sends the data sheet on request"},
+  "source": [
+    {"store": "LiPol Battery (maker, direct)", "url": "https://www.lithium-polymer-batteries.com/lp753450-1500mah-3-7v-rechargeable-lithium-polymer-battery-with-connector-jst-achr-02v-s-b/", "checked": "2026-11-18", "note": "sample and small orders accepted; NTC and JST PH 3-pin are a custom order"},
+    {"store": "AliExpress", "sku": "2251832815407812", "url": "https://www.aliexpress.com/item/2251832815407812.html", "checked": "2026-11-18", "note": "fallback: 803450 1500 mAh with a 3-pin plug, 8 mm thick (0.5 mm more than modelled), listed at $7.98; no data sheet, the third wire's function and the wire order unconfirmed"}
+  ],
+  "review": [
+    "No distributor cell of this size with a thermistor was found (Jauch LP883550JU is 9 mm thick: too tall for the stack)",
+    "The thermistor (10 k, B value) and the wire order must be agreed with the maker in writing: the charger's temperature window depends on it",
+    "No safety certificate was seen for this cell; ask for IEC 62133 and UN 38.3 reports before a unit sleeps beside a bed"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "name": "usb_ldo",
+  "description": "Phase 0 spike: USB-C 5 V in, 3.3 V / 200 mA LDO out, power LED, 3-pin header.",
+  "board": {
+    "origin_mm": [100, 100],
+    "size_mm": [32, 22],
+    "corner_radius_mm": 1.0,
+    "copper_layers": 2,
+    "thickness_mm": 1.6
+  },
+  "netclasses": {
+    "Default": { "track_mm": 0.25, "clearance_mm": 0.2, "via_mm": 0.7, "via_drill_mm": 0.3 },
+    "Power": {
+      "track_mm": 0.5, "clearance_mm": 0.2, "via_mm": 0.7, "via_drill_mm": 0.3,
+      "nets": ["VBUS", "+3V3", "GND"]
+    }
+  },
+  "build": { "boards": 5 },
+  "nets": {
+    "VBUS": { "voltage": 5.0, "note": "USB default power, 4.75-5.25 V" },
+    "+3V3": { "voltage": 3.3 },
+    "GND":  { "voltage": 0 }
+  },
+  "zones": [
+    { "net": "GND", "layers": ["F.Cu", "B.Cu"], "clearance_mm": 0.3, "min_width_mm": 0.25 }
+  ],
+  "parts": [
+    {
+      "ref": "J1",
+      "role": "USB-C power input",
+      "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "value": "USB-C",
+      "manufacturer": "Korean Hroparts Elec", "mpn": "TYPE-C-31-M-12", "lcsc": "C165948",
+      "pads": {
+        "A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS",
+        "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "SH": "GND",
+        "A5": "CC1", "B5": "CC2"
+      },
+      "no_connect": ["A6", "A7", "B6", "B7", "A8", "B8"],
+      "at_mm": [103.65, 111.0], "rot_deg": 270,
+      "why": "Most stocked 16-pin USB-C at JLC (Extended); official KiCad footprint exists. Mouth flush with left edge."
+    },
+    {
+      "ref": "R1", "role": "CC1 5.1k pull-down (USB-C sink, 5 V default current)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric", "value": "5.1k",
+      "manufacturer": "UNI-ROYAL", "mpn": "0603WAF5101T5E", "lcsc": "C23186",
+      "pads": { "1": "CC1", "2": "GND" },
+      "at_mm": [111.5, 113.0], "rot_deg": 90
+    },
+    {
+      "ref": "R2", "role": "CC2 5.1k pull-down",
+      "footprint": "Resistor_SMD:R_0603_1608Metric", "value": "5.1k",
+      "manufacturer": "UNI-ROYAL", "mpn": "0603WAF5101T5E", "lcsc": "C23186",
+      "pads": { "1": "CC2", "2": "GND" },
+      "at_mm": [111.5, 109.0], "rot_deg": 90
+    },
+    {
+      "ref": "C3", "role": "VBUS high-frequency bypass at the connector",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric", "value": "100nF",
+      "manufacturer": "YAGEO", "mpn": "CC0603KRX7R9BB104", "lcsc": "C14663",
+      "pads": { "1": "VBUS", "2": "GND" },
+      "at_mm": [111.5, 105.0], "rot_deg": 0
+    },
+    {
+      "ref": "C1", "role": "LDO input capacitor, 1 uF per XC6206 datasheet",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric", "value": "1uF",
+      "manufacturer": "Samsung Electro-Mechanics", "mpn": "CL10A105KB8NNNC", "lcsc": "C15849",
+      "pads": { "1": "VBUS", "2": "GND" },
+      "at_mm": [115.5, 106.5], "rot_deg": 90
+    },
+    {
+      "ref": "U1", "role": "3.3 V 200 mA LDO",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-3", "value": "XC6206P332MR",
+      "manufacturer": "Torex Semicon", "mpn": "XC6206P332MR-G", "lcsc": "C5446",
+      "pads": { "1": "GND", "2": "+3V3", "3": "VBUS" },
+      "at_mm": [119.0, 108.0], "rot_deg": 0,
+      "why": "JLC Basic, 405k in stock. SOT-23 pinout from datasheet p2: 1 VSS, 2 VOUT, 3 VIN. Ceramic-stable, Vin max 6 V."
+    },
+    {
+      "ref": "C2", "role": "LDO output capacitor, 1 uF per datasheet",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric", "value": "1uF",
+      "manufacturer": "Samsung Electro-Mechanics", "mpn": "CL10A105KB8NNNC", "lcsc": "C15849",
+      "pads": { "1": "+3V3", "2": "GND" },
+      "at_mm": [122.5, 106.5], "rot_deg": 90
+    },
+    {
+      "ref": "R3", "role": "LED current limit, (3.3 - 2.0) V / 1k = 1.3 mA",
+      "footprint": "Resistor_SMD:R_0603_1608Metric", "value": "1k",
+      "manufacturer": "UNI-ROYAL", "mpn": "0603WAF1001T5E", "lcsc": "C21190",
+      "pads": { "1": "+3V3", "2": "LED_A" },
+      "at_mm": [122.0, 116.0], "rot_deg": 0
+    },
+    {
+      "ref": "D1", "role": "Power LED, red",
+      "footprint": "LED_SMD:LED_0603_1608Metric", "value": "Red",
+      "manufacturer": "Hubei KENTO Elec", "mpn": "KT-0603R", "lcsc": "C2286",
+      "pads": { "1": "GND", "2": "LED_A" },
+      "at_mm": [122.0, 119.0], "rot_deg": 180,
+      "why": "KiCad footprint pad 1 = cathode. Datasheet p2: physical pin 2 is the cathode (green mark). Wired by function; verify orientation in JLC preview."
+    },
+    {
+      "ref": "J2", "role": "3-pin output header (VBUS, 3V3, GND), not assembled",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "value": "Header 1x3",
+      "manufacturer": "", "mpn": "", "lcsc": "",
+      "pads": { "1": "VBUS", "2": "+3V3", "3": "GND" },
+      "at_mm": [128.5, 108.5], "rot_deg": 0,
+      "dnp": true
+    }
+  ]
+}

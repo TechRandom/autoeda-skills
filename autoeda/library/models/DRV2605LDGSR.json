@@ -1,0 +1,92 @@
+{
+  "mpn": "DRV2605LDGSR",
+  "manufacturer": "Texas Instruments",
+  "kind": "haptic_driver",
+  "lcsc": [
+    "C527464"
+  ],
+  "alternates": [],
+  "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
+  "datasheet": {
+    "lcsc": "C527464",
+    "document": "DRV2605L SLOS854",
+    "pinout_page": 4
+  },
+  "pins": {
+    "1": {
+      "name": "REG",
+      "type": "power_out",
+      "voltage": 1.8,
+      "note": "1.8 V regulator output; 1 uF required"
+    },
+    "2": {
+      "name": "SCL",
+      "type": "input",
+      "max_v": 5.5
+    },
+    "3": {
+      "name": "SDA",
+      "type": "bidir",
+      "max_v": 5.5
+    },
+    "4": {
+      "name": "IN/TRIG",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "PWM, analogue or trigger; to ground if unused"
+    },
+    "5": {
+      "name": "EN",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "low = shutdown: 4 uA typical, 7 uA maximum"
+    },
+    "6": {
+      "name": "VDD/NC",
+      "type": "power_in",
+      "max_v": 5.5,
+      "optional": true,
+      "note": "optional supply: tie to VDD or leave open"
+    },
+    "7": {
+      "name": "OUT+",
+      "type": "output"
+    },
+    "8": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "9": {
+      "name": "OUT-",
+      "type": "output"
+    },
+    "10": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 5.5,
+      "note": "2 to 5.2 V; 1 uF required"
+    }
+  },
+  "limits": {
+    "vdd_min_v": 2.0,
+    "vdd_max_v": 5.2,
+    "shutdown_ua": 4,
+    "source": "pin functions p4, electrical characteristics p6"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "10",
+      "min_f": 1e-06,
+      "source": "pin functions: 1 uF required on VDD",
+      "max_dist_mm": 4
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "1",
+      "min_f": 1e-06,
+      "source": "pin functions: 1 uF required on REG",
+      "max_dist_mm": 4
+    }
+  ]
+}

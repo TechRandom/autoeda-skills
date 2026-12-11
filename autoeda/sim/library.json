@@ -1,0 +1,108 @@
+{
+  "_about": "Simulation data per part (key: MPN), separate from the part models so the design check is unchanged. Every number cites its datasheet page; 'review' marks a figure read off a graph or assumed. The behavioural circuits built from these numbers are AutoEDA's own (no vendor SPICE model is used or redistributed).",
+  "_revision": "2026-12-11",
+  "XC6206P332MR-G": {
+    "kind": "ldo",
+    "vout_v": [3.234, 3.366],
+    "vout_source": "XC6206 datasheet p5, E-1 (2% accuracy), VOUT(T) = 3.3 V",
+    "iout_max_a": 0.2,
+    "iout_source": "p5, E-2: 200 mA for 3.0-3.9 V parts",
+    "load_reg": {"dv_v": 0.06, "di_a": 0.099, "source": "p5, E-3: 60 mV max, 1 mA <= IOUT <= 100 mA (p4)"},
+    "dropout_max": {"points": [[0.03, 0.35], [0.1, 0.68]], "source": "p5, E-4 / E-5: Vdif1 350 mV max at 30 mA, Vdif2 680 mV max at 100 mA (3.0-3.9 V parts)"},
+    "thermal": {"pd_w_25c": 0.25, "tj_max_c": 125, "source": "p3: Pd 250 mW (SOT-23) at Ta 25 C; Tj max not stated, 125 C assumed", "review": true}
+  },
+  "RT9013-33GB": {
+    "kind": "ldo",
+    "vout_tol": 0.02,
+    "vout_source": "RT9013 DS9013-10 p3: output voltage accuracy -2 .. +2 % (IOUT 10 mA)",
+    "iout_max_a": 0.5,
+    "iout_source": "p1: 500 mA",
+    "load_reg": {"dv_frac": 0.01, "di_a": 0.499, "source": "p3: load regulation 1 % max, 1-500 mA, 2.7 V <= VIN <= 5.5 V"},
+    "dropout_max": {"points": [[0.5, 0.3]], "source": "p5 graph 'Dropout Voltage vs. Load Current' (RT9013-33): 300 mV at 500 mA, TJ = 125 C (worst curve; typical, the datasheet gives no maximum)", "review": true},
+    "transient": {"undershoot_v_per_a": 0.1, "source": "p6 graph 'Load Transient Response', 10 -> 300 mA step, about 30 mV undershoot (typical, CIN = COUT = 1 uF)", "review": true},
+    "thermal": {"theta_ja_c_w": 250, "tj_max_c": 125, "source": "p3: SOT-23-5 thetaJA 250 C/W; application information (thermal considerations): do not exceed 125 C junction for continuous operation"}
+  },
+  "TPS7A2018PDBVR": {
+    "kind": "ldo",
+    "vout_tol": 0.015,
+    "vout_source": "TPS7A20 SBVS338 electrical characteristics: output accuracy -1.5 .. +1.5 %, IOUT 1-300 mA",
+    "iout_max_a": 0.3,
+    "iout_source": "recommended operating conditions: 300 mA",
+    "load_reg": {"dv_v": 0.013, "di_a": 0.299, "source": "electrical characteristics: load regulation 13 mV typical, 1-300 mA (no maximum given)", "review": true},
+    "dropout_max": {"points": [[0.3, 0.205]], "source": "electrical characteristics: VDO 205 mV max at rated current, DBV, 1.5 V <= VOUT < 2.5 V"},
+    "thermal": {"theta_ja_c_w": 187.1, "tj_max_c": 125, "source": "6.4 thermal information: DBV thetaJA 187.1 C/W; 125 C junction assumed for continuous operation", "review": true}
+  },
+  "TPS61023DRLR": {
+    "kind": "boost",
+    "vref_v": [0.58, 0.61],
+    "vref_source": "TPS61023 SLVSF14B p5: feedback reference 580 / 595 / 610 mV (PWM mode)",
+    "vout_max_v": 5.5,
+    "vout_max_source": "p1 / part model limits.vout_max_v"
+  },
+  "BQ25185DLHR": {
+    "kind": "charger",
+    "ron_bat_ohm": 0.14,
+    "ron_bat_source": "BQ25185 SLUSF65B p7: RON_BAT 115 mOhm typ, 140 mOhm max",
+    "iset_k": {"nom": 300, "source": "part model ISET note (KISET): ICHG = 300 / RISET; no tolerance in the model, +-10 % assumed", "tol": 0.1, "review": true},
+    "thermal": {"theta_ja_c_w": 68.3, "treg_c": 100, "source": "p5: thetaJA 68.3 C/W (JEDEC); p8: thermal regulation at 100 C junction (typical) cuts the charge current"}
+  },
+  "TP4056-42-ESOP8": {
+    "kind": "charger",
+    "open_drain_vol_v": [0.0, 0.3],
+    "open_drain_source": "assumed: CHRG pulls to within 0.3 V of ground at a few mA (no VOL in the part model)",
+    "review": true
+  },
+  "ESP32-WROOM-32E-N4": {
+    "kind": "mcu_module",
+    "vdd_v": [3.0, 3.6],
+    "vdd_source": "ESP32-WROOM-32E datasheet v1.7 p26, Table 13: VDD33 3.0-3.6 V",
+    "pulse": {"peak_a": 0.379, "avg_a": 0.239, "width_s": 0.001, "source": "p27, Table 15: 802.11b 1 Mbps at 19.5 dBm TX, 239 mA average, 379 mA peak (100 % duty); burst width 1 ms assumed", "review": true},
+    "gpio": {"r_out_max_ohm": 16.5, "source": "p27, Table 14: IOH 40 mA with VOH >= 2.64 V at VDD 3.3 V, i.e. at most (3.3 - 2.64) / 0.04 = 16.5 ohm"},
+    "vih_frac": 0.75,
+    "vih_source": "p26, Table 14: VIH 0.75 x VDD",
+    "adc": {"pins": ["4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "16", "23", "24", "25", "26"], "range_v": [0.15, 2.45], "error_v": 0.06, "source": "p24, Table 10: ATTEN = 3 (11 dB), effective range 150-2450 mV, total error +-60 mV (calibrated)"},
+    "enable": {
+      "pin": "3",
+      "vih_frac": 0.75,
+      "vil_v": 0.6,
+      "t_hold_s": 0.001,
+      "t_setup_s": 0.0,
+      "t_release_max_s": 0.05,
+      "source": "p27 Table 14: VIL_nRST 0.6 V (CHIP_PU); p26 Table 14: VIH 0.75 x VDD; p14 Table 5: tSU >= 0 ms, tH >= 1 ms; p37: 10 k / 1 uF RC recommended. t_release_max: esptool's classic reset holds IO0 low 50 ms after releasing EN (esptool reset.py DEFAULT_RESET_DELAY), so EN must be high (and strapping sampled) before then",
+      "review_note": "the 50 ms is esptool's default, not a datasheet figure"
+    }
+  },
+  "STM32L496VET6": {
+    "kind": "mcu",
+    "vdd_v": [1.71, 3.6],
+    "vdd_source": "DS11585 p1 / part model limits",
+    "gpio": {"r_out_max_ohm": 50, "source": "DS11585 Rev 11, Table 71: VOH >= VDDIOx - 0.4 V at |IIO| = 8 mA (VDDIOx >= 2.7 V): at most 0.4 / 0.008 = 50 ohm"},
+    "vih_expr": "0.49 * vdd + 0.26",
+    "vih_source": "DS11585 Rev 11, I/O static characteristics: VIH >= 0.49 x VDDIOx + 0.26 V (all I/O except BOOT0, 1.62 V < VDDIOx < 3.6 V)"
+  },
+  "KT-0603R": {
+    "kind": "led",
+    "vf_v": [1.8, 2.4],
+    "vf_at_a": 0.02,
+    "if_max_a": 0.025,
+    "source": "KT-0603R datasheet (C2286) electro-optical table: VF 1.8-2.4 V at IF 20 mA; DC forward current 25 mA"
+  },
+  "LTST-C190KFKT": {
+    "kind": "led",
+    "vf_v": [1.8, 2.4],
+    "vf_at_a": 0.02,
+    "if_max_a": 0.03,
+    "source": "LTST-C190KFKT datasheet (C157740): VF 2.0 typ / 2.4 max at IF 20 mA; minimum not given, 1.8 V assumed (AlInGaP)",
+    "review": true
+  },
+  "_packages": {
+    "_about": "Typical thick-film ratings per size, used when a resistor has no rating of its own in the design (field power_w / jumper_a). They are the common UNI-ROYAL / Yageo figures, not a check of the actual part.",
+    "R_0402": {"power_w": 0.0625, "jumper_a": 1.0},
+    "R_0603": {"power_w": 0.1, "jumper_a": 1.0},
+    "R_0805": {"power_w": 0.125, "jumper_a": 2.0},
+    "R_1206": {"power_w": 0.25, "jumper_a": 2.0},
+    "jumper_ohm_max": 0.05,
+    "source": "UNI-ROYAL thick-film chip resistor series (0402WGF / 0603WAF / 0805W8F): rated power and 0-ohm jumper current by size; jumper resistance <= 50 mOhm",
+    "review": true
+  }
+}

@@ -1,0 +1,24 @@
+# Local projects, exports and supplier data
+/boards/
+/data/
+/reports/
+/tools/
+**/out/
+.env
+.env.*
+*.sqlite*
+*.kicad_prl
+*.lck
+*.dsn
+*.ses
+*-backups/
+freerouting.json
+# Local environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

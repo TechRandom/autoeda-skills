@@ -1,0 +1,23 @@
+{
+  "mpn": "AS03604AR",
+  "maker": "PUI Audio",
+  "what": "speaker",
+  "description": "36 mm full-range speaker, 4 ohm, 3 W continuous, aluminium diaphragm on a foam surround, NdFeB magnet",
+  "electrical": {"impedance_ohm": 4.0, "power_w": 3.0, "power_max_w": 4.0, "resonance_hz": 180, "resonance_tol": 0.2,
+                 "sensitivity_db": 88, "sensitivity_at": "1 W, 0.5 m", "thd": "< 5 % at 230 Hz, 3 W"},
+  "body": {"shape": "speaker", "diameter": 36.0, "height": 8.8, "rim_height": 1.7, "back_diameter": 30.1,
+           "baffle_opening": 34.0, "front_clear": 1.0,
+           "source": "PUI Audio AS03604AR data sheet (2024) p5, Dimensions: diameter 36.00 +-0.2, overall 8.80 +-0.3, body 7.80 +-0.2, rim 1.70, back 30.10; mounting notice: baffle opening 34, at least 1.00 in front for the diaphragm",
+           "estimated": "the split of the back into frame and magnet; terminal positions (two solder tags on the back, drawn but not dimensioned)"},
+  "mass_g": 23.5,
+  "magnet": {"keep_mm": 15.0, "why": "NdFeB magnet on the axis: power inductors and anything magnetic stay this far from it (the spec's rule, a rule of thumb, not a datasheet figure)"},
+  "leads": "two solder tags on the back; needs a 2-wire lead with a JST PH plug soldered on",
+  "datasheet": {"file": "data/datasheets/offboard/AS03604AR.pdf", "url": "https://puiaudio.com/file/specs-AS03604AR.pdf", "pages": "p1 ratings, p5 drawing"},
+  "source": [
+    {"store": "Digi-Key", "sku": "24385607", "url": "https://www.digikey.com/en/products/detail/pui-audio-inc/AS03604AR/24385607", "checked": "2026-11-18", "note": "listing found by search; stock and price not read (the site refuses scripts)"}
+  ],
+  "review": [
+    "No Thiele-Small parameters in the data sheet: the sealed volume behind it (about 40 cm3 here) will raise the 180 Hz resonance by an amount that has to be measured",
+    "Stock and price at Digi-Key not confirmed"
+  ]
+}

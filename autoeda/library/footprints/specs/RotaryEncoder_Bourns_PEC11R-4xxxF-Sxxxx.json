@@ -1,0 +1,17 @@
+{
+  "name": "RotaryEncoder_Bourns_PEC11R-4xxxF-Sxxxx",
+  "descr": "Bourns PEC11R-4xxxF-Sxxxx, 12 mm incremental encoder with push switch, shaft upright; origin on the shaft axis; A, C, B in a row on one side, switch pins S1, S2 on the other, two mounting lugs",
+  "source": "Bourns PEC11R datasheet p2 (data/datasheets/C143789), PEC11R-4xxxF-Sxxxx board layout: A-C-B 1.0 dia holes 2.5 apart, 7.5 from the shaft; switch holes 5.0 apart, 7.0 from the shaft; lug slots 2.6 x 1.8, 13.2 apart",
+  "attr": "through_hole",
+  "body": [-6.25, -6.7, 6.25, 6.7],
+  "courtyard": [-7.8, -8.3, 7.8, 8.8],
+  "pads": [
+    {"n": "A", "at": [-2.5, 7.5], "size": [1.8, 1.8], "drill": 1.0, "square": true},
+    {"n": "C", "at": [0.0, 7.5], "size": [1.8, 1.8], "drill": 1.0},
+    {"n": "B", "at": [2.5, 7.5], "size": [1.8, 1.8], "drill": 1.0},
+    {"n": "S1", "at": [-2.5, -7.0], "size": [1.8, 1.8], "drill": 1.0},
+    {"n": "S2", "at": [2.5, -7.0], "size": [1.8, 1.8], "drill": 1.0},
+    {"n": "MP", "at": [-6.6, 0.0], "size": [2.6, 3.6], "slot": [1.8, 2.8]},
+    {"n": "MP", "at": [6.6, 0.0], "size": [2.6, 3.6], "slot": [1.8, 2.8]}
+  ]
+}

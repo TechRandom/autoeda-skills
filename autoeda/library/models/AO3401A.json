@@ -1,0 +1,35 @@
+{
+  "mpn": "AO3401A",
+  "manufacturer": "Alpha Omega Semicon",
+  "kind": "pmos",
+  "lcsc": [
+    "C15127"
+  ],
+  "alternates": [],
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "datasheet": {
+    "lcsc": "C15127",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "G",
+      "type": "input"
+    },
+    "2": {
+      "name": "S",
+      "type": "passive"
+    },
+    "3": {
+      "name": "D",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "vds_max_v": -30,
+    "vgs_max_v": 12,
+    "id_max_a": 4.0,
+    "rds_on_ohm_at_vgs_m2v5": 0.085
+  },
+  "requires": []
+}

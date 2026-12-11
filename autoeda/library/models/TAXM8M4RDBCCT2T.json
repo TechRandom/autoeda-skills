@@ -1,0 +1,44 @@
+{
+  "mpn": "TAXM8M4RDBCCT2T",
+  "manufacturer": "Yajingxin",
+  "kind": "crystal",
+  "lcsc": [
+    "C400090"
+  ],
+  "alternates": [],
+  "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "datasheet": {
+    "lcsc": "C400090",
+    "document": "TAXM8M4RDBCCT2T",
+    "pinout_page": 1,
+    "note": "standard 3225 four-pad crystal: 1 and 3 crystal, 2 and 4 case"
+  },
+  "pins": {
+    "1": {
+      "name": "XTAL1",
+      "type": "passive"
+    },
+    "2": {
+      "name": "GND",
+      "type": "ground",
+      "note": "case",
+      "review": true
+    },
+    "3": {
+      "name": "XTAL2",
+      "type": "passive"
+    },
+    "4": {
+      "name": "GND",
+      "type": "ground",
+      "note": "case",
+      "review": true
+    }
+  },
+  "limits": {
+    "hz": 8000000,
+    "load_pf": 10,
+    "ppm": 10
+  },
+  "requires": []
+}

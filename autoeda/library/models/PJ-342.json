@@ -1,0 +1,137 @@
+{
+  "mpn": "PJ-342",
+  "manufacturer": "SHOU HAN",
+  "kind": "connector",
+  "lcsc": [
+    "C668606"
+  ],
+  "alternates": [],
+  "footprint": "AutoEDA:Jack_3.5mm_ShouHan_PJ-342",
+  "datasheet": {
+    "lcsc": "C668606",
+    "document": "SHOU HAN PJ-342 drawing",
+    "pinout_page": 1,
+    "note": "The drawing's circuit shows two contact pairs with switches (3-4 and 6-7) and two single contacts (2 and 5). Which contact meets which part of the plug is read from where each sits along the barrel; the drawing does not label them."
+  },
+  "pins": {
+    "2": {
+      "name": "SLEEVE2",
+      "type": "passive",
+      "review": true,
+      "note": "second contact at the mouth: taken to touch the sleeve (plug sense)"
+    },
+    "3": {
+      "name": "TIP",
+      "type": "passive",
+      "review": true,
+      "note": "deepest contact: taken to be the tip"
+    },
+    "4": {
+      "name": "TIP_SW",
+      "type": "passive",
+      "review": true,
+      "note": "rests on the tip contact, opens when a plug is in"
+    },
+    "5": {
+      "name": "SLEEVE",
+      "type": "passive",
+      "review": true,
+      "note": "contact at the mouth: taken to be the sleeve"
+    },
+    "6": {
+      "name": "RING",
+      "type": "passive",
+      "review": true,
+      "note": "middle contact: taken to be the ring"
+    },
+    "7": {
+      "name": "RING_SW",
+      "type": "passive",
+      "optional": true,
+      "review": true,
+      "note": "rests on the ring contact, opens when a plug is in"
+    }
+  },
+  "limits": {
+    "height_mm": 4.5
+  },
+  "requires": [],
+  "mechanical": {
+    "height_mm": 5.1,
+    "height_source": "drawing: 4.5 mm body on 0.6 mm terminals",
+    "body": {
+      "shape": "audio_jack_smt",
+      "length": 12.0,
+      "width": 6.4,
+      "body_height": 4.5,
+      "standoff": 0.6,
+      "nose_diameter": 5.0,
+      "nose_length": 2.0,
+      "bore_diameter": 3.6,
+      "bore_depth": 11.0,
+      "terminals": [
+        [
+          2.2,
+          -3.6,
+          1.5,
+          2.0
+        ],
+        [
+          9.5,
+          -3.6,
+          1.5,
+          2.0
+        ],
+        [
+          11.5,
+          -3.3,
+          1.5,
+          2.6
+        ],
+        [
+          2.2,
+          3.6,
+          1.5,
+          2.0
+        ],
+        [
+          5.5,
+          3.6,
+          1.5,
+          2.0
+        ],
+        [
+          11.0,
+          3.6,
+          1.5,
+          2.0
+        ]
+      ],
+      "pegs": [
+        [
+          2.4,
+          0.0
+        ],
+        [
+          9.4,
+          0.0
+        ]
+      ],
+      "peg_diameter": 1.16,
+      "peg_length": 1.0,
+      "source": "SHOU HAN PJ-342 drawing (data/datasheets/C668606 p1): body 12 long behind a 2 mm nose, nose 5 dia with a 3.6 bore, 6.4 wide, 4.5 high on 0.6 terminals, pegs 1.16 dia. Terminal and peg positions are the footprint's.",
+      "estimated": "Height of the plug's axis (taken as the middle of the 4.5 mm body), depth of the bore, peg length, the terminals drawn as plain feet."
+    },
+    "model3d": {
+      "file": "PJ-342.step"
+    },
+    "board_edge": {
+      "facing": "-x",
+      "origin_to_mouth_mm": 2.0,
+      "mouth_past_edge_mm": 2.0,
+      "axis_height_mm": 2.85,
+      "source": "SHOU HAN PJ-342 drawing (data/datasheets/C668606 p1): a 2 mm nose in front of the housing. The footprint's origin is the housing's front face on the plug's axis, so the mouth is 2.0 mm out along -x. Taken that the board ends at the housing's front, so the nose is what stands past the edge.",
+      "review": "The drawing does not mark the board's edge: 2.0 mm past it (the whole nose) is the agent's reading. The axis height (0.6 mm terminals + half the 4.5 mm body) is an estimate too."
+    }
+  }
+}

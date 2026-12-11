@@ -1,0 +1,32 @@
+{
+  "mpn": "FNR4020S1R0MT",
+  "manufacturer": "Changjiang",
+  "kind": "inductor",
+  "lcsc": [
+    "C167822"
+  ],
+  "alternates": [],
+  "footprint": "Inductor_SMD:L_Changjiang_FNR4020S",
+  "datasheet": {
+    "lcsc": "C167822",
+    "document": "FNR4020S",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive"
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "h": 1e-06,
+    "isat_a": 5.2,
+    "irms_a": 3.2,
+    "dcr_ohm": 0.038
+  },
+  "requires": []
+}

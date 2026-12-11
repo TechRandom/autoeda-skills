@@ -1,0 +1,33 @@
+{
+  "mpn": "MMBT3904",
+  "manufacturer": "hongjiacheng",
+  "kind": "npn",
+  "lcsc": [
+    "C7420353"
+  ],
+  "alternates": [],
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "datasheet": {
+    "lcsc": "C7420353",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "B",
+      "type": "input"
+    },
+    "2": {
+      "name": "E",
+      "type": "passive"
+    },
+    "3": {
+      "name": "C",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "vceo_max_v": 40,
+    "ic_max_a": 0.2
+  },
+  "requires": []
+}

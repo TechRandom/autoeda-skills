@@ -1,0 +1,63 @@
+{
+  "mpn": "PCA9306DCTR",
+  "manufacturer": "Texas Instruments",
+  "kind": "level_shifter",
+  "lcsc": [
+    "C123752"
+  ],
+  "alternates": [],
+  "footprint": "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm",
+  "datasheet": {
+    "lcsc": "C123752",
+    "document": "PCA9306 SCPS113",
+    "pinout_page": 3
+  },
+  "pins": {
+    "1": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "2": {
+      "name": "VREF1",
+      "type": "power_in",
+      "max_v": 4.4,
+      "note": "low-side reference"
+    },
+    "3": {
+      "name": "SCL1",
+      "type": "bidir"
+    },
+    "4": {
+      "name": "SDA1",
+      "type": "bidir"
+    },
+    "5": {
+      "name": "SDA2",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "SCL2",
+      "type": "bidir"
+    },
+    "7": {
+      "name": "VREF2",
+      "type": "analog",
+      "note": "high-side reference: tied to EN, 200 k to the high supply"
+    },
+    "8": {
+      "name": "EN",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "high = connected; tied to VREF2"
+    }
+  },
+  "limits": {},
+  "requires": [
+    {
+      "kind": "same_net",
+      "pin": "8",
+      "as_pin": "7",
+      "source": "typical application: EN tied to VREF2"
+    }
+  ]
+}

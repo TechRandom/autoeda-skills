@@ -1,0 +1,51 @@
+{
+  "mpn": "TP4056-42-ESOP8",
+  "manufacturer": "TOPPOWER Nanjing Extension Microelectronics",
+  "kind": "charger",
+  "lcsc": ["C16581"],
+  "alternates": [
+    { "mpn": "TP4056", "manufacturer": "UMW Youtai Semiconductor", "lcsc": "C725790",
+      "note": "pin-compatible; JLC Extended; Vcc max 6.5 V vs 8 V, standby 35 uA vs 2 uA" }
+  ],
+  "footprint": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
+  "datasheet": { "lcsc": "C16581", "pinout_page": 7, "application_page": 3,
+                 "errata": "p2 lists BAT abs max as 0.7 V; this is a typo for 7 V (float voltage is 4.2 V)." },
+  "pins": {
+    "1": { "name": "TEMP", "type": "input", "max_v": 10.0,
+           "note": "NTC divider input; tie to GND to disable temperature sensing (p7)" },
+    "2": { "name": "PROG", "type": "analog",
+           "note": "RPROG to GND sets charge current: IBAT = (1 V / RPROG) x 1100 (p7). Keep RPROG close (p13)." },
+    "3": { "name": "GND", "type": "ground" },
+    "4": { "name": "VCC", "type": "power_in", "max_v": 8.0, "note": "4.0-8.0 V operating (p5)" },
+    "5": { "name": "BAT", "type": "power_out", "voltage": 4.2, "note": "battery positive; float 4.2 V +/-1%" },
+    "6": { "name": "STDBY", "type": "open_drain", "note": "low when charge complete; LED + 1k to VCC (p3)" },
+    "7": { "name": "CHRG", "type": "open_drain", "note": "low while charging; LED + 1k to VCC (p3)" },
+    "8": { "name": "CE", "type": "input", "max_v": 10.0, "note": "high = enabled; tie to VCC (p3)" },
+    "9": { "name": "EP", "type": "ground", "review": true,
+           "note": "Exposed pad. Datasheet does not name its net; p12 says board copper is the heat sink. Tie to GND with thermal vias (common practice) and confirm." }
+  },
+  "limits": { "ichg_max_a": 1.0, "vcc_max_v": 8.0, "tj_max_c": 145 },
+  "requires": [
+    { "kind": "cap_to_ground", "pin": "4", "min_f": 1e-5, "max_dist_mm": 6,
+      "source": "datasheet p3 typical applications: 10 uF on VCC" },
+    { "kind": "cap_to_ground", "pin": "5", "min_f": 1e-5, "max_dist_mm": 6,
+      "source": "datasheet p3 typical applications: 10 uF on BAT" },
+    { "kind": "resistor_to_ground", "pin": "2", "ohms_min": 1200, "ohms_max": 10000,
+      "source": "datasheet p7 and RPROG table: 1.2 k = 1000 mA ... 10 k = 130 mA" },
+    { "kind": "same_net", "pin": "8", "as_pin": "4", "severity": "warning",
+      "source": "datasheet p3: CE tied to VCC unless driven by logic" }
+  ],
+  "mechanical": {
+    "model3d": {
+      "kicad": "Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step",
+      "note": "KiCad has no model for the 2.41 x 3.3 mm pad variant of this footprint. The 2.41 x 3.81 one has the same SOIC-8 body; the exposed pad is under it."
+    }
+  },
+  "thermal": {
+    "charge_a": {
+      "prog_pin": "2",
+      "k": 1100
+    },
+    "source": "TP4056 datasheet p7: IBAT = (VPROG / RPROG) x 1100 with VPROG = 1 V. A linear charger: it dissipates (VCC - VBAT) x IBAT."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+  "manufacturer": "JST",
+  "kind": "connector",
+  "lcsc": [
+    "C295747"
+  ],
+  "alternates": [],
+  "footprint": "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+  "datasheet": {
+    "lcsc": "C295747",
+    "document": "JST PH",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive"
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    },
+    "MP": {
+      "name": "MP",
+      "type": "shield",
+      "note": "solder tabs"
+    }
+  },
+  "limits": {
+    "current_a": 2.0
+  },
+  "requires": [],
+  "mechanical": {
+    "body": {
+      "shape": "wire_header_side_smt",
+      "circuits": 2,
+      "pitch": 2.0,
+      "width": 7.9,
+      "depth": 6.0,
+      "height": 5.5,
+      "lead_length": 2.6,
+      "lead_width": 0.7,
+      "post": 0.5,
+      "post_height": 3.1,
+      "back_y": -1.6,
+      "tab_y": 2.9,
+      "tab_width": 1.2,
+      "tab_length": 3.4,
+      "source": "JST PH catalogue (data/datasheets/C295747, p3, SMT type header, side entry type): B = 7.9 for 2 circuits, housing 6 deep and 5.5 high, leads (2.6) behind it, 2 mm pitch, 0.5 mm square posts. Where the housing sits on the pads is from KiCad's footprint JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal (fabrication outline y -1.6 to 4.4, tabs at y 2.9).",
+      "estimated": "Wall and floor thickness (0.8 and 1.0), the posts' height above the board (3.1: 2.4 below the top, as drawn), lead width, and the shape of the solder tabs (drawn, not dimensioned).",
+      "tab_x": 3.35
+    },
+    "model3d": {
+      "file": "S2B-PH-SM4-TB_LF_SN_.step"
+    }
+  }
+}

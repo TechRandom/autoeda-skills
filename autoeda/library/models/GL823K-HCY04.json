@@ -1,0 +1,117 @@
+{
+  "mpn": "GL823K-HCY04",
+  "manufacturer": "Genesys Logic",
+  "kind": "usb_card_reader",
+  "lcsc": [
+    "C284879"
+  ],
+  "alternates": [],
+  "footprint": "Package_SO:SSOP-16_3.9x4.9mm_P0.635mm",
+  "datasheet": {
+    "lcsc": "C284879",
+    "document": "GL823K datasheet rev 1.0",
+    "pinout_page": 8,
+    "pin_table_page": 9
+  },
+  "pins": {
+    "1": {
+      "name": "VSS",
+      "type": "ground"
+    },
+    "2": {
+      "name": "D1",
+      "type": "bidir"
+    },
+    "3": {
+      "name": "D0",
+      "type": "bidir"
+    },
+    "4": {
+      "name": "CLK",
+      "type": "output"
+    },
+    "5": {
+      "name": "CMD",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "D3",
+      "type": "bidir"
+    },
+    "7": {
+      "name": "D2",
+      "type": "bidir"
+    },
+    "8": {
+      "name": "PMOS",
+      "type": "power_out",
+      "review": true,
+      "note": "card power output, 200 mA (Table 3.1). Not used to feed the card here (the card rail has its own switch); only a capacitor"
+    },
+    "9": {
+      "name": "VDD",
+      "type": "power_out",
+      "voltage": 3.3,
+      "review": true,
+      "note": "'Digital 3.3 V power source' (Table 3.1). The datasheet says a 5 V to 3.3 V regulator is on the chip (section 4.6) but does not say on which pin it comes out; taken to be VDD/VDDA tied together, as in common GL823K circuits. A fallback link to the board's own 3.3 V is provided, not fitted"
+    },
+    "10": {
+      "name": "5V",
+      "type": "power_in",
+      "max_v": 5.25,
+      "note": "VBUS input, 4.75-5.25 V"
+    },
+    "11": {
+      "name": "GPIO",
+      "type": "bidir",
+      "optional": true
+    },
+    "12": {
+      "name": "LED",
+      "type": "output",
+      "optional": true,
+      "note": "access light, unused"
+    },
+    "13": {
+      "name": "VDDA",
+      "type": "power_in",
+      "max_v": 3.6,
+      "note": "USB PHY 3.3 V"
+    },
+    "14": {
+      "name": "VSS",
+      "type": "ground"
+    },
+    "15": {
+      "name": "DP",
+      "type": "bidir"
+    },
+    "16": {
+      "name": "DM",
+      "type": "bidir"
+    }
+  },
+  "limits": {
+    "v5_min_v": 4.75,
+    "v5_max_v": 5.25,
+    "suspend_ma": 0.3,
+    "temp_c": "0 to 70",
+    "source": "section 5"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "10",
+      "min_f": 1e-06,
+      "source": "common practice; the datasheet has no application circuit",
+      "max_dist_mm": 6
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "9",
+      "min_f": 1e-06,
+      "source": "as pin 10",
+      "max_dist_mm": 6
+    }
+  ]
+}

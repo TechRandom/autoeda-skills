@@ -1,0 +1,157 @@
+{
+  "mpn": "TS3USB221ARSER",
+  "manufacturer": "Texas Instruments",
+  "kind": "usb_switch",
+  "lcsc": [
+    "C128396"
+  ],
+  "alternates": [],
+  "footprint": "AutoEDA:UQFN-10_Texas_RSE_1.5x2mm_P0.5mm",
+  "datasheet": {
+    "lcsc": "C128396",
+    "document": "TS3USB221A SCDS263",
+    "pinout_page": 3,
+    "land_pattern_page": 24
+  },
+  "pins": {
+    "1": {
+      "name": "1D+",
+      "type": "bidir"
+    },
+    "2": {
+      "name": "1D-",
+      "type": "bidir"
+    },
+    "3": {
+      "name": "2D+",
+      "type": "bidir"
+    },
+    "4": {
+      "name": "2D-",
+      "type": "bidir"
+    },
+    "5": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "6": {
+      "name": "OE",
+      "type": "input",
+      "max_v": 7.0,
+      "note": "low = enabled; high: 1 uA"
+    },
+    "7": {
+      "name": "D-",
+      "type": "bidir"
+    },
+    "8": {
+      "name": "D+",
+      "type": "bidir"
+    },
+    "9": {
+      "name": "S",
+      "type": "input",
+      "max_v": 7.0,
+      "note": "low = port 1, high = port 2; rated to 7 V whatever VCC is (absolute maximum ratings)"
+    },
+    "10": {
+      "name": "VCC",
+      "type": "power_in",
+      "max_v": 3.6,
+      "note": "2.3-3.6 V; 30 uA maximum when on"
+    }
+  },
+  "limits": {
+    "vcc_min_v": 2.3,
+    "vcc_max_v": 3.6,
+    "icc_on_ua_max": 30
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "10",
+      "min_f": 1e-07,
+      "source": "typical application p15: 0.1 uF at VCC",
+      "max_dist_mm": 4
+    }
+  ],
+  "mechanical": {
+    "body": {
+      "shape": "qfn",
+      "width": 1.5,
+      "length": 2.0,
+      "height": 0.55,
+      "pads": [
+        [
+          -0.635,
+          -0.75,
+          0.58,
+          0.25
+        ],
+        [
+          -0.635,
+          -0.25,
+          0.58,
+          0.25
+        ],
+        [
+          -0.635,
+          0.25,
+          0.58,
+          0.25
+        ],
+        [
+          -0.635,
+          0.75,
+          0.58,
+          0.25
+        ],
+        [
+          0.0,
+          0.86,
+          0.35,
+          0.63
+        ],
+        [
+          0.635,
+          0.75,
+          0.58,
+          0.25
+        ],
+        [
+          0.635,
+          0.25,
+          0.58,
+          0.25
+        ],
+        [
+          0.635,
+          -0.25,
+          0.58,
+          0.25
+        ],
+        [
+          0.635,
+          -0.75,
+          0.58,
+          0.25
+        ],
+        [
+          0.0,
+          -0.86,
+          0.35,
+          0.63
+        ]
+      ],
+      "pin1_dot": [
+        -0.45,
+        -0.7
+      ],
+      "source": "TS3USB221A datasheet, mechanical data RSE (R-PUQFN-N10), 4207268-3/D (data/datasheets/C128396 p23): 2.0 x 1.5 body, 0.5 to 0.6 high; lands as in the footprint (land pattern p24).",
+      "estimated": "Position and size of the pin-1 dot (the drawing gives an index area, not a mark)."
+    },
+    "model3d": {
+      "file": "TS3USB221ARSER.step"
+    }
+  }
+}

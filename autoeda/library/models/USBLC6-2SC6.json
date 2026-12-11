@@ -1,0 +1,47 @@
+{
+  "mpn": "USBLC6-2SC6",
+  "manufacturer": "STMicroelectronics",
+  "kind": "esd",
+  "lcsc": [
+    "C7519"
+  ],
+  "alternates": [],
+  "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "datasheet": {
+    "lcsc": "C7519",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "I/O1",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "I/O1",
+      "type": "bidir",
+      "note": "same line as pin 1; route the data line through 1->6"
+    },
+    "3": {
+      "name": "I/O2",
+      "type": "bidir"
+    },
+    "4": {
+      "name": "I/O2",
+      "type": "bidir",
+      "note": "same line as pin 3"
+    },
+    "2": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "5": {
+      "name": "VBUS",
+      "type": "power_in",
+      "max_v": 6.0
+    }
+  },
+  "limits": {
+    "vbus_max_v": 5.25
+  },
+  "requires": []
+}

@@ -1,0 +1,64 @@
+{
+  "mpn": "TPS7A2018PDBVR",
+  "manufacturer": "Texas Instruments",
+  "kind": "ldo",
+  "lcsc": [
+    "C963430"
+  ],
+  "alternates": [],
+  "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+  "datasheet": {
+    "lcsc": "C963430",
+    "document": "TPS7A20 SBVS338",
+    "pinout_page": 3,
+    "note": "DBV column"
+  },
+  "pins": {
+    "1": {
+      "name": "IN",
+      "type": "power_in",
+      "max_v": 6.0
+    },
+    "2": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "3": {
+      "name": "EN",
+      "type": "input",
+      "max_v": 6.0,
+      "note": "high = on; 500 k pull-down inside; low discharges the output"
+    },
+    "4": {
+      "name": "N/C",
+      "type": "nc",
+      "optional": true
+    },
+    "5": {
+      "name": "OUT",
+      "type": "power_out",
+      "voltage": 1.8
+    }
+  },
+  "limits": {
+    "iout_a": 0.3,
+    "vin_max_v": 6.0,
+    "noise_uv": 10
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "1",
+      "min_f": 1e-06,
+      "source": "recommended operating conditions",
+      "max_dist_mm": 4
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "5",
+      "min_f": 1e-06,
+      "source": "recommended operating conditions",
+      "max_dist_mm": 4
+    }
+  ]
+}

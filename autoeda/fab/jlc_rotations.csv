@@ -1,0 +1,5 @@
+key,rotation_deg,source,verified
+# Add a row for each supplier part after inspecting its assembly preview.
+# The key may be an exact LCSC identifier or a footprint regex.
+# Corrections are in degrees. The last column accepts yes or no.
+# Without a match the exporter applies zero correction and flags the placement.

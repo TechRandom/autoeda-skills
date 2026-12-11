@@ -1,0 +1,125 @@
+{
+  "mpn": "MAX98357AETE+T",
+  "manufacturer": "Analog Devices",
+  "kind": "amplifier",
+  "lcsc": [
+    "C910544"
+  ],
+  "alternates": [],
+  "footprint": "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm",
+  "datasheet": {
+    "lcsc": "C910544",
+    "document": "MAX98357A/B 19-6779 Rev 7",
+    "pinout_page": 17,
+    "source_url": "https://cdn-shop.adafruit.com/product-files/3006/MAX98357A-MAX98357B.pdf"
+  },
+  "pins": {
+    "1": {
+      "name": "DIN",
+      "type": "input",
+      "max_v": 6.0,
+      "note": "audio data; rated to 6 V whatever VDD is (absolute maximum ratings p4)"
+    },
+    "2": {
+      "name": "GAIN_SLOT",
+      "type": "input",
+      "optional": true,
+      "note": "gain: unconnected = 9 dB, GND = 12 dB, VDD = 6 dB (electrical characteristics)"
+    },
+    "3": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "4": {
+      "name": "SD_MODE",
+      "type": "input",
+      "note": "low = shutdown (0.6 uA); above 1.4 V = left channel; 100 k pull-down inside. Must not exceed VDD + 0.3 V (p4): series resistor from the processor"
+    },
+    "5": {
+      "name": "N.C.",
+      "type": "nc",
+      "optional": true
+    },
+    "6": {
+      "name": "N.C.",
+      "type": "nc",
+      "optional": true
+    },
+    "7": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 5.5
+    },
+    "8": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 5.5
+    },
+    "9": {
+      "name": "OUTP",
+      "type": "output"
+    },
+    "10": {
+      "name": "OUTN",
+      "type": "output"
+    },
+    "11": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "12": {
+      "name": "N.C.",
+      "type": "nc",
+      "optional": true
+    },
+    "13": {
+      "name": "N.C.",
+      "type": "nc",
+      "optional": true
+    },
+    "14": {
+      "name": "LRCLK",
+      "type": "input",
+      "max_v": 6.0
+    },
+    "15": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "16": {
+      "name": "BCLK",
+      "type": "input",
+      "max_v": 6.0
+    },
+    "17": {
+      "name": "EP",
+      "type": "ground",
+      "note": "not connected inside; to the ground plane for heat (pin description)"
+    }
+  },
+  "limits": {
+    "vdd_min_v": 2.5,
+    "vdd_max_v": 5.5,
+    "pout_4ohm_5v_1pct_w": 2.5,
+    "pout_4ohm_5v_10pct_w": 3.2,
+    "noise_uv": 25,
+    "quiescent_ma": 2.4,
+    "shutdown_ua": 0.6,
+    "source": "electrical characteristics p5-6"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "7",
+      "min_f": 9.999999999999999e-06,
+      "source": "applications information: bulk and 0.1 uF at VDD",
+      "max_dist_mm": 5
+    }
+  ],
+  "mechanical": {
+    "model3d": {
+      "kicad": "Package_DFN_QFN.3dshapes/TQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step",
+      "note": "KiCad has no model for the 1.23 x 1.23 mm pad variant of this footprint. The 1.6 x 1.6 one has the same 3 x 3 mm TQFN-16 body; the exposed pad is under it."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "mpn": "X1E0003410028",
+  "manufacturer": "Seiko Epson",
+  "kind": "crystal",
+  "lcsc": [
+    "C725713"
+  ],
+  "alternates": [],
+  "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "datasheet": {
+    "lcsc": "C725713",
+    "document": "Epson 3225 crystal drawing",
+    "pinout_page": 1,
+    "note": "#1 and #3 are the crystal; #2 and #4 are the case: ground them"
+  },
+  "pins": {
+    "1": {
+      "name": "XTAL1",
+      "type": "passive"
+    },
+    "2": {
+      "name": "GND",
+      "type": "ground",
+      "note": "case"
+    },
+    "3": {
+      "name": "XTAL2",
+      "type": "passive"
+    },
+    "4": {
+      "name": "GND",
+      "type": "ground",
+      "note": "case"
+    }
+  },
+  "limits": {
+    "hz": 22579200,
+    "load_pf": 12,
+    "ppm": 15
+  },
+  "requires": []
+}

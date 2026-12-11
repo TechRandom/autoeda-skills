@@ -1,0 +1,33 @@
+{
+  "mpn": "LTST-C190KFKT",
+  "manufacturer": "Lite-On",
+  "kind": "led",
+  "lcsc": [
+    "C157740"
+  ],
+  "alternates": [],
+  "footprint": "LED_SMD:LED_0603_1608Metric",
+  "datasheet": {
+    "lcsc": "C157740",
+    "document": "LTST-C190KFKT",
+    "pinout_page": 2,
+    "note": "KiCad pad 1 is the cathode"
+  },
+  "pins": {
+    "1": {
+      "name": "K",
+      "type": "cathode"
+    },
+    "2": {
+      "name": "A",
+      "type": "anode"
+    }
+  },
+  "limits": {
+    "vf_v": 2.0,
+    "if_max_a": 0.03,
+    "if_min_visible_a": 0.0005,
+    "wavelength_nm": 605
+  },
+  "requires": []
+}

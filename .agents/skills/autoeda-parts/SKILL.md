@@ -1,0 +1,15 @@
+---
+name: autoeda-parts
+description: Find and compare PCB or off-board components, inspect datasheets, create pad models and verify sourcing for AutoEDA projects.
+---
+
+# Choose parts with evidence
+
+Read [model conventions](references/models.md). Work from the electrical requirements and the volume a part must fit. Use the longest lead-time or most constrained component to decide feasibility first.
+
+- Search locally with `uv run python -m autoeda.parts.select capacitor 1u --pkg 0603 --vmin 16 --qty 2 --boards 5` or `uv run python -m autoeda.parts.catalog "MPN"`. Check actual build quantity, stock date, losses, minimum buys, tier fees and unpriced lines. Get current availability before purchase.
+- Fetch drawings with `uv run python -m autoeda.parts.datasheets C1234 [--url URL]`. Inspect the manufacturer's drawing and pin table. Record revision, page, footprint orientation, exposed pads and absolute limits. An alternate needs its own evidence and approval.
+- Scaffold new ICs with `uv run python -m autoeda.library.new_model C1234 Lib:Footprint`. Complete each field using physical pad numbers. Mark ambiguity for review. For custom land patterns inspect the generated footprint against the drawing, including paste and mask.
+- For a cell, motor, speaker or display, use the off-board library. Include plug, polarity, assembly space, lead route and source. Unknown data stays unknown.
+
+Use `uv run python -m autoeda report boards/<name> --section parts --json`. Show options, recommendation, exceptions and parts-only cost. Resolve proposed substitutions with the user before changing a reviewed design.

@@ -1,0 +1,67 @@
+{
+  "mpn": "RT9013-33GB",
+  "manufacturer": "Richtek Tech",
+  "kind": "ldo",
+  "lcsc": [
+    "C47773"
+  ],
+  "alternates": [],
+  "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+  "datasheet": {
+    "lcsc": "C47773",
+    "pinout_page": 2
+  },
+  "pins": {
+    "1": {
+      "name": "VIN",
+      "type": "power_in",
+      "max_v": 5.5
+    },
+    "2": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "3": {
+      "name": "EN",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "active high; tie to VIN if unused (p2)"
+    },
+    "4": {
+      "name": "NC",
+      "type": "nc"
+    },
+    "5": {
+      "name": "VOUT",
+      "type": "power_out",
+      "voltage": 3.3
+    }
+  },
+  "limits": {
+    "iout_max_a": 0.5,
+    "dropout_v_at_500ma": 0.25
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "1",
+      "min_f": 1e-06,
+      "max_dist_mm": 5,
+      "source": "datasheet p2 typical application: CIN 1 uF X7R"
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "5",
+      "min_f": 1e-06,
+      "max_dist_mm": 5,
+      "source": "datasheet p2 typical application: COUT 1 uF X7R"
+    },
+    {
+      "kind": "same_net",
+      "pin": "3",
+      "as_pin": "1",
+      "severity": "warning",
+      "source": "EN high to run; tie to VIN unless driven"
+    }
+  ]
+}

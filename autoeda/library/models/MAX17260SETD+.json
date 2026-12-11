@@ -1,0 +1,125 @@
+{
+  "mpn": "MAX17260SETD+",
+  "manufacturer": "Analog Devices",
+  "kind": "fuel_gauge",
+  "lcsc": [
+    "C350946"
+  ],
+  "alternates": [],
+  "footprint": "Package_DFN_QFN:TDFN-14-1EP_3x3mm_P0.4mm_EP1.78x2.35mm",
+  "datasheet": {
+    "lcsc": "C350946",
+    "document": "MAX17260 19-100249",
+    "pinout_page": 11,
+    "pin_table_page": 12,
+    "application_page": 30,
+    "source_url": "https://www.farnell.com/datasheets/2619451.pdf"
+  },
+  "pins": {
+    "1": {
+      "name": "TH",
+      "type": "analog",
+      "note": "thermistor input; to BATT if unused (pin description p12)"
+    },
+    "2": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "3": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "4": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "5": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "6": {
+      "name": "BATT",
+      "type": "power_in",
+      "max_v": 4.9,
+      "note": "supply and cell voltage sense, 2.3-4.9 V; 0.1 uF"
+    },
+    "7": {
+      "name": "CSN",
+      "type": "analog",
+      "note": "high-side sensing: Kelvin to the cell side of the sense resistor (Fig. 6 p30)"
+    },
+    "8": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "9": {
+      "name": "CSPL",
+      "type": "ground",
+      "note": "low-side sense point; to ground for high-side sensing (Fig. 6)"
+    },
+    "10": {
+      "name": "CSPH",
+      "type": "analog",
+      "note": "high-side sensing: Kelvin to the system side of the sense resistor"
+    },
+    "11": {
+      "name": "REG",
+      "type": "power_out",
+      "voltage": 1.8,
+      "note": "1.8 V regulator; 0.47 uF; do not load"
+    },
+    "12": {
+      "name": "ALRT",
+      "type": "open_drain",
+      "note": "alert, active low; to ground if unused"
+    },
+    "13": {
+      "name": "SDA",
+      "type": "bidir",
+      "max_v": 6.0
+    },
+    "14": {
+      "name": "SCL",
+      "type": "input",
+      "max_v": 6.0
+    },
+    "15": {
+      "name": "EP",
+      "type": "ground",
+      "note": "exposed pad to the GND pin (Fig. 6)"
+    }
+  },
+  "limits": {
+    "hibernate_ua": 5.1,
+    "hibernate_ua_max": 12,
+    "active_ua": 15,
+    "shutdown_ua": 0.5,
+    "source": "electrical characteristics p7"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "6",
+      "min_f": 1e-07,
+      "source": "pin description: 0.1 uF on BATT",
+      "max_dist_mm": 4
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "11",
+      "min_f": 4.6999999999999995e-07,
+      "source": "pin description: 0.47 uF on REG",
+      "max_dist_mm": 4
+    }
+  ],
+  "mechanical": {
+    "model3d": {
+      "kicad": "Package_DFN_QFN.3dshapes/DFN-14-1EP_3x3mm_P0.4mm_EP1.78x2.35mm.step",
+      "note": "KiCad names this footprint TDFN-14 and has no model under that name. The DFN-14 of the same size, pitch and pad is the same body (KiCad's is 0.05 mm taller than the TDFN's 0.75 mm)."
+    }
+  }
+}

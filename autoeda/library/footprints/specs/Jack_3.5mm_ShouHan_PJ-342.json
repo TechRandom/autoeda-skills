@@ -1,0 +1,18 @@
+{
+  "name": "Jack_3.5mm_ShouHan_PJ-342",
+  "descr": "SHOU HAN PJ-342, 3.5 mm stereo jack, surface mount, six terminals (2-7) and two locating pegs; origin at the front face of the body on the plug's axis, mouth towards -x",
+  "source": "SHOU HAN PJ-342 drawing (data/datasheets/C668606 p1), PCB terminal drawing, top view: pads 2, 3, 4 at 2.2, 9.5, 11.5 mm from the front, pads 5, 6, 7 at 2.2, 5.5, 11.0; pads 1.5 wide and 2.0 long (pad 4: 2.6), 9.2 over the rows; pegs 1.5 dia at 2.4 and 9.4",
+  "attr": "smd",
+  "body": [-2.0, -2.6, 12.0, 2.6],
+  "courtyard": [-2.25, -4.85, 12.5, 4.85],
+  "pads": [
+    {"n": "2", "at": [2.2, -3.6], "size": [1.5, 2.0]},
+    {"n": "3", "at": [9.5, -3.6], "size": [1.5, 2.0]},
+    {"n": "4", "at": [11.5, -3.3], "size": [1.5, 2.6]},
+    {"n": "5", "at": [2.2, 3.6], "size": [1.5, 2.0]},
+    {"n": "6", "at": [5.5, 3.6], "size": [1.5, 2.0]},
+    {"n": "7", "at": [11.0, 3.6], "size": [1.5, 2.0]},
+    {"n": "", "at": [2.4, 0.0], "drill": 1.5, "npth": true},
+    {"n": "", "at": [9.4, 0.0], "drill": 1.5, "npth": true}
+  ]
+}

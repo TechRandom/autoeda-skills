@@ -1,0 +1,123 @@
+{
+  "mpn": "SSSS223600",
+  "manufacturer": "Alps Alpine",
+  "kind": "switch",
+  "lcsc": [
+    "C255513"
+  ],
+  "alternates": [],
+  "footprint": "AutoEDA:SW_Slide_Alps_SSSS223600_DP3T_Vertical",
+  "datasheet": {
+    "lcsc": "C255513",
+    "document": "Alps SSSS2 catalogue p92-96",
+    "pinout_page": 5,
+    "drawing_page": 2
+  },
+  "pins": {
+    "1": {
+      "name": "T1",
+      "type": "passive",
+      "note": "row 1: terminals 1, 2, 3, 4; the slider joins neighbours (1-2, 2-3 or 3-4 by position). Read from the circuit diagram on p96, which is small: wired so that either reading works (2 and 3 tied)",
+      "review": true
+    },
+    "2": {
+      "name": "T2",
+      "type": "passive",
+      "review": true
+    },
+    "3": {
+      "name": "T3",
+      "type": "passive",
+      "review": true
+    },
+    "4": {
+      "name": "T4",
+      "type": "passive",
+      "review": true
+    },
+    "5": {
+      "name": "T5",
+      "type": "passive",
+      "optional": true
+    },
+    "6": {
+      "name": "T6",
+      "type": "passive",
+      "optional": true
+    },
+    "7": {
+      "name": "T7",
+      "type": "passive",
+      "optional": true
+    },
+    "8": {
+      "name": "T8",
+      "type": "passive",
+      "optional": true
+    }
+  },
+  "limits": {
+    "current_max_a": 0.3,
+    "voltage_max_v": 6,
+    "height_mm": 5.5
+  },
+  "requires": [],
+  "mechanical": {
+    "height_mm": 5.5,
+    "height_source": "drawing No. 4: body 3.5 mm, actuator 2 mm above it",
+    "body": {
+      "shape": "slide_switch_tht",
+      "length": 13.0,
+      "width": 3.5,
+      "body_height": 3.5,
+      "actuator": [
+        1.5,
+        1.5
+      ],
+      "actuator_height": 2.0,
+      "travel": 2.0,
+      "terminals": [
+        [
+          -4.0,
+          -1.65
+        ],
+        [
+          -2.0,
+          -1.65
+        ],
+        [
+          2.0,
+          -1.65
+        ],
+        [
+          4.0,
+          -1.65
+        ],
+        [
+          -4.0,
+          1.65
+        ],
+        [
+          -2.0,
+          1.65
+        ],
+        [
+          2.0,
+          1.65
+        ],
+        [
+          4.0,
+          1.65
+        ]
+      ],
+      "terminal_width": 0.6,
+      "terminal_thickness": 0.3,
+      "terminal_below": 3.0,
+      "source": "Alps SSSS2 catalogue p93 (data/datasheets/C255513 p2, crop-no4.png), drawing No. 4: body 13 x 3.5, 3.5 high, actuator 1.5 x 1.5 standing 2 above it (5.5 over all), travel 2 each way, terminals 0.6 x 0.3, 3 below the mounting face, rows 3.3 apart.",
+      "estimated": "Split of the body into plastic base and metal cover; the slot in the cover."
+    },
+    "model3d": {
+      "file": "SSSS223600.step"
+    }
+  }
+}

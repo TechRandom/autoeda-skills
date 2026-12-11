@@ -1,0 +1,78 @@
+{
+  "mpn": "DM3AT-SF-PEJM5",
+  "manufacturer": "Hirose",
+  "kind": "connector",
+  "lcsc": [
+    "C114218"
+  ],
+  "alternates": [],
+  "footprint": "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
+  "datasheet": {
+    "lcsc": "C114218",
+    "document": "Hirose DM3 series",
+    "pinout_page": 3
+  },
+  "pins": {
+    "1": {
+      "name": "DAT2",
+      "type": "bidir"
+    },
+    "2": {
+      "name": "CD/DAT3",
+      "type": "bidir"
+    },
+    "3": {
+      "name": "CMD",
+      "type": "bidir"
+    },
+    "4": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "5": {
+      "name": "CLK",
+      "type": "input"
+    },
+    "6": {
+      "name": "VSS",
+      "type": "ground"
+    },
+    "7": {
+      "name": "DAT0",
+      "type": "bidir"
+    },
+    "8": {
+      "name": "DAT1",
+      "type": "bidir"
+    },
+    "9": {
+      "name": "DET_B",
+      "type": "passive",
+      "review": true,
+      "note": "card detect switch, one side (closed with a card in, p3); which pad is A and which B is not labelled on the footprint"
+    },
+    "10": {
+      "name": "DET_A",
+      "type": "passive",
+      "review": true,
+      "note": "card detect switch, other side"
+    },
+    "SH": {
+      "name": "SHIELD",
+      "type": "shield"
+    }
+  },
+  "limits": {
+    "height_mm": 1.68
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "4",
+      "min_f": 1e-06,
+      "source": "SD specification: bulk capacitance at the card's VDD",
+      "max_dist_mm": 6
+    }
+  ]
+}

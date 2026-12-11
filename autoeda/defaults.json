@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "fabricator": "JLCPCB",
+  "boards": 5,
+  "screw": "M2",
+  "fastening": "Countersunk screws from below into inserts in the lid",
+  "friction_fits": false,
+  "connector_mouth": "flush with enclosure",
+  "approval": ["spec", "concept", "parts", "schematic", "layout", "enclosure", "order"]
+}

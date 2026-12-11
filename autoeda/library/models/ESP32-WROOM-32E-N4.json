@@ -1,0 +1,302 @@
+{
+  "mpn": "ESP32-WROOM-32E-N4",
+  "manufacturer": "Espressif Systems",
+  "kind": "mcu_module",
+  "lcsc": [
+    "C701341"
+  ],
+  "alternates": [],
+  "footprint": "RF_Module:ESP32-WROOM-32E",
+  "datasheet": {
+    "lcsc": "C701341",
+    "pinout_page": 11,
+    "language": "zh",
+    "notes": "Table 3 pin definitions p11-12; strapping pins p13-14."
+  },
+  "pins": {
+    "1": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "2": {
+      "name": "3V3",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "3": {
+      "name": "EN",
+      "type": "input",
+      "note": "must not float (p11); RC delay recommended"
+    },
+    "4": {
+      "name": "SENSOR_VP/IO36",
+      "type": "input",
+      "optional": true,
+      "note": "input only, no internal pull-up/down"
+    },
+    "5": {
+      "name": "SENSOR_VN/IO39",
+      "type": "input",
+      "optional": true,
+      "note": "input only, no internal pull-up/down"
+    },
+    "6": {
+      "name": "IO34",
+      "type": "input",
+      "optional": true,
+      "note": "input only, no internal pull-up/down"
+    },
+    "7": {
+      "name": "IO35",
+      "type": "input",
+      "optional": true,
+      "note": "input only, no internal pull-up/down"
+    },
+    "8": {
+      "name": "IO32",
+      "type": "bidir",
+      "optional": true
+    },
+    "9": {
+      "name": "IO33",
+      "type": "bidir",
+      "optional": true
+    },
+    "10": {
+      "name": "IO25",
+      "type": "bidir",
+      "optional": true
+    },
+    "11": {
+      "name": "IO26",
+      "type": "bidir",
+      "optional": true
+    },
+    "12": {
+      "name": "IO27",
+      "type": "bidir",
+      "optional": true
+    },
+    "13": {
+      "name": "IO14",
+      "type": "bidir",
+      "optional": true
+    },
+    "14": {
+      "name": "IO12",
+      "type": "bidir",
+      "optional": true,
+      "note": "strapping MTDI: sets flash voltage; must not be pulled high at boot (p13)"
+    },
+    "15": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "16": {
+      "name": "IO13",
+      "type": "bidir",
+      "optional": true
+    },
+    "17": {
+      "name": "NC",
+      "type": "nc",
+      "note": "connected to the module's internal flash: leave unconnected (p11 note 2)"
+    },
+    "18": {
+      "name": "NC",
+      "type": "nc",
+      "note": "connected to the module's internal flash: leave unconnected (p11 note 2)"
+    },
+    "19": {
+      "name": "NC",
+      "type": "nc",
+      "note": "connected to the module's internal flash: leave unconnected (p11 note 2)"
+    },
+    "20": {
+      "name": "NC",
+      "type": "nc",
+      "note": "connected to the module's internal flash: leave unconnected (p11 note 2)"
+    },
+    "21": {
+      "name": "NC",
+      "type": "nc",
+      "note": "connected to the module's internal flash: leave unconnected (p11 note 2)"
+    },
+    "22": {
+      "name": "NC",
+      "type": "nc",
+      "note": "connected to the module's internal flash: leave unconnected (p11 note 2)"
+    },
+    "23": {
+      "name": "IO15",
+      "type": "bidir",
+      "optional": true,
+      "note": "strapping MTDO: boot log control"
+    },
+    "24": {
+      "name": "IO2",
+      "type": "bidir",
+      "optional": true,
+      "note": "strapping: must be low or floating for download mode"
+    },
+    "25": {
+      "name": "IO0",
+      "type": "bidir",
+      "optional": true,
+      "note": "strapping: low at reset = download mode"
+    },
+    "26": {
+      "name": "IO4",
+      "type": "bidir",
+      "optional": true
+    },
+    "27": {
+      "name": "IO16",
+      "type": "bidir",
+      "optional": true
+    },
+    "28": {
+      "name": "IO17",
+      "type": "bidir",
+      "optional": true
+    },
+    "29": {
+      "name": "IO5",
+      "type": "bidir",
+      "optional": true
+    },
+    "30": {
+      "name": "IO18",
+      "type": "bidir",
+      "optional": true
+    },
+    "31": {
+      "name": "IO19",
+      "type": "bidir",
+      "optional": true
+    },
+    "32": {
+      "name": "NC",
+      "type": "nc"
+    },
+    "33": {
+      "name": "IO21",
+      "type": "bidir",
+      "optional": true
+    },
+    "34": {
+      "name": "RXD0/IO3",
+      "type": "bidir",
+      "optional": true
+    },
+    "35": {
+      "name": "TXD0/IO1",
+      "type": "bidir",
+      "optional": true
+    },
+    "36": {
+      "name": "IO22",
+      "type": "bidir",
+      "optional": true
+    },
+    "37": {
+      "name": "IO23",
+      "type": "bidir",
+      "optional": true
+    },
+    "38": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "39": {
+      "name": "EPAD",
+      "type": "ground"
+    }
+  },
+  "limits": {
+    "vdd_min_v": 3.0,
+    "vdd_max_v": 3.6,
+    "peak_current_a": 0.5
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "2",
+      "min_f": 1e-05,
+      "max_dist_mm": 8,
+      "source": "Espressif peripheral schematic: 10 uF + 0.1 uF at 3V3"
+    },
+    {
+      "kind": "resistor_to_net",
+      "pin": "3",
+      "to_pin": "2",
+      "ohms_min": 4700,
+      "ohms_max": 22000,
+      "source": "EN pull-up (Espressif reference: 10 k)"
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "3",
+      "min_f": 1e-07,
+      "max_dist_mm": 10,
+      "source": "EN RC delay (Espressif reference: 1 uF); EN must not float"
+    },
+    {
+      "kind": "no_pullup",
+      "pin": "14",
+      "source": "p13: IO12 (MTDI) high at boot selects 1.8 V flash; module uses 3.3 V flash"
+    },
+    {
+      "kind": "must_float",
+      "pin": "17"
+    },
+    {
+      "kind": "must_float",
+      "pin": "18"
+    },
+    {
+      "kind": "must_float",
+      "pin": "19"
+    },
+    {
+      "kind": "must_float",
+      "pin": "20"
+    },
+    {
+      "kind": "must_float",
+      "pin": "21"
+    },
+    {
+      "kind": "must_float",
+      "pin": "22"
+    }
+  ],
+  "mechanical": {
+    "board_edge": {
+      "facing": "-y",
+      "origin_to_edge_mm": 6.31,
+      "source": "KiCad footprint: antenna area is local y -12.75..-6.56 (F.Fab) and the keep-out courtyard starts at y -6.31. Board edge on that keep-out line puts the whole antenna past the edge with 0.25 mm to spare (Espressif's preferred layout)."
+    },
+    "antenna": {
+      "area_local": [
+        -9.0,
+        -12.75,
+        9.0,
+        -6.56
+      ],
+      "feed_side": "+x",
+      "corner_gap_max_mm": 2.0,
+      "cutout": {
+        "far_side_min_mm": 15.0,
+        "tip_max_mm": 1.0
+      },
+      "metal_clear_mm": 15.0,
+      "metal_clear_note": {
+        "review": true,
+        "note": "Espressif gives 15 mm as the distance to keep clear around the antenna on the base board (copper, traces, parts). AutoEDA applies the same figure to mounting screws in every direction; Espressif states no separate number for screws."
+      },
+      "keep_away": "USB connector, USB-serial bridge, UART lines and crystals as far from the antenna as possible (no distance given)",
+      "source": "Espressif ESP32 Hardware Design Guidelines, PCB Layout > Positioning a Module on a Base Board (docs.espressif.com, fetched 2026-11-14): Fig. placement options 3 and 4 recommended = module in a corner, antenna past the edge, feed point toward the corner; Fig. keepout zone = if the antenna stays inside the outline, cut the board away under it (6.19 mm deep), >= 15 mm past the antenna's far end, board edge <= 2 mm from the module on the feed side, outline <= 1 mm past the antenna tip. Antenna area from the KiCad footprint F.Fab (local y -12.75..-6.56, matches 6.19 mm). Feed point is on the pin-38 side (local +x) per the Espressif figure."
+    }
+  }
+}

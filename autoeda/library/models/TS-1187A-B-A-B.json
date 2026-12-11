@@ -1,0 +1,50 @@
+{
+  "mpn": "TS-1187A-B-A-B",
+  "manufacturer": "XKB Connection",
+  "kind": "switch",
+  "lcsc": [
+    "C318884"
+  ],
+  "alternates": [],
+  "footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+  "datasheet": {
+    "lcsc": "C318884"
+  },
+  "pins": {
+    "1": {
+      "name": "A",
+      "type": "passive"
+    },
+    "2": {
+      "name": "B",
+      "type": "passive"
+    }
+  },
+  "limits": {
+    "current_max_a": 0.05,
+    "voltage_max_v": 12
+  },
+  "requires": [],
+  "pad_note": "KiCad footprint has two pads per side, numbered 1,1 and 2,2; pressing joins 1 to 2.",
+  "mechanical": {
+    "body": {
+      "shape": "tact_switch",
+      "body": 5.1,
+      "height": 1.5,
+      "cover_height": 0.9,
+      "ring_height": 1.2,
+      "key_diameter": 2.0,
+      "span_over_terminals": 6.5,
+      "terminal_width": 0.5,
+      "terminal_pitch": 3.7,
+      "terminal_thickness": 0.3,
+      "key": "brass",
+      "travel": 0.2,
+      "source": "XKB TS-1187A-X-X-X drawing (data/datasheets/C318884, p1): body 5.1 x 5.1, 6.5 over terminals, terminals 0.5 wide at 3.7 pitch, brass 0.30 t; side view heights 0.9, 1.2 and H; key 2.0 diameter, travel 0.2. Part number TS-1187A-B-A-B: force B (160 gf), height code A = 1.5 mm, keystake B = brass.",
+      "estimated": "The raised ring's diameter and the corner chamfers are drawn but not dimensioned."
+    },
+    "model3d": {
+      "file": "TS-1187A-B-A-B.step"
+    }
+  }
+}

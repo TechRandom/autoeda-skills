@@ -1,0 +1,71 @@
+{
+  "mpn": "TPS61023DRLR",
+  "manufacturer": "Texas Instruments",
+  "kind": "boost",
+  "lcsc": [
+    "C919459"
+  ],
+  "alternates": [],
+  "footprint": "Package_TO_SOT_SMD:SOT-563",
+  "datasheet": {
+    "lcsc": "C919459",
+    "document": "TPS61023 SLVSF14",
+    "pinout_page": 3,
+    "application_page": 14,
+    "source_url": "https://www.ti.com/lit/ds/symlink/tps61023.pdf"
+  },
+  "pins": {
+    "1": {
+      "name": "FB",
+      "type": "analog",
+      "note": "feedback, 595 mV; 732 k / 100 k for 5 V in the typical application"
+    },
+    "2": {
+      "name": "EN",
+      "type": "input",
+      "max_v": 5.5,
+      "note": "high = on; off: true disconnect, 0.1 uA"
+    },
+    "3": {
+      "name": "VIN",
+      "type": "power_in",
+      "max_v": 5.5
+    },
+    "4": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "5": {
+      "name": "SW",
+      "type": "passive",
+      "note": "switch node, to the inductor"
+    },
+    "6": {
+      "name": "VOUT",
+      "type": "power_out",
+      "note": "set by the FB divider, up to 5.5 V"
+    }
+  },
+  "limits": {
+    "valley_limit_a": 3.7,
+    "vin_min_v": 0.5,
+    "vout_max_v": 5.5,
+    "source": "electrical characteristics"
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "3",
+      "min_f": 9.999999999999999e-06,
+      "source": "typical application: 10 uF input",
+      "max_dist_mm": 5
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "6",
+      "min_f": 1e-05,
+      "source": "typical application: 2 x 22 uF output; three 10 uF 25 V fitted here, about the same under 5 V bias",
+      "max_dist_mm": 5
+    }
+  ]
+}
