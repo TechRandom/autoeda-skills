@@ -4,11 +4,61 @@ Design and review printed circuit boards in a conversation with a coding agent. 
 
 The included Python tools run locally. Bring an agent that can read files and run shell commands. AutoEDA uses the model in your chat client and requires no separate model API key or web server.
 
+[Try it in chat](#try-it-in-chat) · [Install the tools](#install-the-tools) · [Run the USB-C example](#run-the-example)
+
+## A meditation player in six steps
+
+This screen-free bedside player shows how the six skills work together. The renders, circuit details and simulation below come from a design in progress. The player’s project files stay private. The [USB-C example](#run-the-example) is included for you to try.
+
+### 1. [Design](.agents/skills/autoeda-design/SKILL.md) · Start with how the player should feel
+
+Start with what someone should be able to do. A listener reaching over in the dark needs to find the controls by touch. The design skill turns that goal into requirements to review, including a central knob you can turn and press, and a separate slide switch for playback mode.
+
 <p align="center">
-  <img src="docs/usb-demo.png" width="620" alt="KiCad render of the example USB-C board, with its regulator, indicator LED and output header pads">
+  <img src="docs/player/design.webp" width="800" alt="Product render of the round meditation player with a large brass knob and a smaller slide switch in the wooden lid">
 </p>
 
-*The included 32 ? 22 mm USB-C example, rendered in KiCad. The demo uses a 50 mA total load on the 3.3 V rail.*
+### 2. [Mechanical](.agents/skills/autoeda-mechanical/SKILL.md) · Make room for the board, speaker and battery
+
+The mechanical skill compares mounting positions, checks access to ports and screws, and generates the enclosure and assembly sequence. Follow the exploded view from the bottom up. Three M2 screws secure the stack, with the battery and speaker below the 70 mm round PCB and the control shaft passing through the lid.
+
+<p align="center">
+  <img src="docs/player/mechanical.webp" width="380" alt="Exploded assembly render showing screws, base, battery, speaker, support deck, circuit board, lid and knob in assembly order">
+</p>
+
+### 3. [Parts](.agents/skills/autoeda-parts/SKILL.md) · Choose the encoder behind the knob
+
+The parts skill compares candidates, checks datasheets against footprints and flags gaps in price or stock. The player uses a Bourns PEC11R rotary encoder with a push switch. Its shaft has to fit the knob and reach through the lid, while its mounting tabs and electrical pins have to match the board.
+
+<p align="center">
+  <img src="docs/player/parts.webp" width="800" alt="KiCad close-up of the central rotary encoder, its flat-sided shaft, metal mounting tabs and pins among nearby components">
+</p>
+
+### 4. [Circuit](.agents/skills/autoeda-circuit/SKILL.md) · Give the audio converter its own supply
+
+The circuit skill turns pin assignments into a KiCad schematic, checks electrical rules and compares the connections with the PCB. Here, regulator U12 converts 3.3 V to 1.8 V for the digital-to-analog converter. The processor switches the supply on with `AUD_EN`. Test point TP5 gives you a place to measure the output.
+
+<p align="center">
+  <img src="docs/player/circuit.png" width="550" alt="KiCad schematic excerpt of U12 with 3.3 V input, AUD_EN control, 1.8 V output, two capacitors, pull-down resistor and test point TP5">
+</p>
+
+### 5. [Layout](.agents/skills/autoeda-layout/SKILL.md) · Route the USB-C data lines
+
+The layout skill places components, routes traces and helps diagnose design-rule failures. At USB-C pad B6, the original D+ trace narrowed to 0.08 mm. Moving the bend made room for a 0.16 mm trace. The revised board passed the mandatory checks with no unconnected items. Advisory findings still need review.
+
+<p align="center">
+  <img src="docs/player/layout.png" width="800" alt="Front-layer routing detail with D+ in orange and D− in teal. A callout marks the revised 0.16 mm trace leaving pad B6.">
+</p>
+
+### 6. [Verify](.agents/skills/autoeda-verify/SKILL.md) · Test the audio supply under load
+
+The verification skill audits routed copper, runs supported simulations and turns remaining questions into bench checks. At the estimated 14.4 mA playback load, the nominal ngspice model predicts **1.799 V** at TP5. The second curve shows how the output changes with a higher input voltage and a lower regulator setpoint.
+
+<p align="center">
+  <img src="docs/player/verify.png" width="800" alt="Simulated U12 output from 0 to 300 mA. The nominal curve falls from 1.800 to 1.787 V and the second from 1.773 to 1.760 V. A marker shows the expected 14.4 mA load.">
+</p>
+
+This DC simulation estimates steady-state voltage. On a prototype, measure TP5 during playback and check startup and noise with an oscilloscope.
 
 ## Try it in chat
 
@@ -26,17 +76,6 @@ Open the folder in your coding agent. If your client doesn't discover `.agents/s
 For a new board, describe how the product will be used and which dimensions are fixed.
 
 > Design a desk temperature logger. The case must fit in a 70 mm square, with USB-C at the back and the sensor away from heat sources. Show me two mounting layouts and a parts estimate before routing.
-
-## What the skills do
-
-| Skill | What to ask for |
-| --- | --- |
-| [Design](.agents/skills/autoeda-design/SKILL.md) | Turn a brief into testable requirements, record decisions or resume a project. |
-| [Mechanical](.agents/skills/autoeda-mechanical/SKILL.md) | Compare mounting points, check connector and tool access, and generate enclosure STEP, STL and illustrated assembly instructions. |
-| [Parts](.agents/skills/autoeda-parts/SKILL.md) | Compare candidate parts, verify footprint and pin mappings, and report cost and stock gaps. |
-| [Circuit](.agents/skills/autoeda-circuit/SKILL.md) | Define electrical intent, generate a KiCad schematic and check connectivity against the PCB. |
-| [Layout](.agents/skills/autoeda-layout/SKILL.md) | Place components, route copper, inspect both sides and diagnose unrouted pins. |
-| [Verify](.agents/skills/autoeda-verify/SKILL.md) | Audit actual copper, run supported simulations, prepare a bench checklist and export a manufacturing candidate. |
 
 ## Install the tools
 
@@ -61,6 +100,12 @@ You can inspect the example and run its analytical checks before installing KiCa
 | Local stock and cost estimates | Supply a jlcparts source-db-v2 database at `data/jlcparts/cache.sqlite3`. Without it, stock and prices remain unverified. |
 
 ## Run the example
+
+<p align="center">
+  <img src="docs/usb-demo.png" width="620" alt="KiCad render of the example USB-C board, with its regulator, indicator LED and output header pads">
+</p>
+
+*The included 32 × 22 mm USB-C example, rendered in KiCad. The demo uses a 50 mA total load on the 3.3 V rail.*
 
 These commands create a disposable copy of the [example design](spike/usb_ldo/design.json) and run its supported electrical checks. Use a new destination if `boards/usb-demo` already exists.
 
@@ -92,4 +137,4 @@ Run `uv run --group cad python -m pytest -q` to test changes. Some integration t
 
 ## License
 
-[MIT](LICENSE) ? 2026 TechRandom. External tools and third-party libraries retain their own licenses.
+[MIT](LICENSE) © 2026 TechRandom. External tools and third-party libraries retain their own licenses.
