@@ -42,12 +42,12 @@ The circuit skill turns pin assignments into a KiCad schematic, checks electrica
   <img src="docs/player/circuit.png" width="550" alt="KiCad schematic excerpt of U12 with 3.3 V input, AUD_EN control, 1.8 V output, two capacitors, pull-down resistor and test point TP5">
 </p>
 
-### 5. [Layout](.agents/skills/autoeda-layout/SKILL.md) · Route the USB-C data lines
+### 5. [Layout](.agents/skills/autoeda-layout/SKILL.md) · Follow the 1.8 V audio supply
 
-The layout skill places components, routes traces and helps diagnose design-rule failures. At USB-C pad B6, the original D+ trace narrowed to 0.08 mm. Moving the bend made room for a 0.16 mm trace. The revised board passed the mandatory checks with no unconnected items. Advisory findings still need review.
+The layout skill places components, routes traces and checks the copper against the design rules. Follow the orange 0.25 mm trace from regulator U12 to its output capacitor C18. A via carries power to an inner layer, and the trace continues left to TP5, where you can check the voltage on a prototype.
 
 <p align="center">
-  <img src="docs/player/layout.png" width="800" alt="Front-layer routing detail with D+ in orange and D− in teal. A callout marks the revised 0.16 mm trace leaving pad B6.">
+  <img src="docs/player/layout.png" width="800" alt="Front copper showing the 1.8 V path from U12 to capacitor C18, a via to the In3.Cu layer and test point TP5">
 </p>
 
 ### 6. [Verify](.agents/skills/autoeda-verify/SKILL.md) · Test the audio supply under load
