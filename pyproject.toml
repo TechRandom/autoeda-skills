@@ -2,6 +2,7 @@
 name = "autoeda"
 version = "0.0.1"
 description = "Local, agent-driven PCB design and verification with KiCad."
+license = { file = "LICENSE" }
 requires-python = ">=3.13"
 dependencies = [
     "pymupdf>=1.26",
