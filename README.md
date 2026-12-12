@@ -102,10 +102,10 @@ You can inspect the example and run its analytical checks before installing KiCa
 ## Run the example
 
 <p align="center">
-  <img src="docs/usb-demo.png" width="620" alt="KiCad render of the example USB-C board, with its regulator, indicator LED and output header pads">
+  <img src="docs/usb-demo.png" width="800" alt="Angled view of the USB-C example with connector J1 on the left, regulator U1 in the center, indicator LED D1 below and three unpopulated J2 pads on the right">
 </p>
 
-*The included 32 × 22 mm USB-C example, rendered in KiCad. The demo uses a 50 mA total load on the 3.3 V rail.*
+*The 32 × 22 mm example board, rendered in Blender from the routed KiCad design. U1 supplies 3.3 V to the indicator LED and the middle pad of J2. The demo assumes a 50 mA total load on that rail.*
 
 These commands create a disposable copy of the [example design](spike/usb_ldo/design.json) and run its supported electrical checks. Use a new destination if `boards/usb-demo` already exists.
 

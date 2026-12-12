@@ -1,11 +1,14 @@
 """Fast signals as routed: pair spacing, impedance, skew, stubs, layer changes and the plane under
 each track (autoeda.kicad.audit). Also switch nodes of converters.
 
-The router does not lay pairs side by side (Freerouting 2.5 has no pair routing), so the net class
-gives a width that is in tolerance both coupled and apart (autoeda.checks.impedance.loose_pair_width).
+The general router handles independent nets. Declared channels can use a dedicated paired
+pass before it. A nominal width estimate alone cannot verify either route.
 This module checks what came out: it walks each pair's trunk (the shortest copper path between the
-two parts farthest apart on it), samples it every `sample_mm`, finds the partner's nearest track on
-the same layer, and computes the impedance there with the actual width and gap. Outer layers over
+two parts farthest apart on it), samples both halves every `sample_mm`, finds the partner trunk's
+nearest track on the same layer, and computes the impedance there with the actual width and gap.
+The farthest-parts guess cannot tell a connector's orientations apart or follow a switch: declared
+channels (autoeda.kicad.channels, under "channels") measure named contacts along a named path, and
+a pair they cover is marked `superseded_by`. Outer layers over
 a plane use IPC-2141 microstrip (autoeda.checks.impedance); anything else is reported as
 unverified, never estimated.
 """
@@ -123,7 +126,27 @@ def audit(design: dict, dump: dict, stack, cfg: dict, find) -> dict:
         done |= {net, other}
         p, n = sorted([net, other], key=lambda x: (not re.search(r"(DP|_P|\+|P)$", x), x))
         pairs.append(_pair(design, dump, stack, cfg, find, p, n, cls, refs_by_layer, fills, outer, stack_name, couple_max))
-    return {"layers": refs_by_layer, "coupled_gap_mm": round(couple_max, 4), "pairs": pairs,
+    from autoeda.kicad import channels as channels_mod
+    chans = channels_mod.measure(design, dump, stack, cfg, find, refs_by_layer, fills, couple_max)
+    covered: dict[str, list] = {}
+    for c in chans:
+        for leg in c["legs"]:
+            for n in leg.get("nets") or []:
+                if c["name"] not in covered.setdefault(n, []):
+                    covered[n].append(c["name"])
+    for pr in pairs:
+        names = sorted({x for n in pr["pair"] for x in covered.get(n, [])})
+        if names:
+            pr["superseded_by"] = names     # the channel measures named contacts and the declared path
+    extra = {}
+    if chans and "return_vias_mm" in design["routing"]:
+        from autoeda.kicad.pair_returns import measure
+        returns = extra["returns"] = measure(design, dump, fills)
+        if returns["sites"]:
+            find("unverified", "returns", f"{returns['missing']} of {len(returns['sites'])} signal vias lack "
+                 "a nearby ground stitch. Proximity alone cannot verify the return path.",
+                 action="Inspect reference changes, via clearances and ground continuity.")
+    return {**extra, "layers": refs_by_layer, "coupled_gap_mm": round(couple_max, 4), "pairs": pairs, "channels": chans,
             "switch_nodes": switch_nodes(design, dump, stack, cfg, find, outer)}
 
 
@@ -206,54 +229,68 @@ def _pair(design, dump, stack, cfg, find, p, n, cls, refs_by_layer, fills, outer
                      + (f" to {', '.join(s['to'])}" if s["to"] else " that ends in nothing"),
                      net=net, at_mm=s["at"], measured=s["length_mm"], limit=cfg["max_stub_mm"],
                      action="route through the part on the branch instead of to it, or move it onto the path")
-    # coupling and impedance along the first half, against the second's tracks
-    others = [t for t in dump["tracks"] if t["net"] == n]
+    # coupling and impedance along both halves, each against the other's trunk tracks
     step = cfg["sample_mm"]
     target, tol = cls.get("pair_ohm"), cfg["pair_tolerance"]
-    total = coupled = out_band = unmodelled = 0.0
-    gaps, worst_z, unmodelled_layers = [], None, set()
-    no_plane, no_plane_at = 0.0, None
-    for e in tracks_on[p]:
-        mates = [t for t in others if t["layer"] == e.layer]
-        ref = refs_by_layer.get(e.layer, {})
-        plane = None
-        if ref.get("plane_layer"):
-            regs = [fills.get((net_, ref["plane_layer"])) for net_ in ref["plane_nets"]]
-            plane = [r for r in regs if r]
-        for pt, piece in _samples(e, step):
-            total += piece
-            best = math.inf
-            w_other = None
-            for t in mates:
-                pts = audit_net.track_points(t)
-                for i in range(len(pts) - 1):
-                    g = seg_dist(pt, pts[i], pts[i + 1]) - (e.width_mm + t["w"]) / 2
-                    if g < best:
-                        best, w_other = g, t["w"]
-            is_coupled = best <= couple_max
-            if is_coupled:
-                coupled += piece
-                gaps.append(best)
-            if plane is not None and not any(r.contains(pt) for r in plane):
-                no_plane += piece
-                no_plane_at = no_plane_at or [round(pt[0], 3), round(pt[1], 3)]
-            if not target:
-                continue
-            if e.layer in outer and stack_name and ref.get("plane_layer"):
-                z = impedance.pair(e.width_mm, max(best, 0.0), stack_name) if is_coupled else 2 * impedance.microstrip(e.width_mm, stack_name)
-                if abs(z - target) > target * tol:
-                    out_band += piece
-                    if worst_z is None or abs(z - target) > abs(worst_z[0] - target):
-                        worst_z = (z, [round(pt[0], 3), round(pt[1], 3)], e.layer, e.width_mm, best if is_coupled else None)
-            else:
-                unmodelled += piece
-                unmodelled_layers.add(e.layer)
+    total = coupled = out_band = unmodelled = no_mate = 0.0
+    gaps, coupled_gaps, worst_z, unmodelled_layers = [], [], None, set()
+    no_plane = {p: 0.0, n: 0.0}
+    no_plane_at = {p: None, n: None}
+    per_net = {}
+    for net, mate in ((p, n), (n, p)):
+        others = tracks_on[mate]
+        t_net = c_net = 0.0
+        for e in tracks_on[net]:
+            mates = [t for t in others if t.layer == e.layer]
+            ref = refs_by_layer.get(e.layer, {})
+            plane = None
+            if ref.get("plane_layer"):
+                regs = [fills.get((net_, ref["plane_layer"])) for net_ in ref["plane_nets"]]
+                plane = [r for r in regs if r]
+            for pt, piece in _samples(e, step):
+                total += piece
+                t_net += piece
+                best = math.inf
+                for t in mates:
+                    g = seg_dist(pt, t.a, t.b) - (e.width_mm + t.width_mm) / 2
+                    best = min(best, g)
+                if best == math.inf:
+                    no_mate += piece
+                else:
+                    gaps.append(best)
+                is_coupled = best <= couple_max
+                if is_coupled:
+                    coupled += piece
+                    c_net += piece
+                    coupled_gaps.append(best)
+                if plane is not None and not any(r.contains(pt) for r in plane):
+                    no_plane[net] += piece
+                    no_plane_at[net] = no_plane_at[net] or [round(pt[0], 3), round(pt[1], 3)]
+                if not target:
+                    continue
+                if e.layer in outer and stack_name and ref.get("plane_layer"):
+                    z = impedance.pair(e.width_mm, max(best, 0.0), stack_name) if is_coupled else 2 * impedance.microstrip(e.width_mm, stack_name)
+                    if abs(z - target) > target * tol:
+                        out_band += piece
+                        if worst_z is None or abs(z - target) > abs(worst_z[0] - target):
+                            worst_z = (z, [round(pt[0], 3), round(pt[1], 3)], e.layer, e.width_mm, best if is_coupled else None)
+                else:
+                    unmodelled += piece
+                    unmodelled_layers.add(e.layer)
+        per_net[net] = {"sampled_mm": round(t_net, 2), "coupled_mm": round(c_net, 2),
+                        "no_plane_under_mm": round(no_plane[net], 2)}
+
+    def _stats(xs):
+        xs = sorted(xs)
+        return {"min": round(xs[0], 4), "median": round(xs[len(xs) // 2], 4), "max": round(xs[-1], 4)} if xs else None
+
+    # totals over both halves; gap_mm covers every sample with a partner track on its layer
     entry.update({"sampled_mm": round(total, 2), "coupled_mm": round(coupled, 2),
                   "coupled_fraction": round(coupled / total, 3) if total else None,
-                  "gap_mm": {"min": round(min(gaps), 4), "median": round(sorted(gaps)[len(gaps) // 2], 4),
-                             "max": round(max(gaps), 4)} if gaps else None,
+                  "gap_mm": _stats(gaps), "coupled_gap_stats_mm": _stats(coupled_gaps),
+                  "no_mate_on_layer_mm": round(no_mate, 2), "per_net": per_net,
                   "out_of_band_mm": round(out_band, 2), "impedance_unmodelled_mm": round(unmodelled, 2),
-                  "no_plane_under_mm": round(no_plane, 2)})
+                  "no_plane_under_mm": round(sum(no_plane.values()), 2)})
     if worst_z:
         entry["worst_ohm"] = {"ohm": round(worst_z[0], 1), "at": worst_z[1], "layer": worst_z[2],
                               "width_mm": worst_z[3], "gap_mm": None if worst_z[4] is None else round(worst_z[4], 4)}
@@ -270,9 +307,11 @@ def _pair(design, dump, stack, cfg, find, p, n, cls, refs_by_layer, fills, outer
         find("unverified", "pairs", f"{p}/{n}: {unmodelled:.1f} mm on {', '.join(sorted(unmodelled_layers))}, where no "
              f"impedance model applies (inner layer or no plane beside it; {why}); not judged", net=p,
              action="keep fast pairs on outer layers over a plane, or check those layers in the fabricator's calculator")
-    if no_plane > step:
-        find("warning", "pairs", f"{p}: {no_plane:.2f} mm runs over a gap in its reference plane", net=p, at_mm=no_plane_at,
-             action="move the track off the gap or fill the plane under it")
+    for net in (p, n):
+        if no_plane[net] > step:
+            find("warning", "pairs", f"{net}: {no_plane[net]:.2f} mm runs over a gap in its reference plane (via "
+                 "clearances included; see signals.channels for which are splits)", net=net, at_mm=no_plane_at[net],
+                 action="move the track off the gap or fill the plane under it")
     _ref_changes(design, dump, stack, find, p, trunks[p][1], refs_by_layer, entry)
     entry["status"] = "measured"
     return entry
@@ -287,7 +326,8 @@ def _stubs(nc, path) -> list[dict]:
     zero = [e for e in nc.edges if e.kind != "zone" and not (e.kind == "track" and e.length_mm > 0) and id(e) not in on]
     for e in branch + zero:
         uf.union(e.u, e.v)
-    path_nodes = {uf.find(x) for e in path for x in (e.u, e.v)}
+    on_nodes = {x for e in path for x in (e.u, e.v)}
+    path_nodes = {uf.find(x) for x in on_nodes}
     groups: dict[int, list] = {}
     for e in branch:
         groups.setdefault(uf.find(e.u), []).append(e)
@@ -295,8 +335,10 @@ def _stubs(nc, path) -> list[dict]:
     out = []
     for root, es in groups.items():
         nodes = {x for e in es for x in (e.u, e.v)}
-        to = sorted({pad_of[x] for x in nodes if x in pad_of} | {pad_of[x] for x in range(len(nc.nodes))
-                                                                if x in pad_of and uf.find(x) == root})
+        # pads the branch reaches, not the path's own pads it starts from
+        on_pads = {pad_of[x] for x in on_nodes if x in pad_of}
+        to = sorted(({pad_of[x] for x in nodes if x in pad_of} | {pad_of[x] for x in range(len(nc.nodes))
+                                                                 if x in pad_of and uf.find(x) == root}) - on_pads)
         length = sum(e.length_mm for e in es)
         if length < MIN_STUB_MM and not to:
             continue           # slivers where the router's pieces overlap at a bend

@@ -180,6 +180,17 @@ def _synthetic(tmp_path: Path, extra_items: str = "") -> tuple[Path, Path]:
 
 
 @needs_kicad
+def test_diagnostic_route_cannot_be_released(tmp_path):
+    design, pcb = _synthetic(tmp_path)
+    d = json.loads(design.read_bytes())
+    d.setdefault("routing", {})["diagnostic_route"] = True
+    design.write_text(json.dumps(d))
+    rep = build_release(design, pcb)
+    assert rep["status"] == "blocked" and rep["files"] == []
+    assert any("Diagnostic routing" in reason for reason in rep["blockers"])
+
+
+@needs_kicad
 def test_candidate_package_is_checked_and_not_authorized(tmp_path):
     design, pcb = _synthetic(tmp_path)
     rel = pcb.parent / "release"

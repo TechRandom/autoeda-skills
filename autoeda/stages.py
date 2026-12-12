@@ -9,13 +9,13 @@ from pathlib import Path
 from autoeda.project import read, save, validate
 
 STAGES = ("check", "place", "route", "verify", "enclosure", "assembly", "render", "release")
-EXTRA = ("simulate", "schematic", "audit", "concept", "fit")
+EXTRA = ("simulate", "schematic", "audit", "concept", "fit", "si", "reroute", "optimize", "repair")
 
 
 def sequence(target: str, existing: bool = False) -> list[str]:
     if existing and target in ("place", "route"):
         raise ValueError("Omit --from-pcb to place or route a new board")
-    if not existing and target in ("audit", "fit"):
+    if not existing and target in ("audit", "fit", "si", "reroute", "optimize", "repair"):
         raise ValueError(f"{target} requires --from-pcb")
     if target in EXTRA:
         return [target]
@@ -80,6 +80,16 @@ def execute(root: Path, stage: str) -> dict:
         return draw(design, out / "concept.png")
     validate(design)
     pcb = out / (design["name"] + ".kicad_pcb")
+    if stage in ("optimize", "repair"):
+        from autoeda.kicad.finish import trial
+        if issues := board_problems(design, pcb):
+            return {"status": "failed", "findings": issues}
+        return trial(design, pcb, stage)
+    if stage == "reroute":
+        from autoeda.kicad.retry import reroute
+        if issues := board_problems(design, pcb):
+            return {"status": "failed", "findings": issues}
+        return reroute(design, pcb)
     if stage == "check":
         findings = design_findings(design, path)
         if not design["parts"]:
@@ -92,14 +102,26 @@ def execute(root: Path, stage: str) -> dict:
     if stage == "simulate":
         from autoeda.sim import run
         return run(path)
+    if stage == "si":
+        from autoeda.sim.si import run
+        if not design.get("routing", {}).get("channels"):
+            return {"status": "unverified", "reason": "Declare routing.channels to simulate a routed channel"}
+        audit = execute(root, "audit")
+        result = run(root, design, pcb, audit)
+        if audit["status"] == "failed":
+            return result | {"status": "failed", "findings": audit["findings"]}
+        return result
     if stage == "schematic":
         from autoeda.schematic import run
         return run(path, pcb if pcb.exists() else None)
     if stage == "audit":
         from autoeda.checks.intent import load
         from autoeda.kicad.audit import run
+        from autoeda.kicad.thermal_report import write
         intent = load(path, design) or {}
-        return run(path, pcb, currents=intent.get("currents_a"))
+        result = run(path, pcb, currents=intent.get("currents_a"))
+        write(out, result)
+        return result
     if stage == "fit":
         from autoeda.mech.interface import build_mechanical
         if issues := board_problems(design, pcb):
@@ -129,6 +151,10 @@ def execute(root: Path, stage: str) -> dict:
         from autoeda.sim import run as simulate
         checks["simulate"] = simulate(path, design=simulation_design(design, checks["audit"]))
         states = {checks[k].get("status") for k in ("audit", "schematic", "simulate")}
+        if design.get("routing", {}).get("channels"):
+            from autoeda.sim.si import run as simulate_si
+            checks["si"] = simulate_si(root, design, pcb, checks["audit"])
+            states.add(checks["si"]["status"])
         if checks["mechanical"].get("no_3d_model") or any(
                 f.get("severity") == "warning" for f in checks["findings"]):
             states.add("unverified")

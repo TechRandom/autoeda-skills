@@ -5,6 +5,8 @@ description: Design and validate AutoEDA power trees, circuits, pad mappings, sc
 
 # Build the circuit
 
+Keep electrical peaks separate from [operating-mode thermal profiles](../../../docs/trace-heating.md). Record the source, RMS current or load duty for each mode where known. A signed charge/discharge average cannot bound heating.
+
 Use docs/electrical.md to translate spec requirements into intent.json beside the design. For supply budgets, include a top-level currents_a map of audited net names to peak amperes. Document the source and distinguish charge currents from discharge peaks. See docs/electrical.md for assertion examples.
 
 Read the spec and [thermal model notes](references/thermal.md). Use spike/usb_ldo/design.json as a small input example. For each mode account for source limits, voltage range, average and peak current, load steps, dissipation, logic levels and startup order. Document assumptions.

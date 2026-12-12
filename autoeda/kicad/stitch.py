@@ -97,7 +97,7 @@ def _clear(board, pos, radius_nm, net_code, clearance_nm, edge_box, edge_margin_
 
 def stitch(pcb_path: Path, net: str = "GND", grid_mm: float = 4.0, via_mm: float = 0.7,
            drill_mm: float = 0.3, clearance_mm: float = 0.25, phase: str = "all", in_pad_mm: float = 0.0,
-           in_pad_first: bool = False) -> dict:
+           in_pad_first: bool = False, pair_design: dict | None = None) -> dict:
     """phase "pads": fan out a via beside every pad (run before routing, so the router works around
     them); "grid": stitching grid, island vias and any pad still without a via (after routing)."""
     board = pcbnew.LoadBoard(str(pcb_path))
@@ -157,10 +157,20 @@ def stitch(pcb_path: Path, net: str = "GND", grid_mm: float = 4.0, via_mm: float
         field.slack = 0.1
     refused: set[str] = set()   # pins that a refused spot would have shut in
     to_mm = pcbnew.ToMM
+    reservations = []
+    if pair_design and phase == "pads":
+        from autoeda.kicad.pair_space import from_board
+        reservations = from_board(board, pair_design, clearance_mm)
+    decisions = []
+    fallback = None
 
-    def fences(track=None, via=None) -> bool:
+    def xy(p):
+        return to_mm(p.x), to_mm(p.y)
+
+    def fences(track=None, via=None, *, restore=False) -> bool:
         """Would this copper shut a routed pin in? If not, it stays in the field: it is about to be
         added to the board."""
+        nonlocal fallback
         if field is None:
             return False
         items = []
@@ -170,11 +180,18 @@ def stitch(pcb_path: Path, net: str = "GND", grid_mm: float = 4.0, via_mm: float
         if via is not None:
             items.append(field.add_via(to_mm(via.x), to_mm(via.y), via_mm, code))
         shut = field.fenced_by(items)
-        if shut:
+        conflict = None
+        if reservations and not shut and not restore:
+            location = xy(via) if via is not None else None
+            join = (xy(a), xy(b), to_mm(width), board.GetLayerName(layer)) if track else None
+            conflict = next((ln for ln in reservations if ln.conflicts(location, via_mm / 2, join)), None)
+            if conflict and fallback is None:
+                fallback = (track, via, conflict.channel)
+        if shut or conflict:
             for it in items:
                 field.remove(it)
             refused.update(shut)
-        return bool(shut)
+        return bool(shut or conflict)
 
     def pad_layer(pad):
         """The copper layer an SMD pad is on. (GetPrincipalLayer answers F.Cu for a pad of a flipped
@@ -299,6 +316,8 @@ def stitch(pcb_path: Path, net: str = "GND", grid_mm: float = 4.0, via_mm: float
     for pad in todo:
         if fanned_out(pad):
             continue
+        fallback = None
+        before_vias = via_at.copy() if reservations else None
         fp = pad.GetParentFootprint()
         name = f"{fp.GetReference() if fp else '?'}.{pad.GetNumber()}"
         c = stub_end.get(pad.m_Uuid.AsString(), pad.GetPosition())
@@ -362,6 +381,8 @@ def stitch(pcb_path: Path, net: str = "GND", grid_mm: float = 4.0, via_mm: float
         # Before routing, the most open side of each ring first (furthest from the pins the router
         # still has to reach): a corner pin's via then goes round the corner, not in front of the row.
         for step in range(0 if placed else 9):
+            if fallback is not None and step > 3:
+                break  # Keep a short plane connection over a long detour.
             dist = reach + MM(0.3) * step
             ring = [pcbnew.VECTOR2I(int(c.x + dist * math.cos(math.radians(ang))),
                                     int(c.y + dist * math.sin(math.radians(ang))))
@@ -397,6 +418,27 @@ def stitch(pcb_path: Path, net: str = "GND", grid_mm: float = 4.0, via_mm: float
                     in_pad.append(name)
                     n += 1
             placed = n > 0
+        if fallback is not None:
+            track, via, channel = fallback
+            decision = {"pad": name, "channel": channel, "preferred": "alternate" if placed else "original",
+                        "original_via_mm": xy(via) if via is not None else None}
+            if not placed:
+                # No alternative passed all ordinary checks. Nothing was added
+                # for this pad, so the first legal choice is still available.
+                if fences(track, via, restore=True):
+                    raise RuntimeError(f"Could not restore plane fan-out for {name}")
+                if track is not None:
+                    add_track(*track)
+                if via is not None:
+                    add_via(via)
+                    added_pad += 1
+                    if track is None:
+                        in_pad.append(name)
+                else:
+                    joined.append(name)
+                placed = True
+            decision["vias_mm"] = [[to_mm(x), to_mm(y)] for x, y in sorted(via_at - before_vias)]
+            decisions.append(decision)
         if not placed:
             unplaced.append(name)
 
@@ -404,7 +446,8 @@ def stitch(pcb_path: Path, net: str = "GND", grid_mm: float = 4.0, via_mm: float
         pcbnew.SaveBoard(str(pcb_path), board)
         return {"net": net, "phase": phase, "pad_vias": added_pad, "vias_in_pad": in_pad,
                 "joined_to_own_pad": joined, "vias_under_body": under, "pads_without_via": unplaced,
-                "spots_refused_for": sorted(refused)}
+                "spots_refused_for": sorted(refused),
+                **({"pair_space": decisions} if reservations else {})}
 
     # 2. A stitching grid across the board.
     g = MM(grid_mm)
@@ -469,6 +512,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("board", type=Path)
     ap.add_argument("--net", default="GND")
+    ap.add_argument("--pair-design", type=Path, help="prefer fan-out clear of declared differential channels")
     ap.add_argument("--grid", type=float, default=4.0)
     ap.add_argument("--phase", choices=["pads", "grid", "all"], default="all")
     ap.add_argument("--via", type=float, default=0.7, help="via diameter, mm")
@@ -480,7 +524,8 @@ def main() -> int:
                     help="allow vias inside plane-net pads at least this big (mm) when none fits beside; 0 = never")
     a = ap.parse_args()
     print(json.dumps(stitch(a.board, a.net, a.grid, a.via, a.drill, a.clearance, phase=a.phase, in_pad_mm=a.in_pad,
-                            in_pad_first=a.in_pad_first), indent=2))
+                            in_pad_first=a.in_pad_first,
+                            pair_design=json.loads(a.pair_design.read_bytes()) if a.pair_design else None), indent=2))
     return 0
 
 

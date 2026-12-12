@@ -195,6 +195,8 @@ def build_release(design_path: Path, pcb: Path, *, drc: dict | None = None,
                                                  "warnings", "advisory", "unconnected", "by_type", "passes", "rules")}
     report["drc"].update(run_here=True, project_sha256=summary["project_sha256"])
     blockers: list[str] = []
+    if design.get("routing", {}).get("diagnostic_route"):
+        blockers.append("Diagnostic routing is enabled. This board cannot be released.")
     if summary["board_sha256"] != board.sha256:
         blockers.append("Board changed between export preparation and DRC")
     if not summary.get("ok"):

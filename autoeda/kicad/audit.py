@@ -50,6 +50,7 @@ REPO = Path(__file__).resolve().parents[2]
 FAB = REPO / "autoeda" / "fab"
 
 DEFAULTS = {
+    "sheet_resistance": True,  # cross-check eligible two-terminal paths with copper geometry
     "min_current_a": 0.3,     # a net with a known current of at least this gets a DC audit
     "max_drop_pct": 2.0,      # advisory drop limit, % of the net's voltage, unless the design sets one
     "temp_c": 60.0,           # copper temperature drops are judged at (sealed case, warm charger)
@@ -92,6 +93,14 @@ def stack_for(design: dict, copper: list[str]) -> audit_net.Stack:
     st = (design.get("board") or {}).get("stack") or {}
     name = st.get("name") or (fab_stacks.STACKS.get(n) or {}).get("name")
     geom = STACK_GEOM.get(name or "")
+    if "dielectric_mm" in st or "copper_mm" in st:
+        gaps, metal = st.get("dielectric_mm", []), st.get("copper_mm", [])
+        if (len(gaps) != n-1 or len(metal) != n or
+                any(not isinstance(x, (int,float)) or not 0 < x < 20 for x in [*gaps, *metal])):
+            raise ValueError("Provide positive dielectric_mm between layers and copper_mm per layer")
+        return audit_net.Stack(layers=list(copper), thickness=dict(zip(copper, metal)),
+            depth={l: sum(gaps[:i])+sum(metal[:i])+metal[i]/2 for i,l in enumerate(copper)},
+            plating_mm=PLATING, name=st.get("name","custom"), source="design.board.stack, copper centre depths in mm")
     if geom and len(geom["dielectric"]) != n - 1:
         geom = None
     thick = {}
@@ -329,7 +338,7 @@ def check_parity(design: dict, dump: dict, find) -> dict:
 
 # ---- the report --------------------------------------------------------------------------------
 
-def audit(design: dict, dump: dict, currents: dict | None = None) -> dict:
+def audit(design: dict, dump: dict, currents: dict | None = None, *, thermal_evidence=None, board_hash=None) -> dict:
     """The whole audit on already-read inputs (no files, no KiCad): what run() writes."""
     cfg = settings(design)
     find = Findings()
@@ -341,8 +350,12 @@ def audit(design: dict, dump: dict, currents: dict | None = None) -> dict:
     sections["widths"] = check_widths(design, dump, stack, cfg, find, important)
     sections["connectivity"] = check_connectivity(dump, stack, find)
     sections["parity"] = check_parity(design, dump, find)
-    sections["power"] = audit_power.audit(design, dump, stack, cfg, currents, find)
+    sections["power"] = audit_power.audit(design, dump, stack, cfg, currents, find,
+                                          evidence=thermal_evidence, board_hash=board_hash)
     sections["signals"] = audit_pairs.audit(design, dump, stack, cfg, find)
+    if design.get("routing", {}).get("channels"):
+        from autoeda.kicad.sections import analyze
+        sections["signals"]["impedance"] = analyze(design, dump, stack, find)
     order = {"error": 0, "unverified": 1, "warning": 2, "info": 3}
     findings = sorted(find, key=lambda f: order.get(f["severity"], 9))
     counts = {k: sum(1 for f in findings if f["severity"] == k) for k in order}
@@ -357,14 +370,18 @@ def audit(design: dict, dump: dict, currents: dict | None = None) -> dict:
 
 
 LIMITS = [
+    "The greater of the track and converged sheet resistances drives two-terminal drop, loss and "
+    "axial heating. Local current shares and IPC widths still use the track network. Neither "
+    "estimate bounds fabrication variation or contact resistance.",
     "Pours and planes are joined for connectivity but have no resistance: a path that needs one is unverified, "
     "and where a pour runs beside a track the track-only drop is an upper bound.",
     "The ground return of every power path is not modelled; drops are for the supply side only.",
     "Each load is given the whole current in turn, so a drop is the most that load can see, not a simulation of "
     "all loads at once.",
-    "IPC-2221 heating ignores heat spreading into pads and planes; short necks at pins read hotter than they are.",
-    "Pair impedance uses IPC-2141 microstrip on outer layers over a plane, for the stacks in "
-    "autoeda/checks/impedance.py; inner layers and other stacks are reported unverified.",
+    "IPC-2221 ignores heat spreading. The axial scenario assumes equal fixed terminal temperatures and no "
+    "lateral heat flow. Neither predicts absolute temperatures, nearby heating or burst maxima.",
+    "The legacy pair screen uses surface microstrip only. Declared channels also get local "
+    "quasi-static cross sections. These exclude discontinuities, etch, mask and fabrication tolerances.",
     "Two tracks of one net that cross without an end on each other are not joined by the audit.",
 ]
 
@@ -387,7 +404,23 @@ def run(design_path: Path, pcb: Path, currents: dict | None = None, timeout_s: i
         design = json.loads(design_path.read_text(encoding="utf-8"))
         dump = kicad_dump(pcb, timeout_s)
         header["board"]["kicad"] = dump.get("kicad")
-        report = audit(design, dump, currents)
+        readings = design_path.parent / "measurements.json"
+        thermal = None
+        if readings.is_file():
+            try:
+                contents = readings.read_bytes()
+                data = json.loads(contents.decode("utf-8-sig"))
+                if not isinstance(data, dict):
+                    raise ValueError("measurements.json must contain an object")
+                if "routing_thermal" in data:
+                    thermal = data["routing_thermal"] or {}
+                    header["measurements_sha256"] = hashlib.sha256(contents).hexdigest()
+            except (OSError, ValueError):
+                # Flag missing evidence without suppressing an independent electrical failure.
+                thermal = {}
+        if _sha(pcb) != header["board"]["sha256"]:
+            raise AuditToolError("Board changed during the audit")
+        report = audit(design, dump, currents, thermal_evidence=thermal, board_hash=header["board"]["sha256"])
     except (AuditToolError, OSError, json.JSONDecodeError) as e:
         report = {"schema": SCHEMA, "status": "unverified", "counts": {"error": 0, "unverified": 1, "warning": 0, "info": 0},
                   "findings": [{"severity": "unverified", "check": "tool", "message": f"the audit could not read its inputs: {e}",

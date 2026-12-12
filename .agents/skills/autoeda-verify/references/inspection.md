@@ -9,8 +9,8 @@
      thin. A net that needs better gets a net class with `"layers": "outer"` and a width in
      `routing.widen_mm` (the routing notes), and the board is routed again.
    - Fast pairs. Routed length of each line, the difference within a pair, vias, layers, and
-     whether a protection part sits in line or on a stub. Tell the user what the numbers are;
-     the router does not lay pairs.
+     whether a protection part sits in line or on a stub. For a declared channel, inspect
+     the coupled routing result, every orientation and the measured return path.
    - Heights against the product concept, both faces, from the part models.
    - Every part in the angled render: a footprint of our own has no 3D model until one is made.
 10. **Enclosure hand-off** → the pipeline writes `out/mech/<name>.step` (board with part models) and

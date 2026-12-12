@@ -5,10 +5,20 @@ description: Place components, choose PCB stack-ups, route copper or diagnose fe
 
 # Place and route in a staged run
 
+For a saved PCB, see [local routing](../../../docs/local-routing.md). Use the CAD group and `--from-pcb` with `--through repair` for selected opens or `--through optimize` on a connected board. Inspect adoption, protected copper, changed graphics, power necks and advisory gaps. Run verification on the resulting staged PCB.
+
 Use [placement guidance](references/placement.md) and consult [routing experiments](references/routing.md) for a specific failure. Preserve approved dimensions, fixed poses and net assignments. Apply pin-specific near constraints and anchors. Separate user constraints from automatically selected layers and positions.
 
 Run `uv run python -m autoeda run boards/<name> --through place --json`. Inspect place.json, holes, skipped supports, distances, outline, sides, power loops and access. Use `diff boards/<name> --run <id>` for the proposed changes. A fully positioned design can skip placement. Verify the final geometry independently.
 
 Use `uv run python -m autoeda resume boards/<name> --run <id> --through verify --timeout 7200 --json`. Track events.log and the manifest. If escape fails, inspect fenced.png and local views before adding layers. Check pitch, clearances, fixed fan-out and keep-outs. Prioritize sensitive paths when appropriate, then recheck escapes. Try targeted repair before enlarging a board. Limit retries and preserve the best validated candidate.
 
+Inspect `steps.refine` for pad exits that changed after routing. For a saved board, use the [local refinement workflow](../../../docs/routing-audit.md#refining-traces-at-pads) on selected nets in a new directory. Compare the original and trial copper, widths, vias and pair skew before proposing a revision.
+
 Read the actual copper audit, independent DRC results and board images. Review critical nets, both faces, returns, pair gaps and neckdowns. Use autoeda-verify for signoff. A successful router exit alone says nothing about manufacturing readiness.
+
+For differential buses, declare [end-to-end channels](../../../docs/signal-integrity.md) with connector orientations, flow-through lands, switch paths, target geometry and limits. Review placement corridors before routing. Inspect `steps.pairs` before general routing and keep successful pairs locked. A blocked or unverified required pair needs a new trial. Preserve the declared limits and inspect the connector links and reference planes first.
+
+Check `steps.fanout.pair_space` for plane vias that obstruct connector exits. Prefer placement changes for mirrored launches. If testing a [balanced crossover](../../../docs/pair-routing.md#mirrored-launches), specify a ground-referenced signal layer in `crossover_layer` on a trial copy. Compare `steps.pair_audit` for every orientation, including vertical travel. Keep the result unverified until the transitions and return paths are reviewed.
+
+For a [routing experiment](../../../docs/pair-routing.md#return-paths-and-routing-experiments), set a trial return-via radius and compare two or more eye trials. Check the saved ground-via distances, changes of reference and worst simulated eye. Use `diagnostic_route` only on a separate copy to assess remaining connections. Keep diagnostic results out of the release workflow.

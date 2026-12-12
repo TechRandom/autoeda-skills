@@ -31,6 +31,10 @@ Mounting holes: design["board"]["mounting"] = {"screw": "M2"} puts a hole in eve
 `slide_mm` lets a blocked corner's screw move along its edges, `extra` adds screws at fixed spots
 (autoeda.mech.supports proposes both); a round board's `clock` may hold "auto" entries.
 
+Differential-pair channels: design["routing"]["channels"] (autoeda.place.channels,
+docs/channel-placement.md) places the channel's parts first, reserves a corridor for the pair and
+scores lengths, skew, polarity order and blocked escapes. Without channels nothing changes.
+
 Speed: the search keeps every part's box in lists and refreshes only the part that moved, and
 independent runs (restarts, trial board sizes) can go to a process pool (make_pool, run_many).
 """
@@ -54,6 +58,7 @@ from autoeda.checks import thermal
 from autoeda.checks.design_check import _kind, load_model
 from autoeda.kicad.footprints import Footprint, load, mirrored, place_point, placed_box, rotate
 from autoeda.mech import mounting, product
+from autoeda.place import channels
 from autoeda.mech import round as round_board
 from autoeda.parts.units import parse
 
@@ -414,6 +419,12 @@ class Placer:
         # in another order differs in the last bit, which is enough to send a run down another path.
         self._nets_of = [tuple(sorted(x)) for x in self.part_nets]
         self._near_of = [tuple(sorted(x)) for x in self.part_near]
+        # Differential-pair channels (design.routing.channels, autoeda.place.channels): a cost term,
+        # a reserved corridor, and the channel's parts placed first. None when there are none, so a
+        # design without channels is placed exactly as before.
+        self.chan = None
+        if channels.present(d):
+            self.chan = channels.Planner(self)
 
     def _pin_antenna(self, i: int, it: Item, ant: dict, mode: str) -> None:
         """A module with a PCB antenna goes in the corner on its feed-point side (Espressif options
@@ -840,6 +851,8 @@ class Placer:
         pairs = {(min(i, j), max(i, j)) for i in parts for j in range(len(self.items)) if j != i}
         v += sum(self.overlap(i, j) for i, j in pairs)
         v += sum(self.outside(i) for i in parts)
+        if self.chan:
+            v += self.chan.breach(parts)
         return v
 
     def overlap(self, i: int, j: int) -> float:
@@ -919,6 +932,8 @@ class Placer:
         c += self.pen * W_OUTSIDE * sum(self.outside(i) for i in sorted(parts))
         if self.w_compact:
             c += self.w_compact * self.spread()
+        if self.chan:
+            c += self.chan.cost(parts)
         return c
 
     # -- search kernel -----------------------------------------------------------------------
@@ -1009,6 +1024,8 @@ class Placer:
         c += self.pen * (W_OVERLAP * over + W_OUTSIDE * out)
         if self.w_compact and self._sx0:
             c += self.w_compact * ((max(self._sx1) - min(self._sx0)) + (max(self._sy1) - min(self._sy0)))
+        if self.chan:
+            c += self.chan.cost((i,) if j < 0 else (i, j))
         return c
 
     def _breach(self, i: int) -> float:
@@ -1017,6 +1034,8 @@ class Placer:
         for k in self._near_of[i]:
             t = self.near[k]
             v += t.excess(self.near_dist(t))
+        if self.chan:
+            v += self.chan.breach((i,))
         return v
 
     def spread(self) -> float:
@@ -1061,6 +1080,8 @@ class Placer:
         if r < 0.2 and len(it.rotations) > 1:
             it.rot = self.rng.choice(it.rotations)
             return
+        if self.chan and i in self.chan.parts:  # seeded channel parts are refined, not thrown about
+            step = min(step, channels.REFINE_STEP_MM)
         dx, dy = self.rng.gauss(0, step), self.rng.gauss(0, step)
         if it.edge in ("left", "right"):
             dx = 0.0
@@ -1071,6 +1092,8 @@ class Placer:
 
     def anneal(self, iterations: int = 40000, t0: float | None = None, t1: float = 0.005) -> None:
         self._initial()
+        if self.chan:  # the channel's parts first (and held there with placement.channels.hold)
+            self.chan.seed()
         movable = [i for i, it in enumerate(self.items) if not it.fixed]
         if not movable:
             return
@@ -1089,7 +1112,7 @@ class Placer:
             if self.rng.random() < 0.08 and len(movable) > 1:
                 i, j = self.rng.sample(movable, 2)
                 a, b = self.items[i], self.items[j]
-                if a.edge or b.edge:
+                if a.edge or b.edge or (self.chan and (i in self.chan.parts or j in self.chan.parts)):
                     continue
                 before = self._cost(i, j)
                 a.x, b.x, a.y, b.y = b.x, a.x, b.y, a.y
@@ -1112,6 +1135,8 @@ class Placer:
                 it.x, it.y, it.rot = saved
                 self._sync(i)
         self.legalize()
+        if self.chan:
+            self.chan.polish()
         self._snap()
 
     def _own_breach(self, i: int, firm_only: bool = False) -> float:
@@ -1119,6 +1144,8 @@ class Placer:
 
         With firm_only, overlaps with loose parts are left out: those can be moved out of the way."""
         v = self.outside(i)
+        if self.chan:
+            v += self.chan.reserve(i)  # its own place in a corridor; a channel part does not answer for others
         for k in self._owned[i]:
             t = self.near[k]
             v += t.excess(self.near_dist(t))
@@ -1309,7 +1336,8 @@ class Placer:
         concept_ok = not concept.get("product", {}).get("problems")
         mount = {"mounting": {"holes": holes, "skipped": self.holes_skipped, "ok": holes_ok}} if (
             holes or self.holes_skipped) else {}
-        return mount | concept | {
+        chan = {"channels": self.chan.report()} if self.chan else {}
+        return mount | concept | chan | {
             "wire_mm": round(sum(self.net_cost(nn) for nn in self.nets), 1),
             "used_box_mm": used,  # x0, y0, x1, y1 of non-edge parts, relative to the board origin
             "board_mm": [self.w, self.h],

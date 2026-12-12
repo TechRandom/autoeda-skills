@@ -102,8 +102,9 @@ def apply(design: dict, layers: int) -> dict:
             c["track_mm"] = pair["width_mm"]
             c["note"] = (f"{c['pair_ohm']:g} ohm pairs on {pair['stack']}: {pair['width_mm']} mm tracks read "
                          f"{pair['together_ohm']} ohm side by side and {pair['apart_ohm']} ohm apart "
-                         "(autoeda.checks.impedance); the router does not pair them")
-            c["pair_ok"] = pair["ok"]
+                         "(pre-route surface estimate only, see the routed channel audit)")
+            c["pair_ok"] = pair["ok"]  # compatibility, never used as a routed verdict
+            c["impedance_basis"] = "nominal_outer_estimate"
         if s.get("max_via_mm") and c.get("via_mm", 0) > s["max_via_mm"]:
             changed.append(f"{cls} via {c['via_mm']} -> {s['max_via_mm']} mm (the widest JLC fills and caps)")
             c["via_mm"] = s["max_via_mm"]

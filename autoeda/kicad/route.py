@@ -299,14 +299,22 @@ def _exact_wiring(dsn: Path, board, protect: set | None = None) -> int:
 
 def route(pcb_path: Path, passes: int = 100, timeout_s: int = 900, tries: int = 4, keep_log: bool = False,
           only: set | None = None, done: set | None = None, outer: bool = False,
-          outer_classes: set | None = None) -> dict:
+          outer_classes: set | None = None, retry: set | None = None) -> dict:
     """Route what is open on the board. Tracks already there are handed to the router as they are
     (it may move or rip them), so a second call on a board that was left with open connections
     goes on from where the first stopped: `keep_log` then adds to the first call's log, and the
     router's own fan-out stage is left out (the pins that needed an escape have their tracks)."""
     board = pcbnew.LoadBoard(str(pcb_path))
+    if retry:
+        excluded = set(done or ()) | {z.GetNetname() for z in board.Zones()}
+        if retry & excluded or not all(board.FindNet(n) for n in retry):
+            raise ValueError("Cannot retry protected, zone or unknown nets")
+        for t in list(board.GetTracks()):
+            if t.GetNetname() in retry and not t.IsLocked():
+                board.Delete(t)
     stubs = escape_stubs(board)
-    pcbnew.SaveBoard(str(pcb_path), board)
+    if not retry:
+        pcbnew.SaveBoard(str(pcb_path), board)
     dsn = pcb_path.with_suffix(".dsn")
     ses = pcb_path.with_suffix(".ses")
     ses.unlink(missing_ok=True)
@@ -361,6 +369,26 @@ def route(pcb_path: Path, passes: int = 100, timeout_s: int = 900, tries: int = 
         log_path.unlink(missing_ok=True)
     given = {"groups": {}, "fixed": []}
     more = ["--router.fanout.enabled=false"] if keep_log else []
+    if done and (not keep_log or not log_path.exists()) and timeout_s >= 150:
+        # A short import exposes incompatibilities between locked copper and
+        # the DSN obstacle shapes before paying for a long routing attempt.
+        probe = ses.with_suffix(".preflight.ses")
+        probe.unlink(missing_ok=True)
+        try:
+            check = subprocess.run(
+                [str(JAVA), "-Djava.awt.headless=true", "-jar", str(FREEROUTING_JAR),
+                 "--gui.enabled=false", "-de", str(dsn), "-do", str(probe),
+                 "--router.autorouter.max_passes=1", "--router.job_timeout=00:00:04"],
+                capture_output=True, text=True, timeout=60)
+            preflight = check.stdout + check.stderr
+            pcb_path.with_suffix(".preflight.log").write_text(preflight, encoding="utf-8")
+            conflicts = freerouting_log.input_violations(preflight)["fixed"]
+            if conflicts:
+                raise RuntimeError("Freerouting rejected fixed copper during import: " + "; ".join(conflicts))
+        except subprocess.TimeoutExpired:
+            pass  # The normal run repeats the input checks.
+        finally:
+            probe.unlink(missing_ok=True)
     for k, extra in enumerate(strategies):
         out_ses = ses.with_name(f"{ses.stem}.{k}.ses")
         out_ses.unlink(missing_ok=True)
@@ -415,14 +443,18 @@ def route(pcb_path: Path, passes: int = 100, timeout_s: int = 900, tries: int = 
     def xy(v):
         return int(v.x), int(v.y)
 
-    keep_tracks = [(xy(t.GetStart()), xy(t.GetEnd()), int(t.GetWidth()), int(t.GetLayer()), t.GetNetname())
+    keep_tracks = [(xy(t.GetStart()), xy(t.GetEnd()), int(t.GetWidth()), int(t.GetLayer()), t.GetNetname(), t.IsLocked())
                    for t in board.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetCode() in pour_codes]
-    keep_vias = [(xy(t.GetPosition()), int(_via_width(t)), int(t.GetDrillValue()), t.GetNetname())
+    keep_vias = [(xy(t.GetPosition()), int(_via_width(t)), int(t.GetDrillValue()), t.GetNetname(), t.IsLocked())
                  for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetCode() in pour_codes]
     if not pcbnew.ImportSpecctraSES(board, str(ses)):
         raise RuntimeError("ImportSpecctraSES failed")
-    for t in [t for t in board.GetTracks() if t.GetNetCode() in done_codes]:
-        board.Remove(t)
+    # Import may retain locked originals even on nets hidden from an --only
+    # pass. Replace every saved net exactly once, including those originals.
+    for t in [t for t in board.GetTracks() if t.GetNetCode() in pour_codes]:
+        # These session copies are discarded. Remove leaves detached objects
+        # that can break subsequent SWIG track iteration on KiCad 10.
+        board.Delete(t)
     # The router may use the small via on a net whose class asks for the big one; the import then
     # gives it the small diameter with the big class's drill (0.45 mm on a 0.3 mm hole: a 0.075 mm
     # ring). A via's hole is never left bigger than its diameter less 0.25 mm.
@@ -431,20 +463,22 @@ def route(pcb_path: Path, passes: int = 100, timeout_s: int = 900, tries: int = 
         if t.GetClass() == "PCB_VIA" and int(_via_width(t)) - int(t.GetDrillValue()) < pcbnew.FromMM(0.25):
             t.SetDrill(max(pcbnew.FromMM(0.2), int(_via_width(t)) - pcbnew.FromMM(0.25)))
             thin_ring += 1
-    for s, e, w, layer, net in keep_tracks:
+    for s, e, w, layer, net, locked in keep_tracks:
         t = pcbnew.PCB_TRACK(board)
         t.SetStart(pcbnew.VECTOR2I(*s))
         t.SetEnd(pcbnew.VECTOR2I(*e))
         t.SetWidth(w)
         t.SetLayer(layer)
         t.SetNet(board.FindNet(net))
+        t.SetLocked(locked)
         board.Add(t)
-    for p, w, drill, net in keep_vias:
+    for p, w, drill, net, locked in keep_vias:
         v = pcbnew.PCB_VIA(board)
         v.SetPosition(pcbnew.VECTOR2I(*p))
         v.SetWidth(w)
         v.SetDrill(drill)
         v.SetNet(board.FindNet(net))
+        v.SetLocked(locked)
         v.SetViaType(pcbnew.VIATYPE_THROUGH)
         board.Add(v)
     escape_stubs(board)  # any stub not restored above (normally none)
@@ -480,6 +514,7 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=900, help="seconds for each Freerouting run")
     ap.add_argument("--tries", type=int, default=4, help="how many Freerouting runs to try")
     ap.add_argument("--keep-log", action="store_true", help="a further round on a routed board: add to the log")
+    ap.add_argument("--retry-net", action="append", help="reroute unlocked copper of one net on a trial copy")
     ap.add_argument("--only", default="", help="route these nets alone (comma separated): a supply net before the rest")
     ap.add_argument("--done", default="", help="nets routed already that must stay as they are (comma separated)")
     ap.add_argument("--outer", action="store_true", help="this run may lay tracks on the outer layers only")
@@ -488,7 +523,8 @@ def main() -> int:
     ap_done = {n for n in a.done.split(",") if n} or None
     only = {n for n in a.only.split(",") if n} or None
     classes = {n for n in a.outer_classes.split(",") if n} or None
-    print(json.dumps(route(a.board, a.passes, a.timeout, a.tries, a.keep_log, only, ap_done, a.outer, classes), indent=2))
+    print(json.dumps(route(a.board, a.passes, a.timeout, a.tries, a.keep_log, only, ap_done, a.outer, classes,
+                           set(a.retry_net or [])), indent=2))
     return 0
 
 

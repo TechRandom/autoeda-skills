@@ -76,7 +76,7 @@ or a class named Power or Feed. Ground is excluded.
 - **Not loads:** capacitors, test points and resistors above 1 Ω.
 - **Pass-through net** (two series parts, no source): it runs from one series part to the other. The rest are *taps*, for which only resistance is reported.
 
-*Resistance.* The copper between source and load is solved exactly as a resistor network:
+*Resistance.* The track model solves a resistor network between source and load.
 
 - Each track is ρL/(wt), with copper at 1.72e-5 Ω·mm and 20 °C.
 - Each via or plated hole is a barrel, ρ·dz/(π(drill − p)·p), with 18 µm plating.
@@ -85,13 +85,15 @@ Layer thicknesses and depths come from the JLC stack in `board.stack.name`. Oute
 copper is 15.2 µm on the four- and six-layer builds. A stack the audit does not know gets 35 and 15.2 µm
 copper, and its vias count as zero resistance. The report says so.
 
+The [sheet resistance check](trace-heating.md#check-the-resistance-behind-the-warning) uses the routed copper polygons to cross-check individual paths automatically with the CAD group. Review both estimates, convergence and any coverage gaps in `thermal.md`. The larger supported estimate drives electrical drop, loss, chain resistance and whole-path heating. The track network still supplies local branch currents.
+
 *Drop, loss and heating.*
 
 - **One current for the net:** the whole of it goes to each load in turn. Each drop is then the most that load can see.
 - **A current per load** (`{"VSYS": {"L2": 1.6, "U11": 0.5}}`): every load draws its own share at once, by superposition, and shared copper carries the sum.
 - **Drop:** judged at `temp_c` (60 °C by default; +15.7 % over 20 °C).
 - **Loss:** I²R.
-- **Heating:** the IPC-2221 temperature rise of every piece of track carrying current, with the width that piece would need for `temp_rise_c`.
+- **Heating** combines a local IPC-2221 screen, whole-path conduction estimate, operating-mode RMS bounds and board-specific bench measurements. See [reviewing a trace heating warning](trace-heating.md) for the classifications and inputs.
 - **Chains** (`chains`): nets joined by series parts (cell → link → sense resistor → charger) are summed with the parts' own resistance (the value, or `limits.dcr_ohm` from the model).
 
 **Fast signals** (`signals`, `autoeda/kicad/audit_pairs.py`).
@@ -155,3 +157,22 @@ caller's `currents`.
 - Two tracks of one net that cross without an end on each other are not joined. The router does not make them, and connectivity would show them as split, which errs safe.
 - Taps (a gauge's sense pin) and parts typed only `input`/`analog` draw no current in the model.
 - Not done (steps 6–7 items outside this audit): no loop-area estimate for switch nodes, and no transient, AC or ngspice simulation. There is no ERC either: parity uses the same netlist as the board.
+
+## Refining traces at pads
+
+After a completed routing pass, AutoEDA looks for short jogs and narrow traces leaving surface pads. It follows up to eight segments and 5 mm of outer-layer copper to a pad, via or junction. It tries a straight line or one 45-degree bend at the net class width. If the shortcut is blocked, it can restore the width along the existing path. It preserves endpoints, excludes locked and grouped tracks, and skips nets with pours or arcs. The pipeline also protects nets in `routing.route_first` and `routing.widen_mm`.
+
+The trial runs on a copy with refilled zones. Only a passing project and fabrication DRC with zero open connections can replace the working board. Check `steps.refine` in the route report for proposed edits and whether they were accepted. A rejection keeps the original route and checks it again. To keep the router's original geometry, set `routing.refine` to `false`.
+
+To try this on one connector of a saved board, use a new output directory. Repeat `--net` to include multiple nets. The standalone command reads the PCB and project only, so name the nets you want to refine explicitly.
+
+```sh
+uv run python -m autoeda.kicad.refine boards/x/out/x.kicad_pcb --ref J1 --net D_P --net D_N --out boards/x/out/trial
+uv run --group cad python -m autoeda run boards/x --from-pcb boards/x/out/trial/x.kicad_pcb --through verify --json
+```
+
+Run the second command only when the first returns an accepted board. An unchanged or rejected trial creates no candidate directory. The search caps shortening at 0.3 mm per escape. It does not tune pairs or model impedance. Check skew, stubs, reference planes and current paths in the audit before adopting a change.
+
+## Declared differential channels
+
+Use [the channel workflow](signal-integrity.md) for switched or reversible paths. The [route audit](channels.md) follows explicit pads, both conductors, barrels and branches per orientation. Check `signals.channels` and `signals.impedance` for those paths. Legacy net-name pairs marked `superseded_by` are supplementary. Only the dedicated pair router reserves a coupled path. Local pad refinement skips declared channels in the pipeline.

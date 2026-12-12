@@ -89,6 +89,13 @@ def dump(pcb: Path) -> dict:
                 "drill": round(MM(min(pad.GetDrillSize().x, pad.GetDrillSize().y)), 6) if pad.HasHole() else 0.0,
                 "plated": int(pad.GetAttribute()) != int(pcbnew.PAD_ATTRIB_NPTH),
                 "side": "bottom" if bottom else "top", "poly": poly})
+    data["silk_lines"] = [
+        {"uuid": str(s.m_Uuid.AsString()), "start": _pt(s.GetStart()), "end": _pt(s.GetEnd()),
+         "width": round(MM(s.GetWidth()), 6), "front": s.GetLayer() == pcbnew.F_SilkS}
+        for fp in board.GetFootprints() for s in fp.GraphicalItems()
+        if s.GetClass() == "PCB_SHAPE" and s.GetShape() == pcbnew.SHAPE_T_SEGMENT
+        and s.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS) and not s.IsLocked()
+    ]
     for z in board.Zones():
         layers = [name(l) for l in z.GetLayerSet().Seq() if l in cu_ids]
         entry = {"net": z.GetNetname(), "name": z.GetZoneName(), "layers": layers,

@@ -38,12 +38,92 @@
     "profile": {"type": "object"},
     "product": {"type": "object"},
     "enclosure": {"type": "object"},
-    "routing": {"type": "object"},
-    "placement": {"type": "object"},
+    "routing": {"type": "object", "properties": {
+      "reserve_pairs": {"type": "boolean", "default": true},
+      "return_vias_mm": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
+      "eye_trials": {"type": "integer", "minimum": 2, "maximum": 4},
+      "diagnostic_route": {"type": "boolean", "default": false},
+      "retry_nets": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+      "widen_mm": {"type":"object","additionalProperties":{"type":"number","exclusiveMinimum":0,"maximum":10}},
+      "local_repair": {"type":"object","required":["nets"],"additionalProperties":false,"properties":{
+        "nets":{"type":"array","minItems":1,"maxItems":24,"uniqueItems":true,"items":{"type":"string","minLength":1}},
+        "ripup":{"type":"array","maxItems":24,"uniqueItems":true,"items":{"type":"string","minLength":1}},
+        "min_mm":{"type":"object","additionalProperties":{"type":"number","minimum":0.09}},
+        "grid_mm":{"type":"number","minimum":0.02,"maximum":0.06},
+        "margin_mm":{"type":"number","minimum":0.5,"maximum":10}
+      }},
+      "audit": {"type":"object","properties":{
+        "sheet_resistance":{"type":"boolean","default":true},
+        "temp_rise_c":{"type":"number","exclusiveMinimum":0},
+        "max_temperature_c":{"type":"object","additionalProperties":{"type":"number","minimum":-273.15}},
+        "thermal_modes":{"type":"object","additionalProperties":{
+          "type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/thermalProfile"}
+        }},
+        "impedance_sweep":{"type":"object","additionalProperties":false,"properties":{
+          "width_mm":{"type":"number","minimum":0},
+          "height_fraction":{"type":"number","minimum":0,"exclusiveMaximum":1}
+        }}
+      }},
+      "channels": {"type": "array", "items": {"$ref": "#/$defs/channel"}}
+    }},
+    "placement": {"type": "object", "properties": {
+      "channels": {"type": "object", "additionalProperties": false, "properties": {
+        "enabled": {"type": "boolean"}, "weight": {"type": "number", "minimum": 0},
+        "clearance_mm": {"type": "number", "minimum": 0}, "seed": {"type": "boolean"},
+        "polish": {"type": "boolean"}, "hold": {"type": "boolean"}
+      }}
+    }},
     "sim": {"type": "object"},
     "intent": {"type": ["array", "object"]}
   },
   "$defs": {
+    "thermalProfile": {
+      "type":"object","additionalProperties":false,
+      "properties":{
+        "source":{"type":"string","minLength":1},
+        "load":{"type":"string","minLength":1},
+        "mean_a":{"type":"number","minimum":0},
+        "rms_a":{"type":"number","minimum":0},
+        "continuous_a":{"type":"number","minimum":0},
+        "low_a":{"type":"number","minimum":0},
+        "high_a":{"type":"number","minimum":0},
+        "duty":{"type":"number","minimum":0,"maximum":1}
+      },
+      "dependentRequired":{"low_a":["high_a","duty"],"high_a":["low_a","duty"],"duty":["low_a","high_a"]},
+      "oneOf":[{"required":["mean_a"]},{"required":["rms_a"]},{"required":["continuous_a"]},{"required":["low_a","high_a","duty"]}]
+    },
+    "pair": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}},
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "switch": {"type": "object", "dependentRequired": {"file": ["ports"]}, "properties": {
+      "file": {"type": "string", "minLength": 1},
+      "ports": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 16},
+        "minItems": 4, "maxItems": 4, "uniqueItems": true},
+      "ron_ohm": {"$ref": "#/$defs/positive"}, "on_pf": {"type": "number", "minimum": 0}
+    }},
+    "channel": {"type": "object", "required": ["legs"], "properties": {
+      "name": {"type": "string", "minLength": 1}, "route": {"type": "boolean"},
+      "reserve": {"type": "boolean", "default": true},
+      "speed_mbps": {"$ref": "#/$defs/positive"}, "target_ohm": {"$ref": "#/$defs/positive"},
+      "width_mm": {"$ref": "#/$defs/positive"}, "gap_mm": {"$ref": "#/$defs/positive"},
+      "max_skew_mm": {"$ref": "#/$defs/positive"}, "max_uncoupled_mm": {"$ref": "#/$defs/positive"},
+      "weight": {"$ref": "#/$defs/positive"},
+      "layers": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+      "link_layers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+      "crossover_layer": {"type": "string", "pattern": "^(F|In[0-9]+|B)\\.Cu$"},
+      "reference": {"enum": ["ground", "any"]},
+      "orientations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/pair"}},
+      "legs": {"type": "array", "minItems": 1, "items": {
+        "type": "object", "required": ["nets", "to"], "properties": {
+          "nets": {"$ref": "#/$defs/pair"}, "from": {"$ref": "#/$defs/pair"},
+          "to": {"$ref": "#/$defs/pair"}, "through": {"type": "array", "items": {"$ref": "#/$defs/pair"}}
+        }
+      }},
+      "si": {"type": "object", "properties": {
+        "switch": {"$ref": "#/$defs/switch"}, "switches": {"type": "array", "items": {"$ref": "#/$defs/switch"}},
+        "min_eye_v": {"type": "number", "minimum": 0}, "min_width_ui": {"type": "number", "minimum": 0, "maximum": 1}
+      }}
+    }},
     "point": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
   }
 }

@@ -92,6 +92,7 @@ def worker(root: Path, stage: str, deadline: float):
 
 def artifacts(root):
     files = list((root / "out").rglob("*")) + list(root.glob("*.json")) + list(root.glob("*.md"))
+    files += list((root / "si-models").glob("*"))
     return {f.relative_to(root).as_posix(): sha(f) for f in files if f.is_file()
             and f.name not in ("manifest.json", "receipt.json") and f.suffix not in (".lck", ".kicad_prl", ".log", ".ses", ".dsn")}
 
@@ -149,7 +150,14 @@ def _prepare(d, target, pcb):
     for name in ("intent.json", "measurements.json", "spec.md", "brief.md"):
         if (d / name).is_file():
             shutil.copyfile(d / name, root / name)
-    external = {}
+    external, si_models = {}, {}
+    from autoeda.sim.touchstone import sources
+    for model in set(sources(d, design)):
+        if model.is_file():
+            dest = root / "si-models" / model.name
+            dest.parent.mkdir(exist_ok=True)
+            shutil.copyfile(model, dest)
+            si_models[model.name] = sha(dest)
     if pcb:
         for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
             source = pcb.with_suffix(ext)
@@ -160,15 +168,30 @@ def _prepare(d, target, pcb):
             external[source.name] = sha(dest)
     m = {"version": VERSION, "run": rid, "started": now(), "target": target, "inputs": inputs,
          "models3d": stage_models(pcb, root / "out") if pcb else {},
-         "external": external, "source_version": source_version(), "tools": environment(),
+         "external": external, "si_models": si_models, "source_version": source_version(), "tools": environment(),
          "completed": [], "artifacts": artifacts(root), "status": "starting", "stage": None, "blockers": []}
     return root, m
 
 
 def rejection(stage, result):
     reasons = list(result.get("problems", []))
-    for key in ("", "drc", "audit", "schematic", "simulate", "checks", "enclosure", "assembly"):
+    steps = result.get("steps") if stage == "route" else {}
+    if (steps or {}).get("diagnostic"):
+        reasons.append("Diagnostic route only. Review the paired copper, return paths and DRC.")
+    for name, step in (steps or {}).items():
+        if name.startswith("pair_audit"):
+            reasons.extend(step.get("problems", []))
+        if name.startswith("pairs") and step.get("status") in ("blocked", "unverified"):
+            if step.get("error"):
+                reasons.append(str(step["error"])[:400])
+            for channel in step.get("channels", []):
+                if channel.get("status") in ("blocked", "unverified"):
+                    reasons.extend(f"{channel['name']}: {problem[:400]}" for problem in channel.get("problems", []))
+    for key in ("", "drc", "audit", "schematic", "simulate", "si", "checks", "enclosure", "assembly"):
         report = result.get(key, {}) if key else result
+        for case in report.get("cases", []):
+            if isinstance(case, dict) and case.get("status") == "failed" and case.get("reason"):
+                reasons.append(f"{case.get('name', key)} {case.get('orientation', '')}: {case['reason']}")
         reasons.extend(r for r in report.get("requirements", []) if r.get("status") == "failed")
         for item in report.get("findings", []) + report.get("violations", []) + report.get("unconnected_items", []):
             if item.get("severity", "error") == "error":
@@ -261,7 +284,7 @@ def review_summary(root, m):
     result = {"unverified_stages": [s for s, status in m.get("results", {}).items() if status == "unverified"]}
     if "verify" in m["completed"]:
         report = read(root / "verify.json") if (root / "verify.json").is_file() else {}
-        for key in ("audit", "schematic", "simulate"):
+        for key in ("audit", "schematic", "simulate", "si"):
             if key in report:
                 result[key] = report[key].get("status")
         result["drc_warnings"] = report.get("drc", {}).get("warnings")

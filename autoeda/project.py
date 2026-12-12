@@ -79,6 +79,38 @@ def validate(design: dict):
             raise ValueError(f"{ref} needs a footprint and pad mapping")
     if design["board"].get("shape", "rect") not in ("rect", "rectangle", "round", "rectangular"):
         raise ValueError("Unsupported board shape")
+    if "channels" in design.get("routing", {}):
+        from autoeda.kicad.pair_config import channels
+        from autoeda.sim.touchstone import filename
+        import math
+        specs = design["routing"]["channels"]
+        if not isinstance(specs, list) or not all(isinstance(ch, dict) for ch in specs):
+            raise ValueError("routing.channels must be a list of objects")
+        for ch in specs:
+            legs = ch.get("legs")
+            if not isinstance(legs, list) or not all(isinstance(l, dict) for l in legs):
+                raise ValueError("Channel legs must be a list of objects")
+            if not isinstance(ch.get("orientations", {}), dict) or type(ch.get("route", True)) is not bool:
+                raise ValueError("Expected a channel orientations object and a boolean route flag")
+            for key in ("speed_mbps", "target_ohm", "max_uncoupled_mm", "weight"):
+                value = ch.get(key, 1)
+                if type(value) not in (float, int) or not math.isfinite(value) or value <= 0:
+                    raise ValueError(f"Expected a positive {key} for the channel")
+        channels(design)
+        for ch in specs:
+            config = ch.get("si", {})
+            if not isinstance(config, dict):
+                raise ValueError("Channel si must be an object")
+            links = config.get("switches", [config["switch"]] if "switch" in config else [])
+            if not isinstance(links, list) or not all(isinstance(link, dict) for link in links):
+                raise ValueError("Each channel switch must be an object")
+            if "switches" in config and "switch" in config:
+                raise ValueError("Use switch or switches, never both")
+            if ("switch" in config or "switches" in config) and len(links) != len(ch["legs"])-1:
+                raise ValueError("Declare one switch per junction between legs")
+            for link in links:
+                if "file" in link:
+                    filename(link["file"])
     return design
 
 
@@ -116,6 +148,9 @@ def fingerprints(d: Path) -> dict:
                       [(p.get("pads"), p.get("no_connect")) for p in parts]])
     rules = {p.name: sha(p) for p in (ROOT / "autoeda/fab").glob("*.kicad_dru")}
     layout = digest([concept, circuit, design, rules, sha(gen) if gen.exists() else None])
+    if design.get("routing", {}).get("channels"):
+        from autoeda.sim.touchstone import sources
+        layout = digest([layout, {p.name: sha(p) if p.is_file() else None for p in sources(d, design)}])
     enclosure = digest([layout, {p.name: sha(p) for p in (library / "models3d").glob("*.step")}])
     measured = d / "measurements.json"
     order = digest([enclosure, sha(ROOT / "autoeda/fab/jlc_rotations.csv"), catalog_stamp(),

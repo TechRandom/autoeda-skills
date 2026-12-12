@@ -22,7 +22,7 @@ import itertools
 import math
 
 from autoeda.checks.design_check import load_model
-from autoeda.kicad import audit_net
+from autoeda.kicad import audit_net, audit_sheet, trace_heat
 from autoeda.kicad.audit_net import TEMP_COEFF
 from autoeda.parts.units import parse
 
@@ -87,6 +87,10 @@ def currents(design: dict, cfg: dict, given: dict | None) -> dict:
                           "from": src + " (per load)", "peak": True}
             else:
                 out[n] = {"amps": float(a), "from": src, "peak": True}
+    for n, cur in out.items():
+        trace_heat.number(cur["amps"], f"current for {n}")
+        for ref, value in cur.get("per_load", {}).items():
+            trace_heat.number(value, f"current for {n} at {ref}")
     return out
 
 
@@ -190,19 +194,29 @@ def ipc_width(amps: float, rise_c: float, thickness_mm: float, outer: bool) -> f
     return area_mil2 / (thickness_mm / 0.0254) * 0.0254
 
 
-def audit(design: dict, dump: dict, stack, cfg: dict, given: dict | None, find) -> dict:
+def audit(design: dict, dump: dict, stack, cfg: dict, given: dict | None, find, *, evidence=None, board_hash=None) -> dict:
     """The `power` section of the report; `find(severity, check, message, **fields)` records findings."""
     amps = currents(design, cfg, given)
+    if not isinstance(cfg.get("sheet_resistance", True), bool):
+        raise ValueError("sheet_resistance must be a boolean")
+    if not trace_heat.number(cfg["temp_rise_c"], "temp_rise_c"):
+        raise ValueError("temp_rise_c must be positive")
+    trace_heat.number(cfg["temp_c"], "temp_c", -100)
+    modes = trace_heat.modes_for(design, cfg, amps, find)
     board_refs = {p["ref"] for p in dump["pads"]}
     zone_nets = {z["net"] for z in dump["zones"] if not z.get("rule_area")}
     paths = []
-    for net in candidates(design, cfg, amps):
+    for net in sorted(set(candidates(design, cfg, amps)) | set(modes)):
         if any(p["net"] == net for p in dump["pads"]):
-            paths.append(_net(design, dump, stack, cfg, find, net, amps.get(net), board_refs, net in zone_nets))
-    return {"currents": amps, "paths": paths, "chains": chains(design, paths)}
+            paths.append(_net(design, dump, stack, cfg, find, net, amps.get(net), board_refs, net in zone_nets, modes.get(net, {})))
+        elif net in modes:
+            find("unverified","thermal",f"No board pads for the thermal profile on {net}.",net=net)
+    readings = trace_heat.bench(cfg, evidence, board_hash, {p["net"] for p in dump["pads"]}, find)
+    return {"currents": amps, "paths": paths, "chains": chains(design, paths),
+            "thermal": trace_heat.summary(paths, readings)}
 
 
-def _net(design, dump, stack, cfg, find, net, cur, board_refs, poured) -> dict:
+def _net(design, dump, stack, cfg, find, net, cur, board_refs, poured, modes) -> dict:
     roles = terminals(design, net, cfg, board_refs)
     nc = audit_net.build(dump, net, stack, zones=poured)
     voltage = ((design.get("nets") or {}).get(net) or {}).get("voltage")
@@ -222,6 +236,10 @@ def _net(design, dump, stack, cfg, find, net, cur, board_refs, poured) -> dict:
              "peaks are not judged", net=net, action=f"add nets.{net}.max_a (the peak) from the power tree")
     pairs = ([(s, k) for s in roles["sources"] for k in roles["sinks"] if s != k] if roles["sources"]
              else list(itertools.combinations(roles["sinks"], 2)))
+    for mode, (spec, _) in modes.items():
+        if "load" in spec and not any(snk == spec["load"] for _, snk in pairs):
+            find("unverified", "thermal", f"{mode} has no path on {net} to {spec['load']}.",
+                 net=net, action="Check the profile's load reference against the audit terminals.")
     if not pairs:
         entry["note"] = "fewer than two parts carry this net's current: nothing to measure"
         return entry
@@ -274,19 +292,47 @@ def _net(design, dump, stack, cfg, find, net, cur, board_refs, poured) -> dict:
         if per_load:
             entry["note"] = "per-load currents need a source; judged with the total to each load in turn"
         I = cur["amps"]
-        for key, m in measured.items():
-            if key in unit and key not in taps:
-                cases.append((m, I, unit[key].ohms * hot * I, [(e, i * I) for e, i in unit[key].currents]))
+        eligible = [k for k in measured if k in unit and k not in taps]
+        reason = ("disabled by design" if not cfg.get("sheet_resistance", True) else
+                  "per-load currents" if per_load else
+                  "average current only" if not cur["peak"] else
+                  "unknown stack depths" if not stack.depth else
+                  "pour on net" if poured else None)
+        checks = ({k: {"status": "skipped", "reason": reason} for k in eligible}
+                  if reason else audit_sheet.compare(nc, eligible))
+        for key in eligible:
+            m, sheet = measured[key], checks[key]
+            track = unit[key].ohms
+            m["sheet"] = sheet
+            m["track_r_mohm"] = track * 1000
+            resistance = track
+            if sheet["status"] == "converged":
+                resistance = max(track, sheet["r_mohm"] / 1000)
+            elif sheet["status"] == "unverified":
+                find("unverified", "power", f"{net} {key[0]} to {key[1]}: sheet check unavailable "
+                     f"({sheet['reason']}). Retained the track estimate.", net=net, refs=list(key),
+                     action="Review the mesh evidence and verify the drop independently.")
+            m["resistance_model"] = "sheet" if resistance > track else "track"
+            m["r_mohm"] = round(resistance * 1000, 2)
+            cases.append((m, I, resistance * hot * I, [(e, i * I) for e, i in unit[key].currents]))
     for m, I, drop, flows in cases:
-        _judge(cfg, find, net, voltage, m, I, drop, flows, stack, hot)
+        if per_load and roles["sources"]:
+            m["sheet"] = {"status": "skipped", "reason": "simultaneous loads"}
+        limitation = ("Average only, no electrical peak" if not cur["peak"] else
+                      "Simultaneous loads" if per_load else
+                      "Parallel pour" if m["pour_in_parallel"] else
+                      "Unknown layer depths" if not stack.depth else None)
+        active = {name: item for name, item in modes.items() if item[0].get("load", m["to"]) == m["to"]}
+        _judge(cfg, find, net, voltage, m, I, drop, flows, stack, hot, active, limitation)
     return entry
 
 
-def _judge(cfg, find, net, voltage, m, I, drop, flows, stack, hot) -> None:
+def _judge(cfg, find, net, voltage, m, I, drop, flows, stack, hot, modes, limitation) -> None:
     """Drop, loss and heating of one load's case, written into its record `m`."""
     outer = {stack.layers[0], stack.layers[-1]}
     src, snk = m["from"], m["to"]
-    m[f"r_mohm_at_{cfg['temp_c']:g}c"] = round(m["r_mohm"] * hot, 2)
+    hot_mohm = drop * 1000 / I if I and "resistance_model" in m else m["r_mohm"] * hot
+    m[f"r_mohm_at_{cfg['temp_c']:g}c"] = round(hot_mohm, 2)
     m["amps"] = round(I, 4)
     m["drop_mv"] = round(drop * 1000, 1)
     m["loss_mw"] = round(I * drop * 1000, 1)
@@ -301,9 +347,11 @@ def _judge(cfg, find, net, voltage, m, I, drop, flows, stack, hot) -> None:
     m["inner_layer_mm"] = round(sum(e.length_mm for e, _ in main if e.layer not in outer), 2)
     m["vias_in_path"] = len({e.via for e, i in flows if e.kind == "barrel" and e.via and abs(i) > 0.01 * I})
     pieces = []
+    worst_rise = 0.0
     for e, i in carrying:
         th = stack.thickness.get(e.layer, 0.035)
         rise = ipc_rise(i, e.width_mm, th, e.layer in outer)
+        worst_rise = max(worst_rise, rise)
         if rise > cfg["temp_rise_c"]:
             pieces.append({"layer": e.layer, "width_mm": round(e.width_mm, 3), "length_mm": round(e.length_mm, 2),
                            "amps": round(abs(i), 3), "rise_c": round(rise, 1),
@@ -312,15 +360,16 @@ def _judge(cfg, find, net, voltage, m, I, drop, flows, stack, hot) -> None:
     pieces.sort(key=lambda h: -h["rise_c"] * h["length_mm"])
     m["over_rise"] = pieces[:8]
     m["over_rise_mm"] = round(sum(h["length_mm"] for h in pieces), 2)
-    if pieces:
-        worst = max(pieces, key=lambda h: h["rise_c"])
-        long = [h for h in pieces if h["length_mm"] >= 1.0]
-        find("warning", "power", f"{net}: {m['over_rise_mm']} mm of track from {src} to {snk} would rise more than "
-             f"{cfg['temp_rise_c']:g} C at {I:g} A (IPC-2221); worst {worst['width_mm']} mm on {worst['layer']} carrying "
-             f"{worst['amps']} A rises {worst['rise_c']} C (needs {worst['needs_mm']} mm)"
-             + ("" if long else "; all pieces are under 1 mm: necks at pins, where pads and planes take the heat"),
-             net=net, layer=worst["layer"], at_mm=worst["at"], measured=worst["rise_c"], limit=cfg["temp_rise_c"],
-             action=f"widen {net} where it runs thin (routing.widen_mm, or a net class with \"layers\": \"outer\")")
+    trace_heat.assess(m, I, drop, hot, worst_rise, cfg["temp_rise_c"], modes, limitation)
+    # An unresolved cross-check cannot establish a safe path. Keep adverse
+    # track-only findings and all per-mode estimates available for review.
+    thermal = m["thermal"]
+    if thermal["classification"] in ("within_screen", "peak_sensitive"):
+        if m["sheet"]["status"] == "unverified":
+            thermal.update(classification="unverified", limitation=m["sheet"]["reason"])
+        elif not carrying and I > 0:
+            thermal.update(classification="unverified", limitation="No resolved track currents")
+    trace_heat.finding(find, net, m, max(pieces, key=lambda h: h["rise_c"], default=None))
     limit = (cfg.get("max_drop_v") or {}).get(net)
     strict = limit is not None or "max_drop_pct" in (cfg.get("_given") or set())
     if limit is None and voltage:
