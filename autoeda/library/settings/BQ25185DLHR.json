@@ -1,0 +1,7 @@
+{
+  "ILIM500_4V2": {
+    "pin": "7",
+    "ohms": 18000,
+    "source": "TI BQ25185 SLUSF65B pp. 16 and 21, Table 6-1 and section 7.2.2.1. 500 mA input limit, 4.2 V regulation."
+  }
+}

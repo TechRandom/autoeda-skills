@@ -134,15 +134,26 @@ def fingerprints(d: Path) -> dict:
     mpns.update(p.get("mpn") for p in product.get("fitted", []))
     mpns.add((product.get("battery") or {}).get("mpn"))
     files = [p for sub in ("models", "offboard") for p in (library / sub).glob("*.json") if p.stem in mpns]
+    configured = {p["ref"]: p["resistor_setting"] for p in parts if "resistor_setting" in p}
+    if configured:
+        selected = {p.get("mpn") for p in parts if p["ref"] in configured}
+        files += [p for p in (library / "settings").glob("*.json") if p.stem in selected]
     fps = {p.get("footprint", "").split(":")[-1] for p in parts}
     files += [f for f in (library / "footprints").rglob("*.kicad_mod") if f.stem in fps]
     models = {str(p.relative_to(library).as_posix()): sha(p) for p in files}
     gen = d / "netlist.py"
     spec = digest([sha(d / f) if (d / f).exists() else None for f in ("brief.md", "spec.md")])
     profile = read(PROFILE) | design.get("profile", {})
-    concept = digest([spec, profile, product, design.get("enclosure"), design.get("board", {}).get("shape")])
+    board = design.get("board", {})
+    concept_inputs = [spec, profile, product, design.get("enclosure"), board.get("shape")]
+    fixed = [c for c in board.get("cutouts", []) if c.get("fixed") is True]
+    if fixed:
+        concept_inputs.append([board.get("origin_mm"), board.get("size_mm"), fixed])
+    concept = digest(concept_inputs)
     bom = [{k: p.get(k) for k in ("ref", "value", "mpn", "lcsc", "footprint", "dnp")} for p in parts]
     sourcing = digest([spec, bom, models, product.get("fitted"), product.get("battery"), design.get("build")])
+    if configured:
+        sourcing = digest([sourcing, configured])
     intent = d / "intent.json"
     circuit = digest([sourcing, design.get("nets"), design.get("intent"), sha(intent) if intent.exists() else None,
                       [(p.get("pads"), p.get("no_connect")) for p in parts]])
@@ -152,6 +163,9 @@ def fingerprints(d: Path) -> dict:
         from autoeda.sim.touchstone import sources
         layout = digest([layout, {p.name: sha(p) if p.is_file() else None for p in sources(d, design)}])
     enclosure = digest([layout, {p.name: sha(p) for p in (library / "models3d").glob("*.step")}])
+    case = [d / f"case-study.{ext}" for ext in ("json", "step")]
+    if any(f.exists() for f in case):
+        enclosure = digest([enclosure, [sha(f) if f.is_file() else None for f in case]])
     measured = d / "measurements.json"
     order = digest([enclosure, sha(ROOT / "autoeda/fab/jlc_rotations.csv"), catalog_stamp(),
                     sha(measured) if measured.exists() else None, sha(ROOT / "autoeda/sim/library.json")])

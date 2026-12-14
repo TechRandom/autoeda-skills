@@ -1,0 +1,65 @@
+{
+  "mpn": "MMICT5848-00-012",
+  "manufacturer": "",
+  "kind": "microphone",
+  "lcsc": [
+    "C20344623"
+  ],
+  "footprint": "AutoEDA:TDK_T5848_LGA8_Port",
+  "datasheet": {
+    "document": "TDK DS-000479 Rev 1.0 pp5,10,34,37,39",
+    "source_url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8902/MMMICT5848-00-012.pdf",
+    "pinout_page": 10
+  },
+  "pins": {
+    "1": {
+      "name": "WS",
+      "type": "input"
+    },
+    "2": {
+      "name": "LR",
+      "type": "input"
+    },
+    "3": {
+      "name": "GND",
+      "type": "ground",
+      "review": true,
+      "note": "Confirm mirrored pad, acoustic drill, gasket and underside access before layout."
+    },
+    "4": {
+      "name": "WAKE",
+      "type": "output"
+    },
+    "5": {
+      "name": "THSEL",
+      "type": "analog"
+    },
+    "6": {
+      "name": "SCK",
+      "type": "input"
+    },
+    "7": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 1.98
+    },
+    "8": {
+      "name": "SD",
+      "type": "output"
+    }
+  },
+  "requires": [
+    {
+      "kind": "must_float",
+      "pin": "5",
+      "source": "TDK DS-000479 p10, non-AAD mode"
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "7",
+      "min_f": 1e-07,
+      "max_dist_mm": 4,
+      "source": "TDK DS-000479 Rev 1.0 pp5,10,34,37,39"
+    }
+  ]
+}

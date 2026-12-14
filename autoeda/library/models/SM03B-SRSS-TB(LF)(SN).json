@@ -1,0 +1,35 @@
+{
+  "mpn": "SM03B-SRSS-TB(LF)(SN)",
+  "manufacturer": "JST",
+  "kind": "connector",
+  "lcsc": [
+    "C160403"
+  ],
+  "footprint": "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal",
+  "datasheet": {
+    "document": "JST SH series, side entry header",
+    "source_url": "https://media.digikey.com/PDF/Data%20Sheets/JST%20PDFs/SH%20Connector.pdf",
+    "pinout_page": 2
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive",
+      "review": true,
+      "note": "Mating harness controls polarity. Check contact numbering and cable before power."
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    },
+    "3": {
+      "name": "3",
+      "type": "passive"
+    },
+    "MP": {
+      "name": "Mount",
+      "type": "passive",
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "mpn": "MBR0530T1G",
+  "manufacturer": "onsemi",
+  "kind": "schottky",
+  "lcsc": [
+    "C82046"
+  ],
+  "footprint": "Diode_SMD:D_SOD-123",
+  "datasheet": {
+    "document": "MBR0530T1G p1 cathode band",
+    "source_url": "https://www.onsemi.com/pdf/datasheet/mbr0530t1-d.pdf",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "K",
+      "type": "passive"
+    },
+    "2": {
+      "name": "A",
+      "type": "passive"
+    }
+  },
+  "requires": []
+}

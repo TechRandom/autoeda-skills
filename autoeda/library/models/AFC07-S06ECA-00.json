@@ -1,0 +1,47 @@
+{
+  "mpn": "AFC07-S06ECA-00",
+  "manufacturer": "JUSHUO",
+  "kind": "connector",
+  "lcsc": [
+    "C262579"
+  ],
+  "footprint": "AutoEDA:JUSHUO_AFC07-S06ECA-00",
+  "datasheet": {
+    "document": "JUSHUO AFC07-S**ECA-00 Rev 1.0 p2. Upper contacts. 0.30 mm tail. Pin 1 left viewed from above, opening toward increasing KiCad Y.",
+    "source_url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588894318371483648",
+    "pinout_page": 2
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive",
+      "review": true,
+      "note": "Inspect pin 1 and upper contact orientation on the physical flex before power."
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    },
+    "3": {
+      "name": "3",
+      "type": "passive"
+    },
+    "4": {
+      "name": "4",
+      "type": "passive"
+    },
+    "5": {
+      "name": "5",
+      "type": "passive"
+    },
+    "6": {
+      "name": "6",
+      "type": "passive"
+    },
+    "MP": {
+      "name": "Mount",
+      "type": "passive",
+      "optional": true
+    }
+  }
+}

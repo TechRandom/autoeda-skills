@@ -388,7 +388,12 @@ def flag_nets(design: dict, models: dict) -> list[str]:
             continue
         external = any((models.get(p["ref"]) or {}).get("kind") == "connector" or p["ref"].startswith(("J", "BT"))
                        for p, _ in on)
-        if m.get("voltage") == 0 or m.get("driven_by") or external:
+        # A connector also carries data. A flag on a signal creates a fictitious
+        # power driver and conflicts with real GPIOs in KiCad's ERC.
+        supply = m.get("voltage") is not None or any(
+            (models.get(p["ref"]) or {}).get("pins", {}).get(pad, {}).get("type") == "power_in"
+            for p, pad in on)
+        if m.get("voltage") == 0 or m.get("driven_by") or (external and supply):
             out.append(net)
     return sorted(out, key=natural)
 

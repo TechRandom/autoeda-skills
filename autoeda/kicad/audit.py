@@ -343,6 +343,12 @@ def audit(design: dict, dump: dict, currents: dict | None = None, *, thermal_evi
     cfg = settings(design)
     find = Findings()
     stack = stack_for(design, dump["copper_layers"])
+    from autoeda.kicad.via_rules import standard_drill
+    if standard_drill(design):
+        bad = [v for v in dump["vias"] if (v["drill"], v["d"]) != (0.30, 0.45)]
+        if bad or len(dump["copper_layers"]) < 4:
+            find("error", "via_profile", f"Expected multilayer 0.30/0.45 mm vias, found {len(bad)} mismatches",
+                 sites=[v["at"] for v in bad[:10]])
     sections = {"stack": {"name": stack.name, "layers": stack.layers, "copper_mm": stack.thickness,
                           "depth_mm": stack.depth, "source": stack.source}}
     important = set(audit_power.candidates(design, cfg, audit_power.currents(design, cfg, currents)))

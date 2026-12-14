@@ -13,3 +13,5 @@ Read [model conventions](references/models.md). Work from the electrical require
 - For a cell, motor, speaker or display, use the off-board library. Include plug, polarity, assembly space, lead route and source. Unknown data stays unknown.
 
 Use `uv run python -m autoeda report boards/<name> --section parts --json`. Show options, recommendation, exceptions and parts-only cost. Resolve proposed substitutions with the user before changing a reviewed design.
+
+Set `AUTOEDA_CATALOG_DB` to the absolute path of a compatible local SQLite snapshot when a project needs a separate catalog. Use the same snapshot for the run and review. A diagnostic routing study may show shortages as warnings. Check the live assembly quantity and price for every fitted line before release, including any parts the supplier left unselected.

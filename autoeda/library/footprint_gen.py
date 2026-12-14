@@ -59,6 +59,12 @@ def _pad(p: dict) -> str:
         return (f'\t(pad "" np_thru_hole circle (at {_f(x)} {_f(y)}) (size {_f(d)} {_f(d)}) (drill {_f(d)}) '
                 f'(layers "*.Cu" "*.Mask"))')
     w, h = p["size"]
+    if p.get("paste_only"):
+        return (f'\t(pad "" smd rect (at {_f(x)} {_f(y)}) (size {_f(w)} {_f(h)}) '
+                f'(layers "F.Paste"))')
+    if p.get("circle"):
+        return (f'\t(pad "{p["n"]}" smd circle (at {_f(x)} {_f(y)}) (size {_f(w)} {_f(h)}) '
+                f'(layers "F.Cu" "F.Paste" "F.Mask") (solder_mask_margin {_f(p.get("mask_mm", 0))}))')
     if "slot" in p:
         dw, dh = p["slot"]
         return (f'\t(pad "{p["n"]}" thru_hole oval (at {_f(x)} {_f(y)}) (size {_f(w)} {_f(h)}) '

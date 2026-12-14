@@ -1,0 +1,75 @@
+{
+  "mpn": "TPS63802DLAT",
+  "manufacturer": "Texas Instruments",
+  "kind": "buck_boost",
+  "lcsc": [
+    "C1849531"
+  ],
+  "footprint": "AutoEDA:VSON-10_TI_DLA0010A",
+  "datasheet": {
+    "document": "TPS63802 SLVSEU9D pp4,17,19-20,36",
+    "source_url": "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
+    "pinout_page": 4
+  },
+  "pins": {
+    "1": {
+      "name": "EN",
+      "type": "input",
+      "max_v": 5.5
+    },
+    "2": {
+      "name": "MODE",
+      "type": "input",
+      "max_v": 5.5
+    },
+    "3": {
+      "name": "AGND",
+      "type": "ground"
+    },
+    "4": {
+      "name": "FB",
+      "type": "analog"
+    },
+    "5": {
+      "name": "PG",
+      "type": "open_drain"
+    },
+    "6": {
+      "name": "VOUT",
+      "type": "power_out"
+    },
+    "7": {
+      "name": "L2",
+      "type": "analog"
+    },
+    "8": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "9": {
+      "name": "L1",
+      "type": "analog"
+    },
+    "10": {
+      "name": "VIN",
+      "type": "power_in",
+      "max_v": 5.5
+    }
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "10",
+      "min_f": 1e-05,
+      "max_dist_mm": 4,
+      "source": "TPS63802 SLVSEU9D pp4,17,19-20,36"
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "6",
+      "min_f": 2.2e-05,
+      "max_dist_mm": 4,
+      "source": "TPS63802 SLVSEU9D pp4,17,19-20,36"
+    }
+  ]
+}

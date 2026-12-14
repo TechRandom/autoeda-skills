@@ -202,11 +202,18 @@ def stitch(pcb_path: Path, net: str = "GND", grid_mm: float = 4.0, via_mm: float
         """The joining track a->b must keep clear of other-net copper on its layer and of keep-outs,
         along its whole length (a point every 0.1 mm or closer)."""
         n = max(8, int(math.hypot(b.x - a.x, b.y - a.y) / MM(0.1)))
-        others = [o for o in board.GetPads() if o.GetNetCode() != code and o.IsOnLayer(layer)]
+        others = [o for o in board.GetPads() if o.GetNetCode() != code and o.IsOnLayer(layer)
+                  and o.IsOnCopperLayer()]
+        # Acoustic ports and locating holes may have no copper layer. Include
+        # the starting cap of the track, including inside custom annular pads.
+        drills = [o for o in board.GetPads() if o.HasHole() and not o.IsOnCopperLayer()]
+        hole_gap = board.GetDesignSettings().m_HoleClearance
         tracks = [t for t in board.GetTracks() if t.GetNetCode() != code
                   and (t.GetClass() == "PCB_VIA" or t.GetLayer() == layer)]
-        for k in range(1, n + 1):
+        for k in range(n + 1):
             q = pcbnew.VECTOR2I(int(a.x + (b.x - a.x) * k / n), int(a.y + (b.y - a.y) * k / n))
+            if any(h.HitTest(q, half_width + hole_gap) for h in drills):
+                return False
             if _in_keepout(keepouts, q, half_width, layer):
                 return False
             if any(o.HitTest(q, half_width + clr) for o in others):

@@ -1,0 +1,26 @@
+{
+  "mpn": "DFE201612E-R47M=P2",
+  "manufacturer": "Murata Electronics",
+  "kind": "inductor",
+  "lcsc": [
+    "C668312"
+  ],
+  "footprint": "Inductor_SMD:L_Murata_DFE201610P",
+  "datasheet": {
+    "document": "Murata DFE201612E-R47M data sheet, dimensions and ratings",
+    "source_url": "https://docs.rs-online.com/cebd/0900766b815e924f.pdf",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive",
+      "review": true,
+      "note": "Verify pad length against DFE201612E land drawing before layout. The KiCad footprint is for the 201610P."
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    }
+  }
+}

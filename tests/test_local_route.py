@@ -17,6 +17,57 @@ from autoeda.kicad.spacing import shift, spread
 F, B = "F.Cu", "B.Cu"
 
 
+def test_ripup_keeps_detached_vias_alive_through_refill(monkeypatch, tmp_path):
+    import runpy
+    import sys
+    import weakref
+    from types import SimpleNamespace
+
+    detached = []
+
+    class Via:
+        def __init__(self, x):
+            self.x = x
+
+        def GetClass(self):
+            return "PCB_VIA"
+
+        def GetNetname(self):
+            return "S"
+
+        def GetPosition(self):
+            return point(self.x, 0)
+
+        def GetWidth(self, layer):
+            assert layer == 0
+            return 450000
+
+        def IsLocked(self):
+            return False
+
+    def point(x, y):
+        return SimpleNamespace(x=x, y=y)
+
+    def refill(zones):
+        assert len(detached) == 3 and all(ref() is not None for ref in detached)
+
+    board = SimpleNamespace(
+        GetTracks=lambda: [Via(x * 1000000) for x in range(3)],
+        Remove=lambda item: detached.append(weakref.ref(item)),
+        Zones=lambda: [],
+    )
+    api = SimpleNamespace(
+        F_Cu=0, VECTOR2I=point, LoadBoard=lambda path: board,
+        ZONE_FILLER=lambda b: SimpleNamespace(Fill=refill),
+        SaveBoard=lambda path, b: all(ref() is not None for ref in detached),
+    )
+    monkeypatch.setitem(sys.modules, "pcbnew", api)
+    apply = runpy.run_module("autoeda.kicad.finish_board")["apply"]
+    remove = [dict(net="S", at=[x, 0], d=0.45) for x in range(3)]
+    result = apply(tmp_path / "trial.kicad_pcb", dict(remove=remove, add=[], silk=[]))
+    assert result["status"] == "saved"
+
+
 def rect(x, y, w, h):
     return {"outline": [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], "holes": []}
 

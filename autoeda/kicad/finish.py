@@ -115,19 +115,45 @@ def coverage(design, dump):
     }
 
 
+def replace_segments(design, dump, request, sha):
+    """Replace exact segments in an identified board, retaining net and layer."""
+    from autoeda.kicad.copper import protected
+
+    if request["board_sha256"] != sha:
+        raise ValueError("Track repair was specified for another board")
+    blocked = protected(design)
+    removed, added = [], []
+    for change in request["segments"]:
+        net, layer = change["net"], change["layer"]
+        start, end, width = change["before"]
+        matches = [t for t in dump["tracks"] if t["net"] == net and t["layer"] == layer
+                   and t["start"] == start and t["end"] == end and t["w"] == width]
+        if (len(matches) != 1 or matches[0] in removed or matches[0]["locked"]
+                or "mid" in matches[0] or net in blocked):
+            raise ValueError("Ambiguous, locked, protected or missing segment")
+        removed.append(matches[0])
+        a, b, w = change["after"]
+        if not 0.09 <= w <= 10 or a == b:
+            raise ValueError("Invalid replacement segment")
+        added.append(dict(net=net, layer=layer, start=a, end=b, w=w, reuse=matches[0]["id"]))
+    return dict(remove=removed, add=added, silk=[],
+                details={"replaced": dict(Counter(t["net"] for t in removed))})
+
+
 def trial(design, pcb, stage):
     from autoeda.kicad.copper import protected
 
     raw = run_drc(pcb)
     before = summary(raw)
-    if stage == "repair" and not before["opens"]:
+    edits = design.get("routing", {}).get("track_repair") if stage == "repair" else None
+    if stage == "repair" and not before["opens"] and not (edits and before["errors"]):
         return {
             "status": "unverified",
             "adopted": False,
             "before": before,
             "reason": "No opens to repair",
         }
-    if before["errors"] or (stage == "optimize" and before["opens"]):
+    if (before["errors"] and not edits) or (stage == "optimize" and before["opens"]):
         return {
             "status": "failed",
             "adopted": False,
@@ -135,7 +161,9 @@ def trial(design, pcb, stage):
             "reason": "Resolve DRC errors and repair opens before optimizing",
         }
     dump = kicad_dump(pcb)
-    if stage == "repair":
+    if edits:
+        plan = replace_segments(design, dump, edits, before["sha256"])
+    elif stage == "repair":
         from autoeda.kicad.local_route import plan_repair
 
         plan = plan_repair(design, dump)
@@ -144,8 +172,7 @@ def trial(design, pcb, stage):
     folder = pcb.parent / (stage + "-trial")
     folder.mkdir(exist_ok=True)
     work = folder / pcb.name
-    edits = folder / "edits.json"
-    edits.write_text(json.dumps(plan, indent=1), encoding="utf8")
+    (folder / "edits.json").write_text(json.dumps(plan, indent=1), encoding="utf8")
     report = {
         "status": "unverified",
         "adopted": False,
@@ -164,7 +191,7 @@ def trial(design, pcb, stage):
                 remove=plan["remove"],
                 add=plan["add"],
                 silk=[],
-                width_only=stage == "optimize",
+                width_only=stage == "optimize" or bool(edits),
             ),
         ),
         ("silk", dict(remove=[], add=[], silk=plan["silk"])),
@@ -212,7 +239,7 @@ def trial(design, pcb, stage):
             for k in ("warning:via_dangling", "warning:track_dangling")
         )
         and (
-            after["opens"] < before["opens"]
+            (after["opens"] == 0 if edits else after["opens"] < before["opens"])
             if stage == "repair"
             else after["opens"] == 0 and after["warnings"] <= before["warnings"]
         )

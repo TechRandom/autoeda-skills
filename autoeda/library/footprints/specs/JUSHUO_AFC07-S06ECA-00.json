@@ -1,0 +1,112 @@
+{
+  "name": "JUSHUO_AFC07-S06ECA-00",
+  "descr": "Six-way upper contact, 0.5 mm pitch, slide lock. Closed envelope centered on origin.",
+  "source": "JUSHUO AFC07-S**ECA-00 p2, recommended PCB pattern. Assume centered 0.85 mm solder terminal on 1.20 mm land.",
+  "body": [
+    -4.3,
+    -2.6,
+    4.3,
+    2.6
+  ],
+  "courtyard": [
+    -4.55,
+    -3.03,
+    4.55,
+    2.85
+  ],
+  "silk": false,
+  "pin1": [
+    -1.25,
+    -3.25
+  ],
+  "pads": [
+    {
+      "n": "1",
+      "at": [
+        -1.25,
+        -2.175
+      ],
+      "size": [
+        0.3,
+        1.2
+      ]
+    },
+    {
+      "n": "2",
+      "at": [
+        -0.75,
+        -2.175
+      ],
+      "size": [
+        0.3,
+        1.2
+      ]
+    },
+    {
+      "n": "3",
+      "at": [
+        -0.25,
+        -2.175
+      ],
+      "size": [
+        0.3,
+        1.2
+      ]
+    },
+    {
+      "n": "4",
+      "at": [
+        0.25,
+        -2.175
+      ],
+      "size": [
+        0.3,
+        1.2
+      ]
+    },
+    {
+      "n": "5",
+      "at": [
+        0.75,
+        -2.175
+      ],
+      "size": [
+        0.3,
+        1.2
+      ]
+    },
+    {
+      "n": "6",
+      "at": [
+        1.25,
+        -2.175
+      ],
+      "size": [
+        0.3,
+        1.2
+      ]
+    },
+    {
+      "n": "MP",
+      "at": [
+        -2.85,
+        -0.005
+      ],
+      "size": [
+        2.2,
+        3.3
+      ]
+    },
+    {
+      "n": "MP",
+      "at": [
+        2.85,
+        -0.005
+      ],
+      "size": [
+        2.2,
+        3.3
+      ]
+    }
+  ]
+}

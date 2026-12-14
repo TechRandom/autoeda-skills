@@ -236,6 +236,10 @@ class Placer:
         self._pad_cache: dict = {}
         self._box_cache: dict = {}
         self.cutouts: list[tuple[tuple, int, str]] = []  # (x0, y0, x1, y1), owner item, reason
+        # Keep components (including test pads on the opposite face) out of
+        # antenna clearances without removing substrate from the board.
+        self.copper_keepouts = [(tuple(k["rect_mm"]), k.get("owner"))
+                                for k in b.get("copper_keepouts", [])]
         self.tabs: list[tuple[tuple, int, str]] = []     # the same for tabs added to the outline
         self.antennas: list[tuple[int, tuple, float]] = []  # item, antenna area on the board, metal clearance
         self.holes_skipped: list[dict] = []
@@ -245,6 +249,20 @@ class Placer:
         # A round board: the outline is a circle, and the concept's parts sit at clock positions,
         # at any angle (autoeda.mech.round). Everything else below works on it unchanged.
         self.round = round_board.is_round(d)
+        # Generated antenna and cable notches are rebuilt below. An authored
+        # edge recess belongs to the board and has no exempt component.
+        for cut in b.get("cutouts", []):
+            if cut.get("fixed") is not True:
+                continue
+            if self.round or b.get("outline"):
+                raise ValueError("fixed cutouts require a rectangular base outline")
+            x0, y0, x1, y1 = cut["rect_mm"]
+            right, bottom = self.ox + self.w, self.oy + self.h
+            if not (self.ox <= x0 < x1 <= right and self.oy <= y0 < y1 <= bottom
+                    and (x0 == self.ox or y0 == self.oy or x1 == right or y1 == bottom)
+                    and x1 - x0 < self.w and y1 - y0 < self.h):
+                raise ValueError("fixed cutout must notch a board edge without spanning the board")
+            self.cutouts.append(((x0, y0, x1, y1), -1, cut.get("why", "fixed edge recess")))
         self.round_lay = round_board.layout(d) if self.round else None
         if self.round:
             self.rcx, self.rcy = round_board.centre(d)
@@ -765,7 +783,14 @@ class Placer:
                                    key=lambda q: vals[q["ref"]])
                 if not cands:
                     continue
-                q = cands[0]
+                # Explicit local bypass assignments take precedence over BOM
+                # order. Don't consume another IC's dedicated capacitor first.
+                def priority(q):
+                    hint = q.get("place", {})
+                    if hint.get("near") == p["ref"] and str(hint.get("pin")) == str(req["pin"]):
+                        return 0
+                    return 2 if hint.get("near") else 1
+                q = min(cands, key=priority)
                 used.add(q["ref"])
                 q_pad = next(k for k, v in q["pads"].items() if v == net)
                 # Only a distance the datasheet states is a hard limit; otherwise it is a soft pull
@@ -901,6 +926,11 @@ class Placer:
             dy = min(y1 + ec, cy1) - max(y0 - ec, cy0)
             if dx > 0 and dy > 0:
                 over += min(dx, dy)
+        for (cx0, cy0, cx1, cy1), owner in self.copper_keepouts:
+            if owner != it.ref:
+                dx = min(x1 + ec, cx1) - max(x0 - ec, cx0)
+                dy = min(y1 + ec, cy1) - max(y0 - ec, cy0)
+                over += max(0, min(dx, dy))
         if self.under and it.pierces:  # pins and screws come through the board: not over the cell or its lead
             for _, owner, (bx0, by0, bx1, by1) in self.under:
                 # a lead starts beside its own connector: there only the bare pins count
@@ -1343,11 +1373,16 @@ class Placer:
             "board_mm": [self.w, self.h],
             "overlaps": overlaps,
             "outside": outside,
-            "cutouts": [{"rect_mm": [round(v, 3) for v in r], "why": why} for r, _, why in self.cutouts],
+            "cutouts": self._cutout_records(),
             "tabs": [{"rect_mm": [round(v, 3) for v in r], "why": why} for r, _, why in self.tabs],
             "near": near,
             "ok": not overlaps and not outside and all(x["ok"] for x in near) and holes_ok and concept_ok,
         }
+
+    def _cutout_records(self) -> list[dict]:
+        return [{"rect_mm": list(r), "why": why, "fixed": True} if owner == -1 and not self.round
+                else {"rect_mm": [round(v, 3) for v in r], "why": why}
+                for r, owner, why in self.cutouts]
 
     def write_back(self) -> dict:
         out = copy.deepcopy(self.design)
@@ -1372,8 +1407,7 @@ class Placer:
             return out
         # Outline notches follow the parts that need them (build_board cuts them into Edge.Cuts).
         if self.cutouts:
-            out["board"]["cutouts"] = [{"rect_mm": [round(v, 3) for v in r], "why": why}
-                                       for r, _, why in self.cutouts]
+            out["board"]["cutouts"] = self._cutout_records()
         else:
             out["board"].pop("cutouts", None)
         if self.tabs:

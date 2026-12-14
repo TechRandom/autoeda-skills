@@ -1,0 +1,362 @@
+{
+  "mpn": "SIWG917Y111MGABA",
+  "manufacturer": "Silicon Labs",
+  "kind": "module",
+  "lcsc": [],
+  "footprint": "AutoEDA:SiWG917Y1GA_RevB",
+  "datasheet": {
+    "document": "SiWG917Y Rev 1.2 pp57-73,154-157,166,174-178. Rev B only.",
+    "source_url": "https://www.silabs.com/documents/public/data-sheets/siwg917y-datasheet.pdf",
+    "pinout_page": 57
+  },
+  "pins": {
+    "1": {
+      "name": "ANT_TUNE1",
+      "type": "analog",
+      "review": true,
+      "note": "Verify revision B, top-view pad positions and all-layer antenna exclusions against Fig 9.3 before layout."
+    },
+    "2": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "3": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "4": {
+      "name": "UULP_VBAT_GPIO_0",
+      "type": "bidir"
+    },
+    "5": {
+      "name": "ULP_GPIO_11",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "ULP_GPIO_5",
+      "type": "bidir"
+    },
+    "7": {
+      "name": "ULP_GPIO_7",
+      "type": "bidir"
+    },
+    "8": {
+      "name": "ULP_GPIO_4",
+      "type": "bidir"
+    },
+    "9": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "10": {
+      "name": "RF",
+      "type": "analog"
+    },
+    "11": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "12": {
+      "name": "GPIO_55",
+      "type": "bidir"
+    },
+    "13": {
+      "name": "SWDIO",
+      "type": "bidir"
+    },
+    "14": {
+      "name": "SWO_ISP",
+      "type": "output"
+    },
+    "15": {
+      "name": "SWCLK",
+      "type": "input"
+    },
+    "16": {
+      "name": "TDI",
+      "type": "input"
+    },
+    "17": {
+      "name": "GPIO_56",
+      "type": "bidir"
+    },
+    "18": {
+      "name": "GPIO_53",
+      "type": "bidir"
+    },
+    "19": {
+      "name": "GPIO_54",
+      "type": "bidir"
+    },
+    "20": {
+      "name": "GPIO_8",
+      "type": "bidir"
+    },
+    "21": {
+      "name": "GPIO_57",
+      "type": "bidir"
+    },
+    "22": {
+      "name": "GPIO_9",
+      "type": "bidir"
+    },
+    "23": {
+      "name": "ULP_GPIO_6",
+      "type": "bidir"
+    },
+    "24": {
+      "name": "GPIO_6",
+      "type": "bidir"
+    },
+    "25": {
+      "name": "GPIO_52",
+      "type": "bidir"
+    },
+    "26": {
+      "name": "ULP_IO_VDD",
+      "type": "power_in",
+      "max_v": 3.63
+    },
+    "27": {
+      "name": "ULP_GPIO_9",
+      "type": "bidir"
+    },
+    "28": {
+      "name": "ULP_GPIO_1",
+      "type": "bidir"
+    },
+    "29": {
+      "name": "UULP_VBAT_GPIO_3",
+      "type": "bidir"
+    },
+    "30": {
+      "name": "UULP_VBAT_GPIO_2",
+      "type": "bidir"
+    },
+    "31": {
+      "name": "POC_IN",
+      "type": "input"
+    },
+    "32": {
+      "name": "POC_OUT",
+      "type": "output"
+    },
+    "33": {
+      "name": "RESET_N",
+      "type": "bidir"
+    },
+    "34": {
+      "name": "VBATT",
+      "type": "power_in",
+      "max_v": 3.63
+    },
+    "35": {
+      "name": "ULP_GPIO_0",
+      "type": "bidir"
+    },
+    "36": {
+      "name": "1V8_LDO",
+      "type": "power_out",
+      "voltage": 1.8
+    },
+    "37": {
+      "name": "ULP_GPIO_8",
+      "type": "bidir"
+    },
+    "38": {
+      "name": "GPIO_7",
+      "type": "bidir"
+    },
+    "39": {
+      "name": "GPIO_48",
+      "type": "bidir"
+    },
+    "40": {
+      "name": "GPIO_47",
+      "type": "bidir"
+    },
+    "41": {
+      "name": "GPIO_49",
+      "type": "bidir"
+    },
+    "42": {
+      "name": "GPIO_50",
+      "type": "bidir"
+    },
+    "43": {
+      "name": "GPIO_51",
+      "type": "bidir"
+    },
+    "44": {
+      "name": "GPIO_46",
+      "type": "bidir"
+    },
+    "45": {
+      "name": "GPIO_30",
+      "type": "bidir"
+    },
+    "46": {
+      "name": "GPIO_27",
+      "type": "bidir"
+    },
+    "47": {
+      "name": "GPIO_29",
+      "type": "bidir"
+    },
+    "48": {
+      "name": "GPIO_28",
+      "type": "bidir"
+    },
+    "49": {
+      "name": "GPIO_25",
+      "type": "bidir"
+    },
+    "50": {
+      "name": "IOVDD",
+      "type": "power_in",
+      "max_v": 3.63
+    },
+    "51": {
+      "name": "ULP_GPIO_2",
+      "type": "bidir"
+    },
+    "52": {
+      "name": "SDIO_IO_VDD",
+      "type": "power_in",
+      "max_v": 3.63
+    },
+    "53": {
+      "name": "GPIO_26",
+      "type": "bidir"
+    },
+    "54": {
+      "name": "FLASH_IO_VDD",
+      "type": "power_in",
+      "max_v": 1.98
+    },
+    "55": {
+      "name": "GPIO_10",
+      "type": "bidir"
+    },
+    "56": {
+      "name": "GPIO_12",
+      "type": "bidir"
+    },
+    "57": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "58": {
+      "name": "GPIO_11",
+      "type": "bidir"
+    },
+    "59": {
+      "name": "GPIO_15",
+      "type": "bidir"
+    },
+    "60": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "61": {
+      "name": "ANT_TUNE2",
+      "type": "analog"
+    },
+    "62": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "63": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "64": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "65": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "66": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "67": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "68": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "69": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "70": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "71": {
+      "name": "GND",
+      "type": "ground"
+    }
+  },
+  "requires": [
+    {
+      "kind": "same_net",
+      "pin": "36",
+      "as_pin": "54",
+      "source": "Table 6.3"
+    },
+    {
+      "kind": "same_net",
+      "pin": "31",
+      "as_pin": "32",
+      "source": "Fig 8.21, no external POC control"
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "34",
+      "min_f": 1e-06,
+      "max_dist_mm": 4,
+      "source": "SiWG917Y Rev 1.2 pp57-73,154-157,166,174-178. Rev B only."
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "26",
+      "min_f": 1e-06,
+      "max_dist_mm": 4,
+      "source": "SiWG917Y Rev 1.2 pp57-73,154-157,166,174-178. Rev B only."
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "50",
+      "min_f": 1e-06,
+      "max_dist_mm": 4,
+      "source": "SiWG917Y Rev 1.2 pp57-73,154-157,166,174-178. Rev B only."
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "52",
+      "min_f": 1e-06,
+      "max_dist_mm": 4,
+      "source": "SiWG917Y Rev 1.2 pp57-73,154-157,166,174-178. Rev B only."
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "54",
+      "min_f": 1e-06,
+      "max_dist_mm": 4,
+      "source": "SiWG917Y Rev 1.2 pp57-73,154-157,166,174-178. Rev B only."
+    },
+    {
+      "kind": "cap_to_ground",
+      "pin": "4",
+      "min_f": 1e-10,
+      "max_dist_mm": 4,
+      "source": "SiWG917Y Rev 1.2 pp57-73,154-157,166,174-178. Rev B only."
+    }
+  ]
+}

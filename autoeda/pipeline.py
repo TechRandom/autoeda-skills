@@ -370,6 +370,8 @@ def run(design_path: Path, max_grow: int = 3, *, through: str = "release") -> di
         if diagnostic:
             if paired:
                 step("pair_audit_final" + suffix, lambda: routed_report(design, pcb))
+            elif full["ok"]:
+                log["routed"] = {"ok": True, "diagnostic": True, "release": False}
             return log
         if full["ok"]:
             break

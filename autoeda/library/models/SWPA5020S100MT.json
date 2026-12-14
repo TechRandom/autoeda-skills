@@ -1,0 +1,26 @@
+{
+  "mpn": "SWPA5020S100MT",
+  "manufacturer": "Sunlord",
+  "kind": "inductor",
+  "lcsc": [
+    "C52281"
+  ],
+  "footprint": "Inductor_SMD:L_Sunlord_SWPA5020S",
+  "datasheet": {
+    "document": "Sunlord SWPA series pp. 2, 10. 10 uH +/-20%, DCR max 143 mOhm, 2 mm height.",
+    "source_url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8755190538176086016",
+    "pinout_page": 2
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive",
+      "review": true,
+      "note": "Check the series land pattern and inductor height against the enclosure."
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    }
+  }
+}

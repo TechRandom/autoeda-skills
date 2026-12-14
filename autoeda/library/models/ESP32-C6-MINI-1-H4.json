@@ -1,0 +1,244 @@
+{
+  "mpn": "ESP32-C6-MINI-1-H4",
+  "manufacturer": "Espressif Systems",
+  "kind": "mcu_module",
+  "lcsc": [
+    "C6553337"
+  ],
+  "footprint": "RF_Module:ESP32-C6-MINI-1",
+  "datasheet": {
+    "url": "https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf",
+    "pinout_page": 10,
+    "document": "ESP32-C6-MINI-1 v1.5 pp. 10-11"
+  },
+  "pins": {
+    "1": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "2": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "3": {
+      "name": "3V3",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "4": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "5": {
+      "name": "IO2",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "IO3",
+      "type": "bidir"
+    },
+    "7": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "8": {
+      "name": "EN",
+      "type": "input"
+    },
+    "9": {
+      "name": "IO4",
+      "type": "bidir"
+    },
+    "10": {
+      "name": "IO5",
+      "type": "bidir"
+    },
+    "11": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "12": {
+      "name": "IO0",
+      "type": "bidir"
+    },
+    "13": {
+      "name": "IO1",
+      "type": "bidir"
+    },
+    "14": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "15": {
+      "name": "IO6",
+      "type": "bidir"
+    },
+    "16": {
+      "name": "IO7",
+      "type": "bidir"
+    },
+    "17": {
+      "name": "IO12",
+      "type": "bidir"
+    },
+    "18": {
+      "name": "IO13",
+      "type": "bidir"
+    },
+    "19": {
+      "name": "IO14",
+      "type": "bidir"
+    },
+    "20": {
+      "name": "IO15",
+      "type": "bidir"
+    },
+    "21": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "22": {
+      "name": "IO8",
+      "type": "bidir"
+    },
+    "23": {
+      "name": "IO9",
+      "type": "bidir"
+    },
+    "24": {
+      "name": "IO18",
+      "type": "bidir"
+    },
+    "25": {
+      "name": "IO19",
+      "type": "bidir"
+    },
+    "26": {
+      "name": "IO20",
+      "type": "bidir"
+    },
+    "27": {
+      "name": "IO21",
+      "type": "bidir"
+    },
+    "28": {
+      "name": "IO22",
+      "type": "bidir"
+    },
+    "29": {
+      "name": "IO23",
+      "type": "bidir"
+    },
+    "30": {
+      "name": "IO17",
+      "type": "bidir"
+    },
+    "31": {
+      "name": "IO16",
+      "type": "bidir"
+    },
+    "32": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "33": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "34": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "35": {
+      "name": "NC",
+      "type": "nc",
+      "optional": true
+    },
+    "36": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "37": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "38": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "39": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "40": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "41": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "42": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "43": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "44": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "45": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "46": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "47": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "48": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "49": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "50": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "51": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "52": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "53": {
+      "name": "GND",
+      "type": "ground"
+    }
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "3",
+      "min_f": 1e-05,
+      "source": "Espressif C6 hardware design guidelines, power supply"
+    }
+  ]
+}

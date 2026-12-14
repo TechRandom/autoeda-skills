@@ -1,0 +1,119 @@
+{
+  "mpn": "FH12-24S-0.5SH(55)",
+  "manufacturer": "HRS Hirose",
+  "kind": "connector",
+  "lcsc": [
+    "C202112"
+  ],
+  "footprint": "Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal",
+  "datasheet": {
+    "document": "Hirose FH12 series bottom contact. Series catalog D31648, p4",
+    "source_url": "https://www.hirose.com/product/p/CL0586-0521-0-55",
+    "pinout_page": 4
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive",
+      "review": true,
+      "note": "Confirm FPC pin 1, thickness, contact side and bend using the actual tail."
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    },
+    "3": {
+      "name": "3",
+      "type": "passive"
+    },
+    "4": {
+      "name": "4",
+      "type": "passive"
+    },
+    "5": {
+      "name": "5",
+      "type": "passive"
+    },
+    "6": {
+      "name": "6",
+      "type": "passive"
+    },
+    "7": {
+      "name": "7",
+      "type": "passive"
+    },
+    "8": {
+      "name": "8",
+      "type": "passive"
+    },
+    "9": {
+      "name": "9",
+      "type": "passive"
+    },
+    "10": {
+      "name": "10",
+      "type": "passive"
+    },
+    "11": {
+      "name": "11",
+      "type": "passive"
+    },
+    "12": {
+      "name": "12",
+      "type": "passive"
+    },
+    "13": {
+      "name": "13",
+      "type": "passive"
+    },
+    "14": {
+      "name": "14",
+      "type": "passive"
+    },
+    "15": {
+      "name": "15",
+      "type": "passive"
+    },
+    "16": {
+      "name": "16",
+      "type": "passive"
+    },
+    "17": {
+      "name": "17",
+      "type": "passive"
+    },
+    "18": {
+      "name": "18",
+      "type": "passive"
+    },
+    "19": {
+      "name": "19",
+      "type": "passive"
+    },
+    "20": {
+      "name": "20",
+      "type": "passive"
+    },
+    "21": {
+      "name": "21",
+      "type": "passive"
+    },
+    "22": {
+      "name": "22",
+      "type": "passive"
+    },
+    "23": {
+      "name": "23",
+      "type": "passive"
+    },
+    "24": {
+      "name": "24",
+      "type": "passive"
+    },
+    "MP": {
+      "name": "Mount",
+      "type": "passive",
+      "optional": true
+    }
+  }
+}

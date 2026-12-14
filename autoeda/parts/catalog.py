@@ -8,6 +8,7 @@ Tiers, cheapest first for JLC assembly:
 
 from __future__ import annotations
 
+import os
 import sys
 
 import json
@@ -16,7 +17,9 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_DB = Path(__file__).resolve().parents[2] / "data" / "jlcparts" / "cache.sqlite3"
+# Supply an isolated, refreshed JLC snapshot to the CLI and its stage workers.
+DEFAULT_DB = Path(os.environ.get("AUTOEDA_CATALOG_DB") or
+                  Path(__file__).resolve().parents[2] / "data" / "jlcparts" / "cache.sqlite3").resolve()
 
 _TIER_RANK = {"basic": 0, "preferred": 1, "extended": 2}
 

@@ -93,6 +93,7 @@ def worker(root: Path, stage: str, deadline: float):
 def artifacts(root):
     files = list((root / "out").rglob("*")) + list(root.glob("*.json")) + list(root.glob("*.md"))
     files += list((root / "si-models").glob("*"))
+    files += list(root.glob("case-study.step"))
     return {f.relative_to(root).as_posix(): sha(f) for f in files if f.is_file()
             and f.name not in ("manifest.json", "receipt.json") and f.suffix not in (".lck", ".kicad_prl", ".log", ".ses", ".dsn")}
 
@@ -147,7 +148,7 @@ def _prepare(d, target, pcb):
     (root / "out").mkdir(parents=True)
     shutil.copyfile(d / "design.json", root / "source.json")
     shutil.copyfile(root / "source.json", root / "design.json")
-    for name in ("intent.json", "measurements.json", "spec.md", "brief.md"):
+    for name in ("intent.json", "measurements.json", "spec.md", "brief.md", "case-study.json", "case-study.step"):
         if (d / name).is_file():
             shutil.copyfile(d / name, root / name)
     external, si_models = {}, {}
@@ -166,6 +167,11 @@ def _prepare(d, target, pcb):
             dest = root / "out" / source.name
             shutil.copyfile(source, dest)
             external[source.name] = sha(dest)
+        table = pcb.with_name("fp-lib-table")
+        if table.is_file():
+            dest = root / "out" / table.name
+            shutil.copyfile(table, dest)
+            external[table.name] = sha(dest)
     m = {"version": VERSION, "run": rid, "started": now(), "target": target, "inputs": inputs,
          "models3d": stage_models(pcb, root / "out") if pcb else {},
          "external": external, "si_models": si_models, "source_version": source_version(), "tools": environment(),

@@ -1,0 +1,26 @@
+{
+  "mpn": "SWPA5020S470MT",
+  "manufacturer": "Sunlord",
+  "kind": "inductor",
+  "lcsc": [
+    "C46036"
+  ],
+  "footprint": "Inductor_SMD:L_Sunlord_SWPA5020S",
+  "datasheet": {
+    "document": "Sunlord SWPA5020S, section 4, Fig 4-1",
+    "source_url": "https://www.alfatec.de/fileadmin/productfiles/datasheets/sunlord_swpa5020s_series.pdf",
+    "pinout_page": 4
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive",
+      "review": true,
+      "note": "Check the series land pattern and inductor height against the enclosure."
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    }
+  }
+}

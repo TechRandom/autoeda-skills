@@ -21,6 +21,7 @@ from autoeda.kicad.footprints import load as load_footprint, mirrored, place_poi
 from autoeda.kicad.paths import footprint_dir, footprint_lib
 from autoeda.kicad.pours import ROUTED
 from autoeda.kicad.silk import place_labels
+from autoeda.kicad import via_rules
 from autoeda.mech import mounting
 
 MM = pcbnew.FromMM
@@ -99,6 +100,8 @@ def write_project(design: dict, pro_path: Path) -> None:
             "min_resolved_spokes": 1,
         }}},
     }
+    if via_rules.standard_drill(design):
+        project["board"]["design_settings"]["rules"].update(via_rules.RULES)
     pro_path.write_text(json.dumps(project, indent=2), encoding="utf-8")
 
 
@@ -354,6 +357,25 @@ def build(design: dict, out_dir: Path) -> tuple[Path, list[str]]:
         rect.SetCornerRadius(MM(r))
     if not cutouts:
         board.Add(rect)
+
+    for region in design["board"].get("copper_keepouts", []):
+        x0, y0, x1, y1 = region["rect_mm"]
+        if not (x0 < x1 and y0 < y1):
+            raise ValueError("Copper keepout requires positive width and height")
+        keep = pcbnew.ZONE(board)
+        keep.SetIsRuleArea(True)
+        keep.SetZoneName(region.get("name", "Copper clearance"))
+        keep.SetDoNotAllowTracks(True)
+        keep.SetDoNotAllowVias(True)
+        keep.SetDoNotAllowPads(True)
+        keep.SetDoNotAllowZoneFills(True)
+        keep.SetDoNotAllowFootprints(False)
+        keep.SetLayerSet(pcbnew.LSET.AllCuMask(board.GetCopperLayerCount()))
+        outline = keep.Outline()
+        outline.NewOutline()
+        for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            outline.Append(MM(x), MM(y))
+        board.Add(keep)
 
     # Copper zones
     inset = 0.3

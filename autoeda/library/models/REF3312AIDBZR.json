@@ -1,0 +1,39 @@
+{
+  "mpn": "REF3312AIDBZR",
+  "manufacturer": "Texas Instruments",
+  "kind": "reference",
+  "lcsc": [
+    "C183104"
+  ],
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "datasheet": {
+    "document": "REF33xx SBOS392I DBZ pp4-6",
+    "source_url": "https://www.ti.com/lit/ds/symlink/ref33.pdf",
+    "pinout_page": 4
+  },
+  "pins": {
+    "1": {
+      "name": "IN",
+      "type": "power_in",
+      "max_v": 5.5
+    },
+    "2": {
+      "name": "OUT",
+      "type": "power_out",
+      "voltage": 1.2
+    },
+    "3": {
+      "name": "GND",
+      "type": "ground"
+    }
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "2",
+      "min_f": 1e-06,
+      "max_dist_mm": 4,
+      "source": "REF33xx SBOS392I DBZ pp4-6"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "mpn": "EVQP7C01P",
+  "manufacturer": "PANASONIC",
+  "kind": "switch",
+  "lcsc": [
+    "C388883"
+  ],
+  "footprint": "Button_Switch_SMD:SW_SPST_EVQP7C",
+  "datasheet": {
+    "document": "Panasonic EVQP7C01P product drawing",
+    "source_url": "https://industry.panasonic.com/ap/en/products/control/switch/light-touch/number/evqp7c01p",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive",
+      "review": true,
+      "note": "Check paired lands and actuator travel before placement."
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    }
+  }
+}

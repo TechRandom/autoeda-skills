@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pcbnew
 
-from autoeda.kicad import freerouting_log
+from autoeda.kicad import freerouting_log, via_rules
 from autoeda.kicad.footprints import ESCAPE_STUB_MM, STUB_LAND_MM
 from autoeda.kicad.pours import pour_net_codes
 
@@ -456,13 +456,17 @@ def route(pcb_path: Path, passes: int = 100, timeout_s: int = 900, tries: int = 
         # that can break subsequent SWIG track iteration on KiCad 10.
         board.Delete(t)
     # The router may use the small via on a net whose class asks for the big one; the import then
-    # gives it the small diameter with the big class's drill (0.45 mm on a 0.3 mm hole: a 0.075 mm
-    # ring). A via's hole is never left bigger than its diameter less 0.25 mm.
+    # gives it the small diameter with the big class's drill. Preserve intentional
+    # 0.30/0.45 vias only for projects that explicitly request this combination.
+    profile = via_rules.project_profile(pcb_path)
     thin_ring = 0
     for t in board.GetTracks():
-        if t.GetClass() == "PCB_VIA" and int(_via_width(t)) - int(t.GetDrillValue()) < pcbnew.FromMM(0.25):
-            t.SetDrill(max(pcbnew.FromMM(0.2), int(_via_width(t)) - pcbnew.FromMM(0.25)))
-            thin_ring += 1
+        if t.GetClass() == "PCB_VIA":
+            old = int(t.GetDrillValue())
+            drill = via_rules.import_drill_nm(int(_via_width(t)), old, profile)
+            if drill != old:
+                t.SetDrill(drill)
+                thin_ring += int(drill < old)
     for s, e, w, layer, net, locked in keep_tracks:
         t = pcbnew.PCB_TRACK(board)
         t.SetStart(pcbnew.VECTOR2I(*s))

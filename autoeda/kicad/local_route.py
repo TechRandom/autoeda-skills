@@ -171,7 +171,7 @@ def join(field, net, groups, layers, width, step, margin):
                     net=net,
                     at=point(i),
                     d=0.45,
-                    drill=0.2,
+                    drill=field.via_drill,
                     top=field.layers[0],
                     bottom=field.layers[-1],
                 )

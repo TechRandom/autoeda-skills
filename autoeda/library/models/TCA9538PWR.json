@@ -1,0 +1,90 @@
+{
+  "mpn": "TCA9538PWR",
+  "manufacturer": "Texas Instruments",
+  "kind": "gpio_expander",
+  "lcsc": [
+    "C2652286"
+  ],
+  "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+  "datasheet": {
+    "url": "https://www.ti.com/lit/ds/symlink/tca9538.pdf",
+    "pinout_page": 3,
+    "document": "TCA9538 SCPS199D"
+  },
+  "pins": {
+    "1": {
+      "name": "A0",
+      "type": "input"
+    },
+    "2": {
+      "name": "A1",
+      "type": "input"
+    },
+    "3": {
+      "name": "RESET_N",
+      "type": "input"
+    },
+    "4": {
+      "name": "P0",
+      "type": "bidir"
+    },
+    "5": {
+      "name": "P1",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "P2",
+      "type": "bidir"
+    },
+    "7": {
+      "name": "P3",
+      "type": "bidir"
+    },
+    "8": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "9": {
+      "name": "P4",
+      "type": "bidir"
+    },
+    "10": {
+      "name": "P5",
+      "type": "bidir"
+    },
+    "11": {
+      "name": "P6",
+      "type": "bidir"
+    },
+    "12": {
+      "name": "P7",
+      "type": "bidir"
+    },
+    "13": {
+      "name": "INT_N",
+      "type": "open_drain",
+      "optional": true
+    },
+    "14": {
+      "name": "SCL",
+      "type": "input"
+    },
+    "15": {
+      "name": "SDA",
+      "type": "bidir"
+    },
+    "16": {
+      "name": "VCC",
+      "type": "power_in",
+      "max_v": 5.5
+    }
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "16",
+      "min_f": 1e-07,
+      "source": "TCA9538 Rev D power supply recommendations"
+    }
+  ]
+}

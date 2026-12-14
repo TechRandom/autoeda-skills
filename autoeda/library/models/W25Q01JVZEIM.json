@@ -1,0 +1,64 @@
+{
+  "mpn": "W25Q01JVZEIM",
+  "manufacturer": "Winbond",
+  "kind": "flash",
+  "lcsc": [
+    "C6926233"
+  ],
+  "footprint": "AutoEDA:WSON-8_Winbond_ZE_8x6mm",
+  "datasheet": {
+    "document": "Winbond W25Q01JV Rev C pp7,83. Exposed pad grounded, no exposed vias.",
+    "source_url": "https://datasheet.lcsc.com/datasheet/pdf/4186e2255e7f268d6b3a94cd6df0aac8.pdf",
+    "pinout_page": 7
+  },
+  "pins": {
+    "1": {
+      "name": "CS_N",
+      "type": "input"
+    },
+    "2": {
+      "name": "DO",
+      "type": "bidir"
+    },
+    "3": {
+      "name": "WP_N",
+      "type": "bidir"
+    },
+    "4": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "5": {
+      "name": "DI",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "CLK",
+      "type": "input"
+    },
+    "7": {
+      "name": "HOLD_N",
+      "type": "bidir"
+    },
+    "8": {
+      "name": "VCC",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "9": {
+      "name": "EP",
+      "type": "ground",
+      "review": true,
+      "note": "Confirm proposed land and paste windows for ZE before placement."
+    }
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "8",
+      "min_f": 1e-07,
+      "max_dist_mm": 4,
+      "source": "Winbond W25Q01JV Rev C pp7,83. Exposed pad grounded, no exposed vias."
+    }
+  ]
+}

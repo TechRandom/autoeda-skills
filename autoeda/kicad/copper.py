@@ -6,6 +6,8 @@ from collections import defaultdict
 from shapely import STRtree, get_parts, union_all
 from shapely.geometry import LineString, Point, Polygon
 
+from autoeda.kicad.via_rules import standard_drill
+
 
 def polygon(p):
     return Polygon(p["outline"], p.get("holes", [])).buffer(0)
@@ -30,6 +32,7 @@ class Field:
 
     def __init__(self, design, dump):
         self.dump = dump
+        self.via_drill = 0.30 if standard_drill(design) else 0.20
         self.layers = dump["copper_layers"]
         self.pairs = protected(design)
         self.classes = design.get("netclasses", {})
@@ -87,6 +90,7 @@ class Field:
                 continue
             space = max(
                 preferred,
+                self.via_drill / 2 + 0.2 - 0.225 if via else 0,
                 self.clearance(n),
                 self.clearance(other),
                 0.24 if other in self.pairs else 0,
@@ -237,7 +241,7 @@ def stitches(field, design, goal):
             hits = {l for l, area in areas.items() if area.contains(pt)}
             if len(hits) < 2 or not hits & planes:
                 continue
-            new = dict(net=ground, at=list(at), d=0.45, drill=0.2)
+            new = dict(net=ground, at=list(at), d=0.45, drill=field.via_drill)
             field.extra.append((new, pt, 0.225, set(field.layers)))
             vias.append(at)
             changes.append(new)

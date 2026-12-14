@@ -53,6 +53,9 @@ def apply(pcb, plan):
             )
         items.setdefault(key, []).append(t)
     reuse = {}
+    # KiCad 10 returns ownership to Python on Remove. Keep detached wrappers
+    # alive through the zone refill and save to avoid a native crash on rip-up.
+    detached = []
     for t in plan["remove"]:
         if "at" in t:
             key = t["net"], coords(xy(t["at"])), round(t["d"] * 1e6)
@@ -70,6 +73,7 @@ def apply(pcb, plan):
         if plan.get("width_only"):
             reuse[t["id"]] = old
         else:
+            detached.append(old)
             board.Remove(old)
     for t in plan["add"]:
         if "at" in t:

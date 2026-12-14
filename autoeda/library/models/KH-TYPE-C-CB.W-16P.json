@@ -1,0 +1,95 @@
+{
+  "mpn": "KH-TYPE-C-CB.W-16P",
+  "manufacturer": "Shenzhen Kinghelm Elec",
+  "kind": "connector",
+  "lcsc": [
+    "C2688792"
+  ],
+  "footprint": "AutoEDA:USB-C_Kinghelm_KH-TYPE-C-CB.W-16P",
+  "datasheet": {
+    "document": "Kinghelm 1012-16FM05 sheet 1. Trial toes extend inward for edge clearance. Verify assembly before use.",
+    "source_url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588902959614996480",
+    "pinout_page": 1
+  },
+  "pins": {
+    "A1": {
+      "name": "GND_A1_B12",
+      "type": "ground"
+    },
+    "A4": {
+      "name": "VBUS_A4_B9",
+      "type": "power_out",
+      "voltage": 5.0,
+      "note": "external supply enters here"
+    },
+    "A8": {
+      "name": "SBU1",
+      "type": "bidir",
+      "optional": true
+    },
+    "A5": {
+      "name": "CC1",
+      "type": "bidir"
+    },
+    "B7": {
+      "name": "D-",
+      "type": "bidir",
+      "optional": true
+    },
+    "A6": {
+      "name": "D+",
+      "type": "bidir",
+      "optional": true
+    },
+    "A7": {
+      "name": "D-",
+      "type": "bidir",
+      "optional": true
+    },
+    "B6": {
+      "name": "D+",
+      "type": "bidir",
+      "optional": true
+    },
+    "B8": {
+      "name": "SBU2",
+      "type": "bidir",
+      "optional": true
+    },
+    "B5": {
+      "name": "CC2",
+      "type": "bidir"
+    },
+    "A9": {
+      "name": "VBUS_A9_B4",
+      "type": "power_out",
+      "voltage": 5.0
+    },
+    "A12": {
+      "name": "GND_A12_B1",
+      "type": "ground"
+    },
+    "SH": {
+      "name": "SHIELD",
+      "type": "shield",
+      "review": true,
+      "note": "Verify anchor slots and reduced heel overlap against the actual connector and JLC edge process."
+    }
+  },
+  "requires": [
+    {
+      "kind": "resistor_to_ground",
+      "pin": "A5",
+      "ohms": 5100,
+      "tolerance": 0.2,
+      "source": "USB Type-C spec: sink advertises Rd = 5.1 kOhm on each CC pin"
+    },
+    {
+      "kind": "resistor_to_ground",
+      "pin": "B5",
+      "ohms": 5100,
+      "tolerance": 0.2,
+      "source": "USB Type-C spec: Rd on CC2 as well, or a flipped cable gets no 5 V"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "mpn": "FH12-6S-0.5SH(55)",
+  "manufacturer": "HRS Hirose",
+  "kind": "connector",
+  "lcsc": [
+    "C202118"
+  ],
+  "footprint": "Connector_FFC-FPC:Hirose_FH12-6S-0.5SH_1x06-1MP_P0.50mm_Horizontal",
+  "datasheet": {
+    "document": "Hirose FH12 series bottom contact. Series catalog D31648, p4",
+    "source_url": "https://www.hirose.com/product/p/CL0586-0582-5-55",
+    "pinout_page": 4
+  },
+  "pins": {
+    "1": {
+      "name": "1",
+      "type": "passive",
+      "review": true,
+      "note": "Confirm FPC pin 1, thickness, contact side and bend using the actual tail."
+    },
+    "2": {
+      "name": "2",
+      "type": "passive"
+    },
+    "3": {
+      "name": "3",
+      "type": "passive"
+    },
+    "4": {
+      "name": "4",
+      "type": "passive"
+    },
+    "5": {
+      "name": "5",
+      "type": "passive"
+    },
+    "6": {
+      "name": "6",
+      "type": "passive"
+    },
+    "MP": {
+      "name": "Mount",
+      "type": "passive",
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "mpn": "TPD1E05U06DPYR",
+  "manufacturer": "Texas Instruments",
+  "kind": "esd",
+  "lcsc": ["C436349"],
+  "alternates": [],
+  "footprint": "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm",
+  "datasheet": {
+    "document": "SLVSBO7O",
+    "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+    "pinout_page": 3,
+    "note": "DPY0002A pp. 34-36. Use the 0.70 mm land pitch on p. 35, 0.30 by 0.50 mm pads."
+  },
+  "pins": {
+    "1": {"name": "I/O", "type": "passive"},
+    "2": {"name": "GND", "type": "passive"}
+  },
+  "limits": {"vrwm_v": 5.5},
+  "requires": []
+}

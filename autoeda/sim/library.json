@@ -32,6 +32,11 @@
     "dropout_max": {"points": [[0.3, 0.205]], "source": "electrical characteristics: VDO 205 mV max at rated current, DBV, 1.5 V <= VOUT < 2.5 V"},
     "thermal": {"theta_ja_c_w": 187.1, "tj_max_c": 125, "source": "6.4 thermal information: DBV thetaJA 187.1 C/W; 125 C junction assumed for continuous operation", "review": true}
   },
+  "TPS63802DLAT": {
+    "kind": "buck_boost",
+    "vref_v": [0.495, 0.505],
+    "vref_source": "TI TPS63802 SLVSEU9D p6. PWM feedback reference 500 mV +/-1%. Excludes feedback bias and power-save ripple."
+  },
   "TPS61023DRLR": {
     "kind": "boost",
     "vref_v": [0.58, 0.61],

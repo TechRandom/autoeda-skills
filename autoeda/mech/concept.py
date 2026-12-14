@@ -242,7 +242,11 @@ def draw(design: dict, png: Path) -> dict:
     for ref, b in boxes.items():
         text(X((b[0] + b[2]) / 2) - 5 * len(ref), Y((b[1] + b[3]) / 2) + 6, ref, 16)
     if pl.battery:
-        text(X(pl.battery[0]) + 6, Y(pl.battery[1]) + 20, "battery, under the board", 15, (0.35, 0.3, 0.0))
+        bx, by, ex, ey = pl.battery
+        in_recess = any(x0 <= bx and y0 <= by and x1 >= ex and y1 >= ey
+                        for (x0, y0, x1, y1), _, _ in pl.cutouts)
+        text(X(bx) + 6, Y(by) + 20, "battery in recess" if in_recess else "battery, under the board",
+             15, (0.35, 0.3, 0.0))
     for (_, a, clear) in pl.antennas:
         text(X(a[0] - clear) + 4, Y(a[3] + clear) - 6, f"antenna: no metal within {clear:g} mm", 13, (0.45, 0.25, 0.65))
         text(X(a[0]) + 2, Y((a[1] + a[3]) / 2), "ant.", 13, (0.45, 0.25, 0.65))
@@ -274,6 +278,9 @@ def draw(design: dict, png: Path) -> dict:
         ly += 30
     problems = rep.get("product", {}).get("problems", []) + [
         f"{a} and {b} overlap" for a, b, _ in rep["overlaps"] if a in boxes and b in boxes]
+    for ref in rep["outside"]:
+        if ref in boxes:
+            problems.append(f"{ref} violates board edge clearance")
     for pr in problems:
         text(lx, ly, "PROBLEM: " + pr, 14, (0.8, 0, 0))
         ly += 22
@@ -284,6 +291,8 @@ def draw(design: dict, png: Path) -> dict:
 
 def edge_face_corner(corner: str, edge_face: dict) -> str:
     """'top-left' in board terms -> 'back-left' in the user's."""
+    if corner.startswith("extra "):
+        return corner
     a, b = corner.split("-")
     return f"{edge_face[a]}-{edge_face[b]}"
 

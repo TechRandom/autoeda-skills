@@ -1,0 +1,65 @@
+{
+  "mpn": "W25Q01JVZEIQ",
+  "manufacturer": "Winbond",
+  "kind": "flash",
+  "lcsc": [
+    "C5137036"
+  ],
+  "footprint": "AutoEDA:WSON-8_Winbond_ZE_8x6mm",
+  "datasheet": {
+    "document": "Winbond W25Q01JV Rev C PDF pp. 7, 83, 86-87. QE fixed to 1. Local 100 nF bypass is a design target.",
+    "source_url": "https://datasheet.lcsc.com/datasheet/pdf/4186e2255e7f268d6b3a94cd6df0aac8.pdf",
+    "pinout_page": 7
+  },
+  "pins": {
+    "1": {
+      "name": "CS_N",
+      "type": "input"
+    },
+    "2": {
+      "name": "IO1",
+      "type": "bidir"
+    },
+    "3": {
+      "name": "IO2",
+      "type": "bidir"
+    },
+    "4": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "5": {
+      "name": "IO0",
+      "type": "bidir"
+    },
+    "6": {
+      "name": "CLK",
+      "type": "input"
+    },
+    "7": {
+      "name": "IO3",
+      "type": "bidir"
+    },
+    "8": {
+      "name": "VCC",
+      "type": "power_in",
+      "max_v": 3.6
+    },
+    "9": {
+      "name": "EP",
+      "type": "passive",
+      "review": true,
+      "note": "ZE package center pad may float or connect to GND. No exposed vias. Verify paste windows.",
+      "optional": true
+    }
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "8",
+      "min_f": 1e-07,
+      "max_dist_mm": 4,
+      "source": "Winbond W25Q01JV Rev C PDF pp. 7, 83, 86-87. QE fixed to 1. Local 100 nF bypass is a design target."
+    }
+  ]
+}

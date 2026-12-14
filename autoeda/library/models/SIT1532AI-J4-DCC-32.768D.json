@@ -1,0 +1,42 @@
+{
+  "mpn": "SIT1532AI-J4-DCC-32.768D",
+  "manufacturer": "SiTime",
+  "kind": "oscillator",
+  "lcsc": [
+    "C367053"
+  ],
+  "footprint": "AutoEDA:SiTime_SiT1532_CSP",
+  "datasheet": {
+    "document": "SiT1532 Rev 2.0 pp2,9. SiWG917 Rev1.2 p157 Fig 8.22",
+    "source_url": "https://www.sitime.com/datasheet/SiT1532",
+    "pinout_page": 2
+  },
+  "pins": {
+    "1": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "2": {
+      "name": "CLK",
+      "type": "output"
+    },
+    "3": {
+      "name": "VDD",
+      "type": "power_in",
+      "max_v": 3.63
+    },
+    "4": {
+      "name": "GND",
+      "type": "ground"
+    }
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "3",
+      "min_f": 1e-07,
+      "max_dist_mm": 4,
+      "source": "SiT1532 Rev 2.0 pp2,9. SiWG917 Rev1.2 p157 Fig 8.22"
+    }
+  ]
+}

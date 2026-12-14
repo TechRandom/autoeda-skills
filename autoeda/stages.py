@@ -94,11 +94,13 @@ def execute(root: Path, stage: str) -> dict:
         findings = design_findings(design, path)
         if not design["parts"]:
             findings.append({"severity": "error", "check": "empty", "message": "Add parts before circuit checks"})
-        return {"findings": findings, "status": "failed" if any(f["severity"] == "error" for f in findings) else "passed"}
+        status = "unverified" if design.get("routing", {}).get("diagnostic_route") is True else "passed"
+        return {"findings": findings, "status": "failed" if any(f["severity"] == "error" for f in findings) else status}
     if stage in ("place", "route"):
         from autoeda.pipeline import run
         log = run(path, through=stage)
-        return {"status": "passed" if stage + "d" in log else "failed", "steps": log}
+        status = "unverified" if log.get("diagnostic") else "passed"
+        return {"status": status if stage + "d" in log else "failed", "steps": log}
     if stage == "simulate":
         from autoeda.sim import run
         return run(path)
@@ -161,6 +163,9 @@ def execute(root: Path, stage: str) -> dict:
         checks["status"] = "failed" if "failed" in states else "passed" if states == {"passed"} else "unverified"
         return checks
     if stage == "enclosure":
+        if any((root / f"case-study.{ext}").exists() for ext in ("json", "step")):
+            from autoeda.mech.case_study import evaluate
+            return evaluate(root, pcb)
         from autoeda.mech.enclosure import write
         result = write(path)
         if result["interference"] or not result.get("built", True) or not result["checks"]["ok"]:
@@ -169,6 +174,9 @@ def execute(root: Path, stage: str) -> dict:
             result["status"] = "unverified"
         return result
     if stage == "assembly":
+        if (root / "case-study.json").exists() or (root / "case-study.step").exists():
+            return {"status": "unverified", "built": False,
+                    "not_checked": ["Imported case studies need a separate assembly path review."]}
         from autoeda.mech.assembly import write
         result = write(path)
         if not result["checks_ok"]:
@@ -177,6 +185,9 @@ def execute(root: Path, stage: str) -> dict:
             result["status"] = "unverified"
         return result
     if stage == "render":
+        if (root / "case-study.json").exists() or (root / "case-study.step").exists():
+            return {"status": "unverified", "built": False,
+                    "not_checked": ["Render the imported case STEP in its mechanical frame."]}
         from autoeda.mech.render import render
         return render(path, quick=True)
     if stage == "release":

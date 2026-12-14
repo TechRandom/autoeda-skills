@@ -91,6 +91,25 @@ def load_model(mpn: str) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def configured_resistor(part: dict, model: dict) -> str | None:
+    """Select a documented programming resistor without changing the default model."""
+    setting = part.get("resistor_setting")
+    if setting is None:
+        return None
+    mpn = model.get("mpn", "")
+    path = MODELS.parent / "settings" / f"{mpn}.json"
+    options = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    option = options.get(setting) if isinstance(setting, str) else None
+    if not option:
+        return f"unknown programming resistor setting {setting!r} for {mpn}"
+    matches = [r for r in model.get("requires", []) if r["kind"] == "resistor_to_ground"
+               and r["pin"] == option["pin"]]
+    if len(matches) != 1:
+        return f"no unique programming resistor requirement for {mpn} pin {option['pin']}"
+    matches[0].update(ohms=option["ohms"], source=option["source"], exclusive=True)
+    return None
+
+
 def requirement_problem(model: dict, req: dict) -> str | None:
     """Why a datasheet requirement in a part model cannot be checked, or None."""
     kind = req.get("kind")
@@ -215,6 +234,10 @@ def check(design: dict, catalog: Catalog | None = None, intent: dict | list | No
             members.setdefault(net, []).append((p["ref"], pad))
     by_ref = {p["ref"]: p for p in parts}
     models = {p["ref"]: load_model(p.get("mpn", "")) for p in parts}
+    for p in parts:
+        issue = configured_resistor(p, models[p["ref"]] or {})
+        if issue:
+            f.append(Finding("error", "models", issue, [p["ref"]]))
     f += _design_findings(parts, models)
     bad_reqs = {(r, id(q)) for r, m in models.items() if m for q in m.get("requires", [])
                 if requirement_problem(m, q)}
@@ -255,7 +278,12 @@ def check(design: dict, catalog: Catalog | None = None, intent: dict | list | No
                                                      f"leaves it out", refs))
             need = line.buy  # what JLC buys for the order: loss allowance and minimum buys included
             if info.stock < need:
-                f.append(Finding("error", "parts", f"{lcsc} stock {info.stock} < {need} needed", refs))
+                # Diagnostic routing is barred from release. Only availability
+                # can be deferred, never identity, ratings or connectivity.
+                study = design.get("routing", {}).get("diagnostic_route") is True
+                f.append(Finding("warning" if study else "error", "parts",
+                                 f"{lcsc} stock {info.stock} < {need} needed" +
+                                 (" (diagnostic only, blocks ordering)" if study else ""), refs))
             elif info.stock < 10 * need:
                 f.append(Finding("warning", "parts", f"{lcsc} stock {info.stock} is thin for {need} needed", refs))
             if info.tier == "extended":
@@ -458,6 +486,9 @@ def check(design: dict, catalog: Catalog | None = None, intent: dict | list | No
                     lo, hi = req.get("ohms_min", 0.0), req.get("ohms_max", float("inf"))
                     want = f"{lo:g}-{hi:g} ohm"
                 ok = [h for h in hits if h[1] and lo <= h[1] <= hi]
+                if req.get("exclusive") and len(hits) != 1:
+                    ok = []
+                    want = "exactly one " + want
                 if not ok:
                     f.append(Finding("error", "requires",
                                      f"{label} needs {want} to ground; found {hits or 'none'}",

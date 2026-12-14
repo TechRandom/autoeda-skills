@@ -1,0 +1,29 @@
+{
+  "mpn": "SI1308EDL-T1-GE3",
+  "manufacturer": "Vishay Intertech",
+  "kind": "mosfet",
+  "lcsc": [
+    "C469327"
+  ],
+  "footprint": "Package_TO_SOT_SMD:SOT-323_SC-70",
+  "datasheet": {
+    "document": "Vishay Si1308EDL p1",
+    "source_url": "https://www.vishay.com/docs/63399/si1308edl.pdf",
+    "pinout_page": 1
+  },
+  "pins": {
+    "1": {
+      "name": "G",
+      "type": "input"
+    },
+    "2": {
+      "name": "S",
+      "type": "passive"
+    },
+    "3": {
+      "name": "D",
+      "type": "passive"
+    }
+  },
+  "requires": []
+}

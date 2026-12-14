@@ -1,0 +1,58 @@
+{
+  "mpn": "TLV1702AQDGKRQ1",
+  "manufacturer": "Texas Instruments",
+  "kind": "comparator",
+  "lcsc": [
+    "C130036"
+  ],
+  "footprint": "Package_SO:MSOP-8_3x3mm_P0.65mm",
+  "datasheet": {
+    "document": "TLV1702-Q1 SLOS890C DGK pp4,6",
+    "source_url": "https://www.ti.com/lit/ds/symlink/tlv1702-q1.pdf",
+    "pinout_page": 4
+  },
+  "pins": {
+    "1": {
+      "name": "OUT1",
+      "type": "open_drain"
+    },
+    "2": {
+      "name": "IN1-",
+      "type": "analog"
+    },
+    "3": {
+      "name": "IN1+",
+      "type": "analog"
+    },
+    "4": {
+      "name": "GND",
+      "type": "ground"
+    },
+    "5": {
+      "name": "IN2+",
+      "type": "analog"
+    },
+    "6": {
+      "name": "IN2-",
+      "type": "analog"
+    },
+    "7": {
+      "name": "OUT2",
+      "type": "open_drain"
+    },
+    "8": {
+      "name": "VCC",
+      "type": "power_in",
+      "max_v": 36
+    }
+  },
+  "requires": [
+    {
+      "kind": "cap_to_ground",
+      "pin": "8",
+      "min_f": 1e-07,
+      "max_dist_mm": 4,
+      "source": "TLV1702-Q1 SLOS890C DGK pp4,6"
+    }
+  ]
+}

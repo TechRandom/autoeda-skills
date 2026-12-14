@@ -13,6 +13,30 @@
         "origin_mm": {"$ref": "#/$defs/point"},
         "size_mm": {"oneOf": [{"const": "auto"}, {"$ref": "#/$defs/point"}]},
         "copper_layers": {"type": "integer", "minimum": 1},
+        "copper_keepouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rect_mm"],
+            "properties": {
+              "rect_mm": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}, "description": "Absolute [x0, y0, x1, y1] copper clearance on all layers."},
+              "owner": {"type": "string", "minLength": 1, "description": "Part exempt from placement clearance only."},
+              "name": {"type": "string"}
+            }
+          }
+        },
+        "cutouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rect_mm"],
+            "properties": {
+              "rect_mm": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "fixed": {"type": "boolean", "description": "Preserve this edge notch during placement. Use absolute [x0,y0,x1,y1] within the rectangular board bounds, touching an edge without spanning the board."},
+              "why": {"type": "string"}
+            }
+          }
+        },
         "mounting": {"type": "object"}
       }
     },
@@ -29,6 +53,7 @@
           "rot_deg": {"type": "number"},
           "side": {"enum": ["top", "bottom"]},
           "dnp": {"type": "boolean"},
+          "resistor_setting": {"type": "string", "minLength": 1, "description": "Named programming resistor option from the matching part settings file."},
           "no_connect": {"type": "array"}
         }
       }
@@ -39,6 +64,7 @@
     "product": {"type": "object"},
     "enclosure": {"type": "object"},
     "routing": {"type": "object", "properties": {
+      "via_profile": {"const":"0.30/0.45","description":"Opt in to 0.30 mm through drills and 0.45 mm via lands on 4+ layers. Set these sizes explicitly for every net class and plane vias."},
       "reserve_pairs": {"type": "boolean", "default": true},
       "return_vias_mm": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
       "eye_trials": {"type": "integer", "minimum": 2, "maximum": 4},
