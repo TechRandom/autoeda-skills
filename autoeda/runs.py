@@ -17,6 +17,7 @@ from pathlib import Path
 from autoeda.project import (ROOT, VERSION, board_lock, catalog_stamp, check_name, digest, fingerprints,
                              now, read, run_dir, save, sha, validate, write_bytes)
 from autoeda.stages import EXTRA, sequence
+from autoeda import project_library
 
 
 def environment() -> dict:
@@ -73,7 +74,7 @@ def worker(root: Path, stage: str, deadline: float):
         log.flush()
         proc = subprocess.Popen([sys.executable, "-u", "-m", "autoeda.stages", str(root), stage],
                                 cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, start_new_session=os.name != "nt",
-                                env={**os.environ, "PYTHONUTF8": "1"})
+                                env={**os.environ, "PYTHONUTF8": "1", project_library.KEY: str(root / "library")})
         try:
             while proc.poll() is None:
                 if (root / "cancel.request").exists():
@@ -94,11 +95,16 @@ def artifacts(root):
     files = list((root / "out").rglob("*")) + list(root.glob("*.json")) + list(root.glob("*.md"))
     files += list((root / "si-models").glob("*"))
     files += list(root.glob("case-study.step"))
+    files += list((root / "library").rglob("*"))
     return {f.relative_to(root).as_posix(): sha(f) for f in files if f.is_file()
-            and f.name not in ("manifest.json", "receipt.json") and f.suffix not in (".lck", ".kicad_prl", ".log", ".ses", ".dsn")}
+            and f not in (root / "manifest.json", root / "receipt.json") and f.suffix not in (".lck", ".kicad_prl", ".log", ".ses", ".dsn")}
 
 
 def intact(root, manifest):
+    # A newly added override can change a resumed run even when all old files match.
+    for f in (root / "library").rglob("*"):
+        if f.is_file() and f.relative_to(root).as_posix() not in manifest["artifacts"]:
+            return False
     return all((root / name).is_file() and sha(root / name) == value for name, value in manifest["artifacts"].items())
 
 
@@ -151,6 +157,12 @@ def _prepare(d, target, pcb):
     for name in ("intent.json", "measurements.json", "spec.md", "brief.md", "case-study.json", "case-study.step"):
         if (d / name).is_file():
             shutil.copyfile(d / name, root / name)
+    for name, file in project_library.used(d, design).items():
+        dest = root / "library" / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, dest)
+    if fingerprints(root)["parts"] != inputs["parts"]:
+        raise ValueError("Library or design changed during staging")
     external, si_models = {}, {}
     from autoeda.sim.touchstone import sources
     for model in set(sources(d, design)):
@@ -193,7 +205,7 @@ def rejection(stage, result):
             for channel in step.get("channels", []):
                 if channel.get("status") in ("blocked", "unverified"):
                     reasons.extend(f"{channel['name']}: {problem[:400]}" for problem in channel.get("problems", []))
-    for key in ("", "drc", "audit", "schematic", "simulate", "si", "checks", "enclosure", "assembly"):
+    for key in ("", "drc", "audit", "schematic", "simulate", "si", "checks", "enclosure", "assembly", "firmware", "motion"):
         report = result.get(key, {}) if key else result
         for case in report.get("cases", []):
             if isinstance(case, dict) and case.get("status") == "failed" and case.get("reason"):
@@ -290,7 +302,7 @@ def review_summary(root, m):
     result = {"unverified_stages": [s for s, status in m.get("results", {}).items() if status == "unverified"]}
     if "verify" in m["completed"]:
         report = read(root / "verify.json") if (root / "verify.json").is_file() else {}
-        for key in ("audit", "schematic", "simulate", "si"):
+        for key in ("audit", "schematic", "simulate", "si", "firmware", "motion"):
             if key in report:
                 result[key] = report[key].get("status")
         result["drc_warnings"] = report.get("drc", {}).get("warnings")

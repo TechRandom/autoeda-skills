@@ -95,7 +95,15 @@ def execute(root: Path, stage: str) -> dict:
         if not design["parts"]:
             findings.append({"severity": "error", "check": "empty", "message": "Add parts before circuit checks"})
         status = "unverified" if design.get("routing", {}).get("diagnostic_route") is True else "passed"
-        return {"findings": findings, "status": "failed" if any(f["severity"] == "error" for f in findings) else status}
+        checks = {}
+        if "firmware" in design:
+            from autoeda import firmware
+            result = firmware.run(root)
+            save(root / "firmware.json", result)
+            checks["firmware"] = result
+            if result["status"] != "passed":
+                status = result["status"]
+        return checks | {"findings": findings, "status": "failed" if any(f["severity"] == "error" for f in findings) else status}
     if stage in ("place", "route"):
         from autoeda.pipeline import run
         log = run(path, through=stage)
@@ -153,6 +161,16 @@ def execute(root: Path, stage: str) -> dict:
         from autoeda.sim import run as simulate
         checks["simulate"] = simulate(path, design=simulation_design(design, checks["audit"]))
         states = {checks[k].get("status") for k in ("audit", "schematic", "simulate")}
+        if "firmware" in design:
+            from autoeda import firmware
+            checks["firmware"] = firmware.run(root, out=out / "firmware")
+            save(root / "firmware.json", checks["firmware"])
+            states.add(checks["firmware"]["status"])
+        if "motion" in design:
+            from autoeda.mech import motion
+            checks["motion"] = motion.run(root)
+            save(root / "motion.json", checks["motion"])
+            states.add(checks["motion"]["status"])
         if design.get("routing", {}).get("channels"):
             from autoeda.sim.si import run as simulate_si
             checks["si"] = simulate_si(root, design, pcb, checks["audit"])

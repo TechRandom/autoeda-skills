@@ -29,6 +29,7 @@ def _cached_drc(d, design):
 
 
 def status(d: Path) -> dict:
+    from autoeda.handoff import current as handoff
     inputs = fingerprints(d)
     design = read(d / "design.json") if (d / "design.json").exists() else {}
     profile = read(PROFILE) | design.get("profile", {})
@@ -101,6 +102,7 @@ def status(d: Path) -> dict:
     files = [str(d / f) for f in ("brief.md", "spec.md", "decisions.md", "design.json", "netlist.py", "accepted.json")
              if (d / f).exists()]
     return {"board": design.get("name", d.name), "files": files, "catalog": catalog_stamp(),
+            "handoff": handoff(d, inputs),
             "gates": records, "open": pending, "runs": items, "accepted": selected,
             "legacy_drc": legacy, "unverified_placements": rotations, "blockers": blockers,
             "status": "blocked" if blockers else "reviewed", "order_authorized": False,

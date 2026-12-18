@@ -26,3 +26,11 @@ Check `steps.fanout.pair_space` for plane vias that obstruct connector exits. Pr
 For a [routing experiment](../../../docs/pair-routing.md#return-paths-and-routing-experiments), set a trial return-via radius and compare two or more eye trials. Check the saved ground-via distances, changes of reference and worst simulated eye. Use `diagnostic_route` only on a separate copy to assess remaining connections. Keep diagnostic results out of the release workflow.
 
 For a supplier's 0.30 mm drill and 0.45 mm via land option on multilayer boards, follow the [via profile instructions](../../../docs/local-routing.md). Verify the actual drills after routing and export. For an antenna clearance that keeps the substrate, use `board.copper_keepouts` with an absolute `rect_mm` and optional module reference in `owner`. This excludes other components on either face. The copper exclusion still applies to the module. Use a fixed edge cutout only where the substrate must be removed.
+
+## Review tools
+
+Declare [bypass links](../../../docs/bypass-audit.md) for critical supply pads. Reserve short local routes and return vias before general routing. After any cleanup, check `audit bypass RUN --from-pcb PCB` on the actual routed file. Inspect the supply and return, vias, detours, coverage gaps and effective capacitance at bias. Review the assignment of every suggested alternative. Plane-only paths and uncertain geometry need more evidence.
+
+Run `compare BEFORE AFTER --protect NET` on the routed revisions. Use `--expect drills-only` for a drill trial. Investigate changed rules and every unexpected movement, including previously locked items. Recheck impedance, current, fabrication limits and clearance whenever their inputs change.
+
+See the [command guide and evidence limits](../../../docs/revision-workflow.md).

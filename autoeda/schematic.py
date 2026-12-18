@@ -57,10 +57,10 @@ TIMEOUT_S = 300
 ETYPE = {"power_in": "power_in", "ground": "power_in", "power_out": "power_out", "input": "input",
          "output": "output", "bidir": "bidirectional", "open_drain": "open_collector", "nc": "no_connect",
          "analog": "passive", "passive": "passive", "shield": "passive", "anode": "passive",
-         "cathode": "passive"}
+         "cathode": "passive", "tri_state": "tri_state"}
 LEFT = {"power_in", "input", "ground"}
 ORDER = {"power_in": 0, "power_out": 0, "input": 1, "output": 1, "bidir": 2, "open_drain": 2, "analog": 3,
-         "passive": 4, "anode": 4, "cathode": 4, "shield": 5, "ground": 9, "nc": 9}
+         "passive": 4, "anode": 4, "cathode": 4, "shield": 5, "ground": 9, "nc": 9, "tri_state": 1}
 
 
 def natural(s: str) -> list:
@@ -250,7 +250,6 @@ def blocks(design: dict, models: dict) -> list[Block]:
     distance on the board when placed. `"block": "<name>"` on a part overrides all of this."""
     parts = design["parts"]
     rails = _rails(design)
-    by_ref = {p["ref"]: p for p in parts}
     explicit: dict[str, list[str]] = {}
     for p in parts:
         if p.get("block"):

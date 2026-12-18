@@ -165,3 +165,7 @@ Your agent runs these commands on your behalf, and you can run any of them direc
 ## License
 
 [MIT](LICENSE) © 2026 TechRandom. External tools and third-party libraries retain their own licenses.
+
+## Review tools
+
+Before committing to a layout, run `uv run python -m autoeda preflight BOARD --json`. Use the [revision workflow](docs/revision-workflow.md) to compare two runs, protect critical nets, check routed bypass capacitors, export a firmware pin map, test an assembly sequence and reconcile a local supplier quote. You can also bundle the verified candidate and supporting files for a private review. These checks work without a supplier login.

@@ -17,8 +17,7 @@ from pathlib import Path
 import pcbnew
 
 from autoeda.checks.design_check import load_model
-from autoeda.kicad.footprints import load as load_footprint, mirrored, place_point
-from autoeda.kicad.paths import footprint_dir, footprint_lib
+from autoeda.kicad.footprints import library_dir, load as load_footprint, mirrored, place_point
 from autoeda.kicad.pours import ROUTED
 from autoeda.kicad.silk import place_labels
 from autoeda.kicad import via_rules
@@ -205,11 +204,10 @@ def build(design: dict, out_dir: Path) -> tuple[Path, list[str]]:
         nets[n] = item
 
     # Footprints
-    fp_root = footprint_dir()
     pad_count: dict[str, int] = {n: 0 for n in net_names}
     for part in design["parts"]:
         lib, fp_name = part["footprint"].split(":", 1)
-        fp = pcbnew.FootprintLoad(str(footprint_lib(lib)), fp_name)
+        fp = pcbnew.FootprintLoad(str(library_dir(lib, fp_name)), fp_name)
         if fp is None:
             problems.append(f"{part['ref']}: footprint {part['footprint']} not found")
             continue
@@ -289,7 +287,7 @@ def build(design: dict, out_dir: Path) -> tuple[Path, list[str]]:
         sp = mounting.spec(mount, design.get("placement", {}).get("edge_clearance_mm", 0.5))
         lib, fp_name = sp["footprint"].split(":", 1)
         for hole in mount["holes"]:
-            fp = pcbnew.FootprintLoad(str(footprint_lib(lib)), fp_name)
+            fp = pcbnew.FootprintLoad(str(library_dir(lib, fp_name)), fp_name)
             fp.SetFPID(pcbnew.LIB_ID(lib, fp_name))
             fp.SetReference(hole["ref"])
             fp.SetValue(f"{sp['screw']} mounting hole")

@@ -18,3 +18,11 @@ The mesh check samples vertical paths. Check a specific final vertical insertion
 For a permanent edge recess, add a `board.cutouts` entry with `fixed` set to true and `rect_mm` set to absolute [x0, y0, x1, y1] in the rectangular board frame. Check the mounting report after placement.
 
 For an externally designed enclosure, put `case-study.step` and `case-study.json` beside the design. Record `board_sha256`, `case_sha256` and the `mounting_mm` reference-to-coordinate map in the mechanical frame. Run the enclosure stage and inspect the solid overlaps and missing models. A static fit remains unverified for assembly motion, tolerances and retention. For each flex tail, check the contact face after folding, pin 1, latch travel, stiffener and bend clearance with the actual parts.
+
+## Review tools
+
+Define a [motion plan](../../../docs/fit-motion.md) before fixing connector positions. Use one frame for the port, each tail root, contact face, pin 1, straight ends, actuator and tool. Include insertion and removal, other already connected cables, slack storage, plug sweeps, grip and microphone clearance. Run `fit-motion BOARD` and inspect intermediate poses. Keep stiffeners attached in animations and check the physical mates on samples.
+
+Use installed adhesive and compressed thicknesses, stack tolerances, printed layers, unsupported spans and part variation. Check actual slicer output. Print a section or clearance gauge before the full enclosure. Record the measured fit. List unmodeled geometry, moving cable shapes and irreversible service steps.
+
+See the [command guide and evidence limits](../../../docs/revision-workflow.md).

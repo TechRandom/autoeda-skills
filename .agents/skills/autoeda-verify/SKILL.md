@@ -23,3 +23,11 @@ For [declared differential channels](../../../docs/signal-integrity.md), use the
 For an authorized assembly quote, reconcile every fitted designator, matched manufacturer part number and selected quantity against the BOM. Investigate omitted or zero-quantity lines even when the match count looks complete. Compare finishes with the same stack, assembly sides, part selections and review options. Record extra handling warnings.
 
 Inspect both faces of the supplier preview. Check pin 1, polarity, contact rows, insertion direction, shell tabs, plated slots and acoustic holes against copper and drills. If the supplier uses a different part origin or rotation, preserve the raw export. Create a separate supplier-specific placement file and record each changed reference, original and new coordinates or rotation, part code and file hashes. Recheck the preview and selected quantities after every change. A rendered model alone cannot establish machine placement. Require confirmation against production data before treating any correction as verified.
+
+## Review tools
+
+Compare the intended baseline and final run, then verify the exact board. Distinguish calculation, simulation, geometric checks, supplier evidence and bench measurements. Record incomplete checks, unmodeled paths, warning dispositions and the first physical test. Retain the raw manufacturing set unchanged.
+
+Use `quote-diff RUN QUOTE` on a captured [supplier snapshot](../../../docs/supplier.md). Reconcile every reference, selected quantity, part, side, origin, rotation and archive member. Separate corrections from original exports and review polarity on both faces. Compare prices only on the same basis. Use `package BOARD --run ID` to collect a private candidate. Check the archive hash, remaining holds and review state separately. A package never approves a purchase.
+
+See the [command guide and evidence limits](../../../docs/revision-workflow.md).

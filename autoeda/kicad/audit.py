@@ -19,7 +19,9 @@ What it checks (docs/routing-audit.md has the detail and the limits):
 - power: resistance, drop, loss and IPC-2221 heating of each path that carries current
   (autoeda.kicad.audit_power);
 - fast signals: pair gap and impedance along the route, skew, stubs, layer changes, the plane
-  under the track, and converter switch nodes (autoeda.kicad.audit_pairs).
+  under the track, and converter switch nodes (autoeda.kicad.audit_pairs);
+- bypass: the routed copper between each supply pin and its intended fitted capacitor, the return
+  leg, and a ranked list of detours (autoeda.kicad.bypass, docs/bypass-audit.md).
 
 The board is read by KiCad's own Python (autoeda.kicad.audit_dump) in a separate process, on a
 copy in a temporary folder, with a timeout; nothing is written beside the board but audit.json.
@@ -41,7 +43,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from autoeda.fab import stacks as fab_stacks
-from autoeda.kicad import audit_net, audit_pairs, audit_power
+from autoeda.kicad import audit_net, audit_pairs, audit_power, bypass
 from autoeda.kicad.audit_geom import dist
 from autoeda.kicad.paths import kicad_python
 
@@ -359,6 +361,7 @@ def audit(design: dict, dump: dict, currents: dict | None = None, *, thermal_evi
     sections["power"] = audit_power.audit(design, dump, stack, cfg, currents, find,
                                           evidence=thermal_evidence, board_hash=board_hash)
     sections["signals"] = audit_pairs.audit(design, dump, stack, cfg, find)
+    sections["bypass"] = bypass.audit(design, dump, stack, find)
     if design.get("routing", {}).get("channels"):
         from autoeda.kicad.sections import analyze
         sections["signals"]["impedance"] = analyze(design, dump, stack, find)

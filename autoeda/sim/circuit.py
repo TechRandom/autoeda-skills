@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from autoeda.checks.design_check import MODELS, _kind, load_model
+from autoeda.checks.design_check import _kind, load_model, model_path
 from autoeda.parts.units import parse
 
 LIBRARY_PATH = Path(__file__).with_name("library.json")
@@ -67,7 +67,7 @@ class Circuit:
         if mpn not in self._models:
             self._models[mpn] = load_model(mpn)
             if self._models[mpn] is not None:
-                self.used_models[mpn] = sha256(MODELS / f"{mpn}.json")
+                self.used_models[mpn] = sha256(model_path(mpn))
         return self._models[mpn]
 
     def simdata(self, part: dict) -> dict:

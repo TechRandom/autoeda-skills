@@ -40,7 +40,7 @@ from autoeda.parts.units import parse
 MODELS = Path(__file__).resolve().parents[1] / "library" / "models"
 CAP_DERATE = 1.5
 PIN_TYPES = {"bidir", "passive", "ground", "input", "power_in", "analog", "nc", "power_out", "output",
-             "open_drain", "shield", "cathode", "anode"}
+             "open_drain", "tri_state", "shield", "cathode", "anode"}
 # requirement kind -> pin fields that must name model pins, other required fields
 REQ_KINDS = {
     "cap_to_ground": (("pin",), ("min_f",)),
@@ -84,11 +84,22 @@ def needs_model(part: dict) -> bool:
     return part["ref"].startswith("U") or lib.startswith(ACTIVE_LIBS)
 
 
+def model_path(mpn: str) -> Path:
+    from autoeda.project_library import local_file
+    name = f"{mpn}.json"
+    return local_file("models", name) or MODELS / name
+
+
 def load_model(mpn: str) -> dict | None:
     if not mpn:
         return None
-    path = MODELS / f"{mpn}.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    path = model_path(mpn)
+    if not path.is_file():
+        return None
+    model = json.loads(path.read_text(encoding="utf-8"))
+    if path.parent != MODELS and model.get("mpn") != mpn:
+        raise ValueError(f"Local model MPN does not match {mpn}")
+    return model
 
 
 def configured_resistor(part: dict, model: dict) -> str | None:

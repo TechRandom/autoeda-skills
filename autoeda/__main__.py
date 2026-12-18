@@ -24,12 +24,29 @@ def parser():
     ap = argparse.ArgumentParser(prog="python -m autoeda", description=__doc__)
     commands = ap.add_subparsers(dest="command", required=True)
     for name in ("doctor", "new", "status", "report", "run", "resume", "cancel", "diff", "select",
-                 "restore", "open", "decide", "generator-diff"):
+                 "restore", "open", "decide", "generator-diff", "compare", "firmware",
+                 "fit-motion", "quote-diff", "preflight", "audit", "package"):
         p = commands.add_parser(name)
         p.add_argument("--json", action="store_true", help="compact machine-readable output")
         if name == "doctor":
             continue
+        if name == "audit":
+            p.add_argument("topic", choices=("bypass",))
+            p.add_argument("--from-pcb", type=Path, required=True)
         p.add_argument("board", type=Path)
+        if name == "compare":
+            p.add_argument("after", type=Path)
+            p.add_argument("--expect", choices=("drills-only",))
+            p.add_argument("--protect", action="append", metavar="NET")
+        if name == "quote-diff":
+            p.add_argument("quote", type=Path)
+        if name in ("firmware", "preflight", "quote-diff"):
+            p.add_argument("--baseline", type=Path, help="Previous board or run, or previous quote for quote-diff")
+        if name == "firmware":
+            p.add_argument("--out", type=Path, help="New directory for the firmware handoff and pin header")
+        if name == "package":
+            p.add_argument("--run", required=True)
+            p.add_argument("--attachments", type=Path, help="Hash-bound optional kit file list")
         if name == "new":
             p.add_argument("--brief", required=True)
         if name in ("run", "resume"):
@@ -93,6 +110,34 @@ def dispatch(args):
         raise ValueError("Expected a board directory containing design.json, brief.md or spec.md")
     if cmd == "status":
         return status(d)
+    if cmd == "compare":
+        from autoeda import compare
+        return compare.run(d, args.after.resolve(), expect=args.expect, protect=args.protect)
+    if cmd == "preflight":
+        from autoeda import preflight
+        return preflight.run(d, baseline=args.baseline)
+    if cmd == "firmware":
+        from autoeda import firmware
+        if args.out:
+            dest = args.out.resolve()
+            if any((parent / "manifest.json").is_file() for parent in dest.parents):
+                raise ValueError("Keep handoff outputs outside existing runs")
+            dest.mkdir(parents=True, exist_ok=False)
+        return firmware.run(d, baseline=args.baseline, out=args.out)
+    if cmd == "fit-motion":
+        from autoeda.mech import motion
+        return motion.run(d)
+    if cmd == "quote-diff":
+        from autoeda.fab import supplier
+        return supplier.run(d, args.quote, baseline=args.baseline)
+    if cmd == "audit":
+        from autoeda.kicad import bypass
+        with tempfile.TemporaryDirectory() as tmp:
+            return bypass.run(d / "design.json", args.from_pcb.resolve(), out=Path(tmp) / "bypass.json")
+    if cmd == "package":
+        from autoeda.handoff import package
+        with board_lock(d):
+            return package(d, args.run, args.attachments)
     if cmd == "report":
         source = run_dir(d, args.run) if args.run else d
         if not source.exists():
@@ -131,7 +176,11 @@ def dispatch(args):
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
-        with contextlib.redirect_stdout(sys.stderr):
+        from autoeda.project_library import scope
+        board = getattr(args, "board", None)
+        if args.command == "report" and args.run:
+            board = run_dir(board, args.run)
+        with contextlib.redirect_stdout(sys.stderr), scope(board) if board else contextlib.nullcontext():
             result = dispatch(args)
     except Exception as exc:
         result = {"status": "failed", "error": type(exc).__name__, "blockers": [str(exc)]}

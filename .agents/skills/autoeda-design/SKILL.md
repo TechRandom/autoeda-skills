@@ -15,3 +15,11 @@ For a new board, use `uv run python -m autoeda new boards/<name> --brief "…"` 
 4. Return to autoeda-mechanical for enclosure and assembly review. Use autoeda-verify for the candidate, evidence gaps and bench handoff.
 
 Record decisions using the review commands in AGENTS.md. Stop at the affected decision. No purchase, publication, automatic pin swaps or substitutions. End a session with the board path, run ID, open evidence and next action.
+
+## Review tools
+
+Start with the hardware revision, trial/run ID, firmware target, enclosure variant and supplier package. Cross-check the actual files with status and recorded decisions. Identify the interfaces that may change, the invariants to protect and what is still unknown.
+
+Run `uv run python -m autoeda preflight BOARD --baseline PREVIOUS_RUN --json` before placement. Group repeated blockers by stage, check and affected references. For each retry explain the changed input and rerun its smallest relevant check. Preserve successful alternatives. Use `compare BEFORE AFTER` on explicit runs and repeat `--protect NET` for critical nets. Review the changed categories even when the comparison passes. Keep normal verification and all applicable reviews before release.
+
+See the [command guide and evidence limits](../../../docs/revision-workflow.md).

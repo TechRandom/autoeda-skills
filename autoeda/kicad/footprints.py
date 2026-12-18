@@ -152,11 +152,17 @@ def placed_box(fp: Footprint, at: tuple[float, float], rot_deg: float, grow: flo
     return min(xs) - grow, min(ys) - grow, max(xs) + grow, max(ys) + grow
 
 
+def library_dir(lib: str, name: str) -> Path:
+    from autoeda.project_library import local_file
+    override = local_file("footprints", lib + ".pretty", name + ".kicad_mod")
+    return override.parent if override else footprint_lib(lib)
+
+
 @lru_cache(maxsize=None)
 def load(footprint: str) -> Footprint:
-    """Load 'Library:Name' from our own footprint library or KiCad's standard ones."""
+    """Load 'Library:Name' from the active project, AutoEDA or KiCad."""
     lib, name = footprint.split(":", 1)
-    tree = parse_sexpr((footprint_lib(lib) / f"{name}.kicad_mod").read_text(encoding="utf-8"))
+    tree = parse_sexpr((library_dir(lib, name) / f"{name}.kicad_mod").read_text(encoding="utf-8"))
 
     pads = []
     for p in _children(tree, "pad"):

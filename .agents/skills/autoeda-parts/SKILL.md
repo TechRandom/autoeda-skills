@@ -15,3 +15,11 @@ Read [model conventions](references/models.md). Work from the electrical require
 Use `uv run python -m autoeda report boards/<name> --section parts --json`. Show options, recommendation, exceptions and parts-only cost. Resolve proposed substitutions with the user before changing a reviewed design.
 
 Set `AUTOEDA_CATALOG_DB` to the absolute path of a compatible local SQLite snapshot when a project needs a separate catalog. Use the same snapshot for the run and review. A diagnostic routing study may show shortages as warnings. Check the live assembly quantity and price for every fitted line before release, including any parts the supplier left unselected.
+
+## Review tools
+
+For each connector, pair the exact fitted MPN and drawing revision with the mating part. Record viewing direction, pin 1, contact face, pitch, contact length, thickness, stiffener, latch travel and insertion stroke. Overlay the lands, tabs, holes and notches. Resolve conflicting claims field by field using a drawing page, supplier clarification or measured sample.
+
+Record the purchased variant, lead length, polarity, per-unit quantity, batch size, spares, minimum buy and dated stock source. Keep live assembly stock, account inventory, preorder and cached values separate. Check cost at the intended layer count, process tier, side count and via option. Use `quote-diff` on a local [snapshot](../../../docs/supplier.md). Keep project-specific part data in the board library.
+
+See the [command guide and evidence limits](../../../docs/revision-workflow.md).

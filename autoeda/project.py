@@ -7,6 +7,7 @@ import os
 import re
 import tempfile
 from contextlib import contextmanager
+from functools import lru_cache
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -114,13 +115,22 @@ def validate(design: dict):
     return design
 
 
+@lru_cache(maxsize=4)
+def _snapshot_hash(path, size, modified, created):
+    """Cache a potentially large explicit inventory snapshot for this invocation."""
+    return sha(path)
+
+
 def catalog_stamp():
     from autoeda.parts.catalog import DEFAULT_DB
     if not DEFAULT_DB.is_file():
         return None
     stat = DEFAULT_DB.stat()
-    return {"modified": datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat(),
-            "bytes": stat.st_size}
+    stamp = {"modified": datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat(),
+             "bytes": stat.st_size}
+    if os.environ.get("AUTOEDA_CATALOG_DB"):
+        stamp["sha256"] = _snapshot_hash(DEFAULT_DB, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+    return stamp
 
 
 def fingerprints(d: Path) -> dict:
@@ -141,6 +151,10 @@ def fingerprints(d: Path) -> dict:
     fps = {p.get("footprint", "").split(":")[-1] for p in parts}
     files += [f for f in (library / "footprints").rglob("*.kicad_mod") if f.stem in fps]
     models = {str(p.relative_to(library).as_posix()): sha(p) for p in files}
+    from autoeda.project_library import used
+    for name, path in used(d, design).items():
+        models.pop(name, None)
+        models["project/" + name] = sha(path)
     gen = d / "netlist.py"
     spec = digest([sha(d / f) if (d / f).exists() else None for f in ("brief.md", "spec.md")])
     profile = read(PROFILE) | design.get("profile", {})
@@ -157,6 +171,8 @@ def fingerprints(d: Path) -> dict:
     intent = d / "intent.json"
     circuit = digest([sourcing, design.get("nets"), design.get("intent"), sha(intent) if intent.exists() else None,
                       [(p.get("pads"), p.get("no_connect")) for p in parts]])
+    if "firmware" in design:
+        circuit = digest([circuit, design["firmware"]])
     rules = {p.name: sha(p) for p in (ROOT / "autoeda/fab").glob("*.kicad_dru")}
     layout = digest([concept, circuit, design, rules, sha(gen) if gen.exists() else None])
     if design.get("routing", {}).get("channels"):

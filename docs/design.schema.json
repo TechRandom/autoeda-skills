@@ -63,7 +63,22 @@
     "profile": {"type": "object"},
     "product": {"type": "object"},
     "enclosure": {"type": "object"},
+    "firmware": {"type":"object","description":"Hardware contract and independent pin expectations. See docs/firmware.md.","properties":{
+      "controllers":{"type":"array","items":{"type":"string"}},"signals":{"type":"object"},
+      "modes":{"type":"object"},"buses":{"type":"object"},"expect":{"type":"object"},"shared":{"type":"array"}
+    }},
+    "motion": {"type":"object","description":"Assembly and removal plan. See docs/fit-motion.md.","properties":{
+      "bodies":{"type":"object"},"steps":{"type":"array"},"sample_mm":{"type":"number","exclusiveMinimum":0},
+      "clearance_mm":{"type":"number","minimum":0},"cables":{"type":"array"},"stacks":{"type":"array"}
+    }},
     "routing": {"type": "object", "properties": {
+      "bypass":{"type":"object","description":"Routed supply and return checks. See docs/bypass-audit.md.","properties":{
+        "links":{"type":"array","items":{"type":"object","required":["pin","cap"],"properties":{
+          "pin":{"type":"string"},"cap":{"type":"string"},"source":{"type":"string","minLength":1},
+          "max_routed_mm":{"type":"number","minimum":0},"max_vias":{"type":"integer","minimum":0},
+          "effective_f":{"type":"number","minimum":0}
+        }}}, "review":{"type":"object"}
+      }},
       "via_profile": {"const":"0.30/0.45","description":"Opt in to 0.30 mm through drills and 0.45 mm via lands on 4+ layers. Set these sizes explicitly for every net class and plane vias."},
       "reserve_pairs": {"type": "boolean", "default": true},
       "return_vias_mm": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},

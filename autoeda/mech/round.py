@@ -44,13 +44,10 @@ rectangles.
 
 from __future__ import annotations
 
-import json
 import math
-from pathlib import Path
 
 from autoeda.kicad.footprints import load, place_point, rotate
 
-MODELS = Path(__file__).resolve().parents[1] / "library" / "models"
 _OUT = {"+x": (1.0, 0.0), "-x": (-1.0, 0.0), "+y": (0.0, 1.0), "-y": (0.0, -1.0)}
 RIM_MARGIN_MM = 0.3      # a part on the face keeps this far inside the rim
 NOTCH_EXTRA_MM = 1.0     # a cable notch is this much wider than the plug
@@ -83,9 +80,8 @@ def clock_point(design: dict, clock: float, r_mm: float) -> tuple[float, float]:
 
 
 def _model(part: dict) -> dict:
-    mpn = part.get("mpn")
-    f = MODELS / f"{mpn}.json" if mpn else None
-    return json.loads(f.read_text(encoding="utf-8")) if f and f.exists() else {}
+    from autoeda.checks.design_check import load_model
+    return load_model(part.get("mpn")) or {}
 
 
 def _outside_mm(design: dict) -> float:
